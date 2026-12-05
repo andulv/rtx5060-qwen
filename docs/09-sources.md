@@ -99,3 +99,21 @@ Every future performance claim in this repository should identify:
 3. raw-data location and benchmark definition if local-measured.
 
 If a source changes, pin its Git SHA or immutable release and update the citation. Preserve discarded and negative experiment results.
+
+## Additional discovery sources (scanned 2026-12-05)
+
+Read the [ranked findings and implementation notes](10-additional-research-2026-12-05.md) before treating these links as recommendations.
+
+- Strata quality/performance tradeoff on 5060 Ti: https://github.com/Niko1221/Strata/issues/6846
+- GGUF GPU-MoE hot-cache and MTP fork: https://github.com/wklaaks/llama.cpp-moecache
+- FreeToken releases and model/quant engine improvements: https://github.com/FlashML-org/FreeToken/releases
+- FreeToken one-layer expert prediction (both positive and negative measurements): https://github.com/FlashML-org/FreeToken/issues/677
+- MTP quantized sidecar and test setup: https://github.com/ewhacc/tandem.cpp
+- Reduced MTP vocabulary with held-out coverage measurements: https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark
+- 16 GB GPU fixed expert working-set / KV study: https://github.com/ggml-org/llama.cpp/discussions/28363
+- 8 GB Blackwell from-scratch engine implementation: https://github.com/helgard-orlm/qwen-flash-next-8gb
+- Basalt NVFP4/Swift KLD vs IQ3 (too large for target memory): https://huggingface.co/kaushikvira/Qwen3.8-Flash-Next-swift15-nvfp4-basalt
+- Comparative benchmark recipes on another host: https://github.com/lukaLLM/Qwen3.8-Flash-Next-VRAM-Benchmark
+- Single 5060 Ti + secondary GPU optimization project: https://github.com/xenodeve/Qwen3.8-Flash-Next-Tuning
+- Two 5060 Ti IQ2_XS vs IQ3_XXS under concurrency: https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/discussions/82
+- RTX 5060 Ti compiled benchmark index (verify each primary result): https://raytone-lab.github.io/awesome-local-inference-recipes/model/qwen.html

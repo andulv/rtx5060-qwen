@@ -18,7 +18,8 @@ This documentation collects the working context, source-code research, upstream 
 8. [Roadmap and local-agent handoff](08-roadmap-and-handoff.md)
 9. [Research sources and provenance](09-sources.md)
 10. [Benchmark result template](results/TEMPLATE.md)
-11. [Decision record: upstream base selection](adr/0001-engine-base.md)
+11. [Additional web research: high-value findings (2026-12-05)](10-additional-research-2026-12-05.md)
+12. [Decision record: upstream base selection](adr/0001-engine-base.md)
 
 ## Current working position
 

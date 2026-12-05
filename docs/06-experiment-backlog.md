@@ -122,3 +122,21 @@ Every experiment writes:
 - follow-up issue if kept.
 
 A failed experiment is useful when its result is preserved and prevents repeated work.
+
+## Newly identified follow-up experiments (web scan 2026-12-05)
+
+### E11: Guard against approximate routing shortcuts (P0 quality)
+
+Confirm that all engine settings used for baseline tests preserve intended routing and tool-call semantics. In Strata, `STRATA_ROUTE_PRIOR` and tail skipping can improve superficial tok/s while changing logits and breaking tool calls. Capture and review settings rather than enabling them. Details: [additional research F1](10-additional-research-2026-12-05.md#f1-strata-route-prior--tail-skip-speed-is-not-free).
+
+### E12: MTP head memory, draft vocabulary and 1/2-client policies (P0 configuration)
+
+Record drafter footprint, accepted tokens/pass and expert cache size. Test MTP ON/OFF and, when the engine supports it, code-frequency-ranked draft vocabulary against the default. Include Norwegian and tool JSON cases. An alternative llama.cpp sidecar reportedly halves MTP memory (3.6 → 1.8 GiB); it is not directly compatible with Basalt. [Research F2](10-additional-research-2026-12-05.md#f2-mtp-footprint-and-draft-vocabulary-may-be-a-more-valuable-lever-than-kernel-work).
+
+### E13: CPU compute versus PCIe expert-miss staging (P0 diagnosis)
+
+Using engine traces + Nsight, split CPU expert cost from PCIe copy cost. Explore predictive expert staging only if copies on the critical path are material; an RTX 5080 source reports +22%, while a different model/RTX 5070 Ti saw a -4% regression. Preserve a single writer for expert-cache slot metadata. [Research F5](10-additional-research-2026-12-05.md#f5-router-lookahead-expert-prefetch-measured-positive-and-negative-results).
+
+### E14: Evaluate FreeToken / llama.cpp-moecache only after core shortlist (P1 comparator)
+
+Check model/format and 96 GB host RAM fit; run with manifest and protocol gates. They are not a reason to pause ongoing Basalt/Strata/capy testing. [Research F3-F4](10-additional-research-2026-12-05.md).

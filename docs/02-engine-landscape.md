@@ -10,6 +10,8 @@
 | **Basalt** | https://github.com/jesdga95/basalt | Blackwell-focused fork of Strata, rich profiling, adaptive expert tier, concurrent batching | Distinct model pack; must prove gains on *this* CPU/RAM | Leading fork candidate if local tests confirm |
 | **capy-flash** | https://github.com/ValerioDolci/capy-flash | NVIDIA-centric NInfer-derived engine; 16 GB configurations and batched decoding, 1–2 client behavior | Different artifact/runtime, memory demands, different optimizations | Concurrency comparator / alternative base |
 | **NInfer-all** | https://github.com/iamwavecut/ninfer-all | Another specialized Flash-Next engine to compare | Check exact model/quant feature parity before testing | Optional comparator |
+| **FreeToken** | https://github.com/FlashML-org/FreeToken | Per-layer MoE bandwidth probe, expert offload/cache controls and SM120 quant kernels | Different pack/runtime; measure real quality and RAM fit | Optional comparator / source of optimizations |
+| **llama.cpp-moecache** | https://github.com/wklaaks/llama.cpp-moecache | GGUF read-through GPU expert cache, MTP sidecar, graph/QSA work | Fork, not stock llama.cpp; behavior and efficiency unproven here | GGUF comparator / code research |
 | **llama.cpp** | https://github.com/ggml-org/llama.cpp | Broad GGUF support, reference behavior and established tools | May be slower than specialized engines for host-offloaded Flash-Next | Compatibility/reference baseline |
 | **Infernix** | https://github.com/Wallawalla47/Infernix | Specialized Blackwell and MoE kernel ideas | Reported wins on other GPUs do not transfer | Kernel research |
 | **ExLlamaV3** | https://github.com/turboderp-org/exllamav3 | Alternate EXL3 quantization and placement | Not directly comparable to IQ3 GGUF | Model/format experiment |
@@ -74,3 +76,7 @@ Prefer the engine with the best joint result on:
 5. Minimal complexity to retain upstream improvements and test changes.
 
 Do not choose based on a single headline tokens-per-second figure or the smallest source tree.
+
+## Additional field research (2026-12-05)
+
+Important new findings include (1) a Strata RTX 5060 Ti regression where a faster route-prior setting may harm tool calling, (2) a compact MTP sidecar and reduced-vocabulary experiments, (3) contrasting positive and negative prefetch results on SM120 cards, and (4) FreeToken and a Qwen4Exp-specific llama.cpp hot-cache fork. See [the evidence-ranked research scan](10-additional-research-2026-12-05.md). These are **not** local performance measurements.
