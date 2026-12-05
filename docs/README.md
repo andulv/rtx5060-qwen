@@ -1,0 +1,40 @@
+# RTX 5060 Ti / Qwen inference research
+
+**Research snapshot:** 2026-12-05  
+**Status:** exploratory; benchmark results from the server are pending.  
+**Target:** one NVIDIA RTX 5060 Ti 16 GB, Intel Xeon E-2378 (8C/16T), 96 GB DDR4, Linux/CUDA, principally Qwen3.8-Flash-Next IQ3-class inference.
+
+This documentation collects the working context, source-code research, upstream engines, proposed single-machine engine fork, benchmark protocol, experiments, risks, and decision criteria. It is a **research and execution plan**, not a claim that a custom engine already outperforms upstream.
+
+## Reading order
+
+1. [Hardware, workloads, and constraints](01-hardware-and-workloads.md)
+2. [Inference-engine landscape and current findings](02-engine-landscape.md)
+3. [Code review: lessons from Qe versus Strata and Basalt](03-qe-code-review.md)
+4. [Proposed custom engine fork and architecture](04-engine-architecture.md)
+5. [Benchmark and profiling protocol](05-benchmark-plan.md)
+6. [Prioritized experiment backlog](06-experiment-backlog.md)
+7. [Model packaging, quantization, and quality](07-model-and-quality.md)
+8. [Roadmap and local-agent handoff](08-roadmap-and-handoff.md)
+9. [Research sources and provenance](09-sources.md)
+10. [Benchmark result template](results/TEMPLATE.md)
+11. [Decision record: upstream base selection](adr/0001-engine-base.md)
+
+## Current working position
+
+- Keep **Strata** as the known-good baseline.
+- Evaluate **Basalt** and **capy-flash** with identical workloads. Preliminary operator observations suggest Basalt may improve single-request speed and capy-flash may handle two concurrent requests well; **these are not final or controlled results**.
+- Consider NInfer-family engines and llama.cpp as comparators when their model/quantization support permits a fair test.
+- **Do not start from scratch.** Prefer a narrow, measurable fork of whichever upstream engine wins the relevant tests. Preserve parity tests and upstream history; remove unsupported targets only after profiling establishes what is unnecessary.
+- Prioritize **CPU-worker tuning, memory/PCIe behavior, expert placement, cache stability and 1–2 request scheduling** before rewriting kernels.
+- Treat alternate quantization/model packs as a **separate quality/performance experiment**, not an apples-to-apples engine comparison.
+
+## Evidence labels used throughout
+
+- **Verified in source**: a cited implementation or first-party documentation states the feature.
+- **Upstream-reported**: a benchmark claim by project authors or community members; not measured on this server.
+- **Operator preliminary**: user/local-agent observation awaiting a controlled report.
+- **Hypothesis**: a testable performance idea, *not* an established win.
+- **Decision pending**: blocked on comparable benchmark or quality results.
+
+Update these documents when local results arrive; record exact versions, model-file hashes, settings, and raw logs. Never silently replace preliminary observations with claims of measured gains.
