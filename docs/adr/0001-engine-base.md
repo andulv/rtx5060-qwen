@@ -1,6 +1,6 @@
 # ADR 0001 — Select the base of a specialized engine fork
 
-- **Status:** PROPOSED — **decision deferred pending local benchmarks**
+- **Status:** PROPOSED — **model AND engine selection deferred pending local benchmarks**
 - **Date:** 2026-12-05
 - **Scope:** one RTX 5060 Ti 16 GB, Xeon E-2378, 96 GB RAM, Linux/CUDA, initially Qwen3.8-Flash-Next
 
@@ -48,3 +48,7 @@ Possible implementation routes:
 - **Rejected alternatives and reasons:** PENDING
 - **Expected maintenance cost:** PENDING
 - **First optimization candidate and its baseline profile:** PENDING
+
+## Addendum, 2026-12-05: model choice precedes engine choice
+
+Qwen4-35B-A3B was announced on December 4 and already has reported one-RTX-5060-Ti configurations in Strata and Basalt. It may offer much higher practical throughput with fewer CPU-offloaded experts. Before freezing a Flash-Next-only fork, perform a separate cross-model coding-agent quality and end-to-end latency test. A smaller GPU-resident model may eliminate the bottleneck this ADR originally intended to optimize. See [Qwen4 day-one assessment](../11-qwen4-day-one-assessment.md). The engine-fork decision remains pending.

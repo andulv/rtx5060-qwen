@@ -117,3 +117,12 @@ Read the [ranked findings and implementation notes](10-additional-research-2026-
 - Single 5060 Ti + secondary GPU optimization project: https://github.com/xenodeve/Qwen3.8-Flash-Next-Tuning
 - Two 5060 Ti IQ2_XS vs IQ3_XXS under concurrency: https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/discussions/82
 - RTX 5060 Ti compiled benchmark index (verify each primary result): https://raytone-lab.github.io/awesome-local-inference-recipes/model/qwen.html
+
+## Priority new model, official release 2026-12-04
+
+- Qwen4 official Hugging Face launch: https://huggingface.co/blog/qwen4
+- Official model and Apache-2.0 license: https://huggingface.co/Qwen/Qwen4-35B-A3B
+- Strata Compact/Balanced/Ultra: https://github.com/Niko1221/Strata
+- Basalt Qwen4 and single RTX 5060 Ti deployment: https://github.com/jesdga95/basalt/blob/main/docs/models/qwen4-35b-a3b.md
+- Basalt optimized 16 GB community run caveats: https://github.com/aktor-lab/Qwen4-Basalt-NVFP4
+- Full analysis / test plan: [Qwen4 day-one assessment](11-qwen4-day-one-assessment.md)

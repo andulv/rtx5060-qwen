@@ -140,3 +140,7 @@ Using engine traces + Nsight, split CPU expert cost from PCIe copy cost. Explore
 ### E14: Evaluate FreeToken / llama.cpp-moecache only after core shortlist (P1 comparator)
 
 Check model/format and 96 GB host RAM fit; run with manifest and protocol gates. They are not a reason to pause ongoing Basalt/Strata/capy testing. [Research F3-F4](10-additional-research-2026-12-05.md).
+
+## E15 (new P0): Qwen4-35B-A3B model selection before engine fork
+
+The official Qwen4 launch (2026-12-04) makes the earlier Flash-Next-only design assumption provisional. Test Strata Qwen4 Compact and Basalt Qwen4 NVFP4 on one RTX 5060 Ti 16 GB, against the existing Flash-Next IQ3 baseline. Add optional Strata Balanced as quality control. Do not infer quality from tok/s or confuse changed pack/model with an engine win. Compare English/Norwegian coding-agent task success, tool-call validity, useful task wall time, long-context correctness and two-client fairness. Inspect CPU expert time; if near all experts hit GPU, defer CPU-offload kernel work. Read [Qwen4 day-one assessment](11-qwen4-day-one-assessment.md).
