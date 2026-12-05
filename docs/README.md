@@ -20,7 +20,8 @@ This documentation collects the working context, source-code research, upstream 
 10. [Benchmark result template](results/TEMPLATE.md)
 11. [Additional web research: high-value findings (2026-12-05)](10-additional-research-2026-12-05.md)
 12. **[Priority: Qwen4-35B-A3B day-one assessment (2026-12-05)](11-qwen4-day-one-assessment.md)**
-13. [Decision record: upstream base selection](adr/0001-engine-base.md)
+13. [Qwen4-35B-A3B performance expectations on RTX 5060 Ti (2026-12-06)](12-qwen4-performance-expectations-2026-12-06.md)
+14. [Decision record: upstream base selection](adr/0001-engine-base.md)
 
 ## Priority change (2026-12-05)
 
