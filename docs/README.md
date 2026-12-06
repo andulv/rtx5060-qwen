@@ -1,7 +1,7 @@
 # RTX 5060 Ti / Qwen inference research
 
-**Research snapshot:** 2026-12-05  
-**Status:** exploratory; benchmark results from the server are pending.  
+**Research snapshot:** 2026-12-06  
+**Status:** engine evaluation complete — **Basalt v0.6.2 (ISTA-IQ3_S) deployed as production**; fork decision still open.  
 **Target:** one NVIDIA RTX 5060 Ti 16 GB, Intel Xeon E-2378 (8C/16T), 96 GB DDR4, Linux/CUDA, principally Qwen3.8-Flash-Next IQ3-class inference.
 
 This documentation collects the working context, source-code research, upstream engines, proposed single-machine engine fork, benchmark protocol, experiments, risks, and decision criteria. It is a **research and execution plan**, not a claim that a custom engine already outperforms upstream.
@@ -21,7 +21,10 @@ This documentation collects the working context, source-code research, upstream 
 11. [Additional web research: high-value findings (2026-12-05)](10-additional-research-2026-12-05.md)
 12. **[Priority: Qwen4-35B-A3B day-one assessment (2026-12-05)](11-qwen4-day-one-assessment.md)**
 13. [Qwen4-35B-A3B performance expectations on RTX 5060 Ti (2026-12-06)](12-qwen4-performance-expectations-2026-12-06.md)
-14. [Decision record: upstream base selection](adr/0001-engine-base.md)
+14. [System and driver tuning — measured (2026-12-06)](13-system-and-driver-tuning.md)
+15. **[Deployment runbook — current production state (2026-12-06)](14-deployment-runbook.md)**
+16. [Decision record: upstream base selection](adr/0001-engine-base.md)
+17. **[RESULTS: engine comparison, Strata vs Basalt vs capy-flash (2026-12-05/06)](results/2026-12-05-engine-comparison.md)**
 
 ## Priority change (2026-12-05)
 
@@ -29,9 +32,15 @@ This documentation collects the working context, source-code research, upstream 
 
 ## Current working position
 
-- Keep **Strata** as the known-good baseline.
-- Evaluate **Basalt** and **capy-flash** with identical workloads. Preliminary operator observations suggest Basalt may improve single-request speed and capy-flash may handle two concurrent requests well; **these are not final or controlled results**.
-- Consider NInfer-family engines and llama.cpp as comparators when their model/quantization support permits a fair test.
+**Update 2026-12-06: the local results have arrived.** See [RESULTS: engine comparison](results/2026-12-05-engine-comparison.md):
+
+- **Basalt v0.6.2 with the locally converted ISTA-IQ3_S pack beat tuned Strata on every prompt shape with identical weights** (Class A: 4K TTFT −33 %, 120K cold −13 %, decode equal, same RAM/VRAM) and passed every quality gate plus a 40-minute agent soak with 0 errors. The conversation-resume failure observed on Strata did not reproduce. **Deployed as production** ([runbook](14-deployment-runbook.md)).
+- **capy-flash won concurrency** (1.26× at 2 clients, 68 tok/s at 3) at a 20–30 % single-stream cost and a `tool_choice: required` incompatibility — kept as a reference install, not production.
+- The driver/IOMMU round added a further **+5.5 % decode and −12 % 120K TTFT** ([measured](13-system-and-driver-tuning.md)).
+- The Qwen4-35B-A3B cross-model question (docs 11/12) is still open and now the main pending decision, alongside the fork-base ADR.
+
+Standing principles:
+
 - **Do not start from scratch.** Prefer a narrow, measurable fork of whichever upstream engine wins the relevant tests. Preserve parity tests and upstream history; remove unsupported targets only after profiling establishes what is unnecessary.
 - Prioritize **CPU-worker tuning, memory/PCIe behavior, expert placement, cache stability and 1–2 request scheduling** before rewriting kernels.
 - Treat alternate quantization/model packs as a **separate quality/performance experiment**, not an apples-to-apples engine comparison.

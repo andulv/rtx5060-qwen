@@ -41,13 +41,15 @@ Possible implementation routes:
 
 ## Follow-up record (fill after tests)
 
-- **Decision date:** PENDING
-- **Selected repository and SHA:** PENDING
-- **Selected model pack and SHA256:** PENDING
-- **Rationale with links to raw benchmark reports:** PENDING
-- **Rejected alternatives and reasons:** PENDING
-- **Expected maintenance cost:** PENDING
-- **First optimization candidate and its baseline profile:** PENDING
+- **Decision date:** PENDING (fork decision; production-engine decision made 2026-12-05, see below)
+- **Selected repository and SHA:** provisional: jesdga95/basalt v0.6.2 (prebuilt release) — pending the Qwen4 cross-model check
+- **Selected model pack and SHA256:** Qwen3.8-FN-ISTA-IQ3_S.basalt, 87,643,882,685 B, SHA256 35c70816114e87d8796ee1c42f0b06705de9f430d9ab1badcc37198d6b106ec0
+- **Rationale with links to raw benchmark reports:** [RESULTS: engine comparison (2026-12-05/06)](../results/2026-12-05-engine-comparison.md) — same-weights Class A: Basalt beat tuned Strata on every prompt shape (4K TTFT −33 %, 120K cold −13 %), equal decode, all gates pass, 0-error soaks; conversation-resume failure on Strata did not reproduce on Basalt. Raw journal: /srv/strata/deploy/ENGINE-ALTERNATIVES-20261203.md
+- **Rejected alternatives and reasons:** Strata (slower at same weights; resume bug; `--parallel 2` −35–40 % per request) — kept as fallback install; capy-flash (single-stream 20–30 % slower; refuses `tool_choice: required`; KV-first concurrency erodes decode as contexts age) — kept as concurrency reference; from-scratch (rejected by principle, now also by evidence: both forks of the same lineage already clear the bar)
+- **Expected maintenance cost:** PENDING (Basalt is a single-maintainer project with weekly releases; pin versions and re-run the gate suite on upgrades)
+- **First optimization candidate and its baseline profile:** PENDING — with the system round applied (driver 620 + iommu=pt), the measured ceilings are PCIe gen4 ×8 (7.7 GB/s effective) and DDR4 (~74 GB/s aggregate); see [13-system-and-driver-tuning.md](../13-system-and-driver-tuning.md) — the remaining levers are engine-internal (expert scheduling, worker tuning), not system-level
+
+**Production decision (distinct from the fork decision), 2026-12-05:** Basalt v0.6.2 + ISTA-IQ3_S pack is serving on port 9931 as a drop-in replacement for Strata (same model id, same Caddy route). Strata v0.2.24 remains installed as the one-command fallback. See the [deployment runbook](../14-deployment-runbook.md).
 
 ## Addendum, 2026-12-05: model choice precedes engine choice
 
