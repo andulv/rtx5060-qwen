@@ -161,7 +161,7 @@ A pack that runs a 20% more faithful token distribution but evicts every 120K co
 
 ## 5. Experiment report format
 
-Add \`docs/results/YYYY-MM-DD-flash-next-quantization-ab.md\` with:
+Add `docs/results/YYYY-MM-DD-flash-next-quantization-ab.md` with:
 
 | Case | Pack + SHA | Pass / trials | Median solved-task time | TTFT p95 | Accepted tok/s | Peak RAM / VRAM | Swap / SSD misses | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
