@@ -1,0 +1,19 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e37]: 00:50
+  - main [ref=e3]:
+    - generic [ref=e1162]:
+      - heading "Exercise 35" [level=2] [ref=e1163]
+      - img "Question 34" [ref=e1166]
+      - generic [ref=e1167]: Select answer
+      - generic [ref=e1169]:
+        - img "Answer 0" [ref=e1172]
+        - img "Answer 1" [ref=e1175]
+        - img "Answer 2" [ref=e1178]
+        - img "Answer 3" [ref=e1181]
+        - img "Answer 4" [ref=e1184]
+        - img "Answer 5" [ref=e1187]
+      - generic [ref=e1188]: You have now completed all the exercises. In the time remaining, you can either review your answers or click "Finish" and arrive at the results page (this page will appear automatically when your time limit is up).
+      - generic [ref=e1191]:
+        - button "Previous" [ref=e1192] [cursor=pointer]
+        - button "Finish" [ref=e1193] [cursor=pointer]
+  - generic [ref=e72]: © 2023 OHD&MN Online

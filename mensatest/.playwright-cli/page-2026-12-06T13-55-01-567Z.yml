@@ -1,0 +1,19 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e37]: 24:24
+  - main [ref=e3]:
+    - generic [ref=e106]:
+      - heading "Exercise 3" [level=2] [ref=e107]
+      - img "Question 2" [ref=e110]
+      - generic [ref=e111]: Select answer
+      - generic [ref=e113]:
+        - img "Answer 0" [ref=e116]
+        - img "Answer 1" [ref=e119]
+        - img "Answer 2" [ref=e122]
+        - img "Answer 3" [ref=e125]
+        - img "Answer 4" [ref=e128]
+        - img "Answer 5" [ref=e131]
+      - generic [ref=e134]:
+        - button "Previous" [ref=e135] [cursor=pointer]
+        - button "Next" [ref=e136] [cursor=pointer]
+        - button "Finish" [ref=e137] [cursor=pointer]
+  - generic [ref=e72]: © 2023 OHD&MN Online

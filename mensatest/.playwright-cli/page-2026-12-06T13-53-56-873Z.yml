@@ -1,0 +1,17 @@
+- generic [active] [ref=e1]:
+  - main [ref=e3]:
+    - generic [ref=e27]:
+      - heading "IQ Test" [level=1] [ref=e28]
+      - paragraph [ref=e29]: Made by Mensa Norway
+      - separator [ref=e30]
+      - generic [ref=e31]:
+        - img "Example image" [ref=e33]
+        - generic [ref=e34]:
+          - paragraph [ref=e35]: In this example, you can see a grid of 9 boxes, one of which is empty. You have to choose which of the 6 alternative shapes (A-F) must be placed in the empty box in order to complete the pattern that connects the shapes. As you can see, all the shapes in the grid are black, and each row contains the same shape, so the correct answer is B.
+          - button "Start the test" [ref=e36] [cursor=pointer]
+  - contentinfo [ref=e22]:
+    - generic [ref=e23]:
+      - text: © 2023 - Olav Hoel Dørum & Mensa Norway -
+      - link "Privacy" [ref=e24] [cursor=pointer]:
+        - /url: "#"
+      - text: "- Scoring service: Online"
