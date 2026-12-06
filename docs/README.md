@@ -25,6 +25,7 @@ This documentation collects the working context, source-code research, upstream 
 15. **[Deployment runbook — current production state (2026-12-06)](14-deployment-runbook.md)**
 16. [Decision record: upstream base selection](adr/0001-engine-base.md)
 17. **[RESULTS: engine comparison, Strata vs Basalt vs capy-flash (2026-12-05/06)](results/2026-12-05-engine-comparison.md)**
+18. **[Sub-component knowledge base — measured findings for porting (2026-12-06)](15-subcomponent-knowledge-base.md)**
 
 ## Priority change (2026-12-05)
 
