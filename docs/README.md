@@ -1,7 +1,7 @@
 # RTX 5060 Ti / Qwen inference research
 
 **Research snapshot:** 2026-12-06  
-**Status:** engine evaluation complete — **Basalt v0.7.0 (ISTA-IQ3_S, control vector on) deployed as production**; fork decision still open.  
+**Status:** engine evaluation complete — **Basalt v0.7.0 two-model router in production** (Flash-Next IQ3_S + Qwen4-35B-A3B NVFP4, both at pack-default sampling); fork decision still open.  
 **Target:** one NVIDIA RTX 5060 Ti 16 GB, Intel Xeon E-2378 (8C/16T), 96 GB DDR4, Linux/CUDA, principally Qwen3.8-Flash-Next IQ3-class inference.
 
 This documentation collects the working context, source-code research, upstream engines, proposed single-machine engine fork, benchmark protocol, experiments, risks, and decision criteria. It is a **research and execution plan**, not a claim that a custom engine already outperforms upstream.
@@ -28,6 +28,7 @@ This documentation collects the working context, source-code research, upstream 
 18. **[Sub-component knowledge base — measured findings for porting (2026-12-06)](15-subcomponent-knowledge-base.md)**
 19. **[Research priorities — what to test next (2026-12-06)](16-research-priorities.md)**
 20. **[Basalt v0.7.0 upgrade — measured findings (2026-12-06)](24-basalt-v0.7.0-upgrade.md)**
+21. **[Sampling policy — presets, defaults, and why (2026-12-06)](25-sampling-policy.md)**
 20. **[Review, requested local evidence, and handoff](17-review-evidence-and-handoff.md)**
 21. **[Qwen4-35B-A3B evaluation plan](18-qwen4-evaluation-plan.md)**
 22. [Current Basalt Flash-Next IQ3_S tuning plan](19-basalt-flash-next-tuning-plan.md)

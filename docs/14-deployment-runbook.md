@@ -14,21 +14,18 @@ What runs where, how to operate it, and how to fall back. Companion to the [engi
 | Disk | 1.8 TB; ~200 GB free after all packs (see inventory) |
 | Reverse proxy | Caddy: `llama.catherder.eu` → `localhost:9931` (TLS at the proxy) |
 
-## Active: Basalt v0.7.0 (via the `current` symlink), ISTA-IQ3_S pack
+## Active: Basalt v0.7.0 (via the `current` symlink) — two-model router
 
 - **Install:** `/srv/basalt/` — `current` → `basalt-v0.7.0-linux-x64/` (prebuilt release; upgrades = `ln -sfn /srv/basalt/basalt-vX.Y.Z-linux-x64 /srv/basalt/current` + restart; Python server needs `/srv/.venv-basalt`, rebuilt 2026-12-06).
-- **Pack:** `/srv/basalt/models/Qwen3.8-FN-ISTA-IQ3_S.basalt` (87,643,882,685 B; SHA256 `35c70816114e87d8796ee1c42f0b06705de9f430d9ab1badcc37198d6b106ec0`). Experts: ISTA-DASLab GSQ-RCO IQ3_S, converted locally from Strata's own GGUF shards, `--verify` OK (1224/1224 tensors).
-- **Config:** `/srv/basalt/basalt_config.json` — one GPU, `alias qwen3.8-flash-next-iq3_s` (drop-in model name), `kv int8`, 262,144 ctx, `max-running 1` (v0.7.0 continuous batching limited to one request — best single-agent latency; set 3 for heavy multi-agent periods), server sampling default 0.3/0.9/0.20 (Focused), `vision dynamic`, grammar-enforced tool calls on, conversation cache 16 GiB / 6 slots / ≥1,024-token conversations, **control vector on** (Huihui refusal-direction, layers 4–44, project/per-layer), port 9931, `allowed-host llama.catherder.eu`.
-- **Service:** `basalt-qwen38.service` (systemd, `Conflicts=strata-qwen38.service` so starting one stops the other). `ExecStart=/srv/basalt/start-basalt-qwen38.sh` (foreground exec, sets `LD_LIBRARY_PATH`, uses `/srv/.venv-basalt/bin/python`). Log: `journalctl -u basalt-qwen38`; the engine's own log: `~/.cache/basalt/<model-hash>/engine.log`.
-- **Hand operations:** systemd (`systemctl restart basalt-qwen38`) is the primary path. A side test instance on port 9932: `/srv/basalt/test-ctl.sh start|stop|status` with `basalt_config.test.json`; the production engine can be parked without sudo (`POST /unload` on 9931, restored with `POST /load`).
-- **Ops facts:** v0.7.0 binds in <1 s, model loads in ~55–90 s (`/health` reports `loading: true, percent: N` meanwhile); ~62–70 GB RAM, 15.2 GB VRAM, 0 swap; `systemctl stop` takes up to ~60 s (TimeoutStopSec; graceful TERM can be slow — the unit's control-group kill covers it).
-- **Packs on disk (switch by editing the config's `model` path):** UD-IQ3_XXS (87.6 GB, ~10 % faster, one quant step down; SHA256 b59b3500…) and UD-IQ4_XS (97.6 GB, quality-up option, needs `conversation-cache-mib: 12288`).
-
-### Client wiring
-
-- **Anything OpenAI/Anthropic-compatible:** base URL `http://127.0.0.1:9931` (or `https://llama.catherder.eu`), model `qwen3.8-flash-next-iq3_s`. `tool_choice: "required"` is accepted (grammar-enforced).
-- **Pi:** provider `llama.cpp`; `~/.pi/agent/models.json` defines four preset models — `qwen-deterministic` (0.1/0.7/10), `qwen-focused` (0.3/0.9/20), `qwen-balanced` (0.5/0.95/40), `qwen-creative` (0.7/0.98/64) — each with per-model `samplingParams` (verified: the values are sent in the request body; request fields always win server-side). Codemode is off for this model (`autoEnableCodemode: false`, MCP `exposure: deferred` — the model is unreliable in codemode at any sampling profile).
-- **Sampling presets are client-side.** Basalt has no server-side per-alias config (its multi-entry config loads one engine per entry). Requests that send no sampling get the server default (Focused).
+- **Config:** `/srv/basalt/basalt_config.json` — a two-model router config (a request's `model` field picks; one engine loaded at a time; a swap ends the other engine, clients wait through it with keep-alives; conversations survive swaps via `conversation-cache-disk-mib: 32768`):
+  - `qwen3.8-flash-next-iq3_s` — ISTA-IQ3_S pack (SHA256 35c70816…), `kv int8`, 262,144 ctx, `max-running 1`, `vision dynamic`, `fit-max-tokens`, **control vector on** (Huihui refusal-direction, layers 4–44, project/per-layer). **No sampling keys** (see [25](25-sampling-policy.md)).
+  - `qwen4-35b-a3b-nvfp4` — NVFP4 pack (SHA256 bf3508be…), same engine settings, no cvec (none exists). **No sampling keys.**
+  - **Sampling:** both models default to their pack metadata (verified: temperature 1.0 / top_p 0.95 / top_k 20 for both). See [25-sampling-policy.md](25-sampling-policy.md) for the preset history and why.
+- **Engine (shared):** `resident-experts`, grammar on, conversation cache 16 GiB / 6 slots / ≥1,024 tokens + 32 GiB disk tier.
+- **Service:** `basalt-qwen38.service` (systemd, `Conflicts=strata-qwen38.service`). `ExecStart=/srv/basalt/start-basalt-qwen38.sh` → `current`. Log: `journalctl -u basalt-qwen38`; per-model engine logs under `~/.cache/basalt/<hash>/engine.log` (two hashes now: a1369f… = Flash-Next pack, d166f… = Qwen4 pack).
+- **Hand operations:** systemd restart is the primary path. Per-model test instances: `/srv/basalt/test-ctl.sh` (Flash-Next on 9932) and `/srv/basalt/qwen4-ctl.sh` (Qwen4 on 9932); the production engine can be parked without sudo (`POST /unload` on 9931, restored with `POST /load`).
+- **Ops facts:** v0.7.0 binds in <1 s; Flash-Next loads in ~85–90 s, Qwen4 in ~44 s; a model swap costs the target model's load time (both don't fit RAM together, so RAM parking is off).
+- **Packs on disk:** ISTA-IQ3_S 88 GB, UD-IQ3_XXS 88 GB, UD-IQ4_XS 98 GB (Basalt); Qwen4-35B-A3B-NVFP4 34 GB (`/srv/basalt/models-qwen4/`); capy 64 GB edition ~110 GB.
 
 ## Inactive: Strata v0.2.24 (fallback)
 
