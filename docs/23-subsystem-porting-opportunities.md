@@ -2,7 +2,7 @@
 
 **Review date:** 2026-12-06  
 **Hardware:** Dell PowerEdge T350; Xeon E-2378, 96 GB DDR4, RTX 5060 Ti 16 GB, PCIe Gen4 x8.  
-**Baseline:** Basalt v0.6.2, Qwen3.8-Flash-Next ISTA IQ3_S; the original engine comparison was measured before driver 620, while later Basalt reference results used driver 620 + \`iommu=pt\` + a kernel update.  
+**Baseline:** Basalt v0.6.2, Qwen3.8-Flash-Next ISTA IQ3_S; the original engine comparison was measured before driver 620, while later Basalt reference results used driver 620 + `iommu=pt` + a kernel update.  
 **Status:** Engineering assessment and proposed tests. **No port or new local benchmark has been executed for this document.**
 
 ## Executive assessment
@@ -61,7 +61,7 @@ First collect:
 - drafter compute time, verify compute time, rejected drafts, emitted tokens per window, peak VRAM, and expert slots displaced.
 
 **Test sequence:** 
-1. Measure Basalt \`--spec 0\` versus its supported MTP variants (window/depth and suffix drafting). Use *exactly the same* target weights and sampler; capture load-time headroom.
+1. Measure Basalt `--spec 0` versus its supported MTP variants (window/depth and suffix drafting). Use *exactly the same* target weights and sampler; capture load-time headroom.
 2. Test whether the DFlash2 artifacts can be packaged and executed on the selected Basalt release without code modifications. If not, characterize architecture and required conversion before choosing a port.
 3. If portable, isolate a single DFlash2 loader/execution change in a branch. Keep an unchanged upstream build alongside it.
 4. Run A/B/A or ABBA pairs over 10K, 65K and 120K warm code/tool traces and 1-client/2-client loads. Require exact or acceptable output distribution parity; standard speculative verification should not change the target model's sampling distribution.
@@ -70,7 +70,7 @@ First collect:
 
 ### A2. Verification-window policy
 
-Strata's \`STRATA_SPEC_FIXED=1\` gave ~12% on one 10K decode fixture because noisy round-time measurements made the adaptive policy choose inefficient verify lengths when CPU/PCIe misses fluctuated.
+Strata's `STRATA_SPEC_FIXED=1` gave ~12% on one 10K decode fixture because noisy round-time measurements made the adaptive policy choose inefficient verify lengths when CPU/PCIe misses fluctuated.
 
 Before porting this heuristic:
 1. Find and instrument Basalt's window-selection implementation at the installed exact SHA.
@@ -93,12 +93,12 @@ Upstream Basalt v0.6.2 reference:
 
 Strata's CPU-share threshold study found a sharp **~2,048-new-token** transition on this Xeon: short chunks could avoid a fixed per-chunk PCIe streaming cost when more expert work stayed on CPU, whereas larger chunks favored GPU streaming.
 
-Basalt already has a hybrid prompt path and a Flash-Next \`prefill-cpu-share\` option, and the local defaults were quite good. The post-driver result of **1.28 s for 938 tokens** is already better than Strata's earlier 2.5 s.
+Basalt already has a hybrid prompt path and a Flash-Next `prefill-cpu-share` option, and the local defaults were quite good. The post-driver result of **1.28 s for 938 tokens** is already better than Strata's earlier 2.5 s.
 
 **Next measurements:** 338 / 512 / 938 / 1,473 / 1,767 / 2,047 / 2,465 / 4,009 tokens, both on cold prompts and attached to **50–146K cached histories**. Keep the model, driver, KV and conversation cache fixed. Report median/p95 TTFT and CPU/PCIe traffic.
 
 **Investigate in order:**
-1. Tune *supported* Basalt flags and cost-model parameters (see [Basalt tuning plan](19-basalt-flash-next-tuning-plan.md)); verify any \`gguf-hybrid-cost\` option against installed help and source before using it.
+1. Tune *supported* Basalt flags and cost-model parameters (see [Basalt tuning plan](19-basalt-flash-next-tuning-plan.md)); verify any `gguf-hybrid-cost` option against installed help and source before using it.
 2. Check whether Basalt accounts for the **per-chunk fixed cost** of streaming all experts touched by a prompt, rather than treating copy cost as proportional only to fresh token count.
 3. If the profiler shows a 1–2K transition cliff **still present on Basalt**, consider a minimal threshold/cost-model patch.
 4. Reject a port if tuning reaches the same latency or if improvements are below repeatability noise.
@@ -107,9 +107,9 @@ Basalt already has a hybrid prompt path and a Flash-Next \`prefill-cpu-share\` o
 
 ## 4. Candidate C — capy-flash concurrency scheduler (P1 conditional; high implementation cost)
 
-**Evidence:** capy-flash scored **68.0 aggregate tok/s at c=3** versus Basalt **31.7**, but only **58.7 versus 56.5 at c=2**. capy-flash also ran **20–30% slower on one client** and refused \`tool_choice: "required"\` (HTTP 400); its expert-cache occupancy fell as context histories grew, with a 25-minute soak losing decode speed (40.2 → 35.1 tok/s).
+**Evidence:** capy-flash scored **68.0 aggregate tok/s at c=3** versus Basalt **31.7**, but only **58.7 versus 56.5 at c=2**. capy-flash also ran **20–30% slower on one client** and refused `tool_choice: "required"` (HTTP 400); its expert-cache occupancy fell as context histories grew, with a 25-minute soak losing decode speed (40.2 → 35.1 tok/s).
 
-**Hypothesis:** capy-flash's per-request draft windows, small depth under concurrency (\`--draft-tokens 1\`), and verifier scheduling can pack concurrent work more effectively than Basalt's c=3 implementation in this constrained 16 GB VRAM budget.
+**Hypothesis:** capy-flash's per-request draft windows, small depth under concurrency (`--draft-tokens 1`), and verifier scheduling can pack concurrent work more effectively than Basalt's c=3 implementation in this constrained 16 GB VRAM budget.
 
 **Do not port a scheduler yet.** First:
 1. Capture CatHerder's *actual* overlap histogram (fraction of wall time with 0/1/2/3+ decode requests, excluding tool and compile time). Sanitize client identifiers and prompts.
@@ -120,7 +120,7 @@ Basalt already has a hybrid prompt path and a Flash-Next \`prefill-cpu-share\` o
 
 **Gate:** target at least **15–20% gain in verified task completions per wall-clock hour** under representative 3+ client load, with no serious protocol/quality regression. This is a proposed decision threshold, *not* a measured expectation.
 
-**Risk:** a high-effort port that loses Basalt's effective elastic expert/KV budget, parked conversation resume and strict \`tool_choice: required\` support is not acceptable.
+**Risk:** a high-effort port that loses Basalt's effective elastic expert/KV budget, parked conversation resume and strict `tool_choice: required` support is not acceptable.
 
 ## 5. Minor observation — llama.cpp cache and short decode
 
@@ -136,7 +136,7 @@ Already supported and locally successful:
 - **Elastic GPU memory allocation between expert cache and KV**; fixed partitions can starve one side.
 - **Parked conversation cache** explicitly configured at **16 GiB / six slots**; default-off was a tested regression (long history reread).
 - **Dynamic GPU vision encoder** with no resident idle VRAM cost; 2,048 image-token budget passed the local screenshot suite.
-- **Grammar-enforced tool calls** including \`tool_choice: required\`; keep the declared-tool contract for local code agents.
+- **Grammar-enforced tool calls** including `tool_choice: required`; keep the declared-tool contract for local code agents.
 - **Conversation-following expert residency**; Basalt soak improved from ~50 to ~60 tok/s as caches warmed.
 - **Fast large cold prompt prefill** versus tuned Strata; Basalt won 4K, 65K and 120K tested cold fixtures.
 - **Int8 KV** as the established quality/capacity compromise; changed precision needs a new quality check.
@@ -149,7 +149,7 @@ Do **not** port Strata's learned expert-profile policy as a presumed optimizatio
 | --- | --- | --- | --- | --- |
 | **P0** | **Current post-driver short-prefill curve** | Re-run 338–4K cold/warm and tune Basalt-supported hybrid controls | Weighted median and p95 TTFT | None or tiny |
 | **P0** | **Speculative decode instrumentation** | Pin current Basalt version, identify loaded drafter and collect accept/time/VRAM logs | Time spent in draft and verify; avoidable waste | Instrumentation only |
-| **P1** | **MTP/depth/suffix tuning** | Compare \`--spec 0\`, supported MTP depths and suffix behavior | Accepted tok/s + code/tool task completion | None |
+| **P1** | **MTP/depth/suffix tuning** | Compare `--spec 0`, supported MTP depths and suffix behavior | Accepted tok/s + code/tool task completion | None |
 | **P1** | **DFlash2 feasibility study** | Inspect Strata artifact and Basalt engine/pack format; make an isolated prototype only if compatible | Identical-weight warm context ABBA | Small-to-medium |
 | **P1** | **Verify-window policy** | Record adaptive decisions and compare table/fixed offline and in engine | Repeated >5% relevant decode gain | Small |
 | **P1** | **Real concurrency arrival trace** | Identify actual 3+ active decode fraction; rerun capy/Basalt with matched workload | Verified task finish time, p95 | None |
@@ -162,9 +162,9 @@ Do **not** port Strata's learned expert-profile policy as a presumed optimizatio
 
 Refer to [evidence handoff](17-review-evidence-and-handoff.md). The following local files are especially useful for a port feasibility decision:
 
-1. \`/srv/strata/deploy/ENGINE-ALTERNATIVES-20261203.md\` and \`/srv/strata/deploy/UPGRADE-20261202.md\`, sanitized, including exact benchmark commands and elapsed timing boundaries.
-2. \`/srv/strata/config/qwen38-iq3s.json\`, \`/srv/basalt/basalt_config.json\` and Basalt launch script, sanitized; record exact effective flags and any lossy option.
-3. \`/home/herder/inference-tests/\`: \`decode_probe.py\`, \`prefill_probe.py\`, \`concurrent_probe.py\`, \`pair120k.py\`, \`soak_agent.py\`, \`engine_gates.sh\`, and fixture metadata/hashes.
+1. `/srv/strata/deploy/ENGINE-ALTERNATIVES-20261203.md` and `/srv/strata/deploy/UPGRADE-20261202.md`, sanitized, including exact benchmark commands and elapsed timing boundaries.
+2. `/srv/strata/config/qwen38-iq3s.json`, `/srv/basalt/basalt_config.json` and Basalt launch script, sanitized; record exact effective flags and any lossy option.
+3. `/home/herder/inference-tests/`: `decode_probe.py`, `prefill_probe.py`, `concurrent_probe.py`, `pair120k.py`, `soak_agent.py`, `engine_gates.sh`, and fixture metadata/hashes.
 4. Exact **Strata DFlash2 pack/header/version**, hash and compatibility data; Basalt IQ3_S pack sections and active MTP drafter.
 5. Basalt speculative-window and CPU/PCIe profiling: window size, accepted drafts, time in draft/verify, miss/transfer latency; prefer a short sanitized CSV of many turns rather than logs containing prompt text.
 6. Captured **arrival and overlap histogram** from agent sessions, plus tool-call validity and pass/fail verifier results. Never commit private task inputs or API keys to the public repository.
