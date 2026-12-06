@@ -32,8 +32,12 @@ This documentation collects the working context, source-code research, upstream 
 22. [Current Basalt Flash-Next IQ3_S tuning plan](19-basalt-flash-next-tuning-plan.md)
 23. [Driver, IOMMU, and DRAM bandwidth validation](20-driver-iommu-and-memory-validation.md)
 24. **[Local-agent execution brief](21-agent-execution-brief.md)**
+25. **[Flash-Next quantization: IQ3 vs IQ4 and other alternatives](22-flash-next-quantization-options.md)**
 
 ## Action documents (2026-12-06)
+
+The [quantization alternatives review](22-flash-next-quantization-options.md) records measured IQ3_S/UD-IQ3_XXS/UD-IQ4_XS performance, external fidelity evidence, Mugearite hybrid, NVFP4, GSQ-RCO Coder and Gyro-L, plus a staged test plan. Quality improvements over the current ISTA pack remain unverified.
+
 
 Start with the **[local-agent execution brief](21-agent-execution-brief.md)**. It links the [evidence handoff](17-review-evidence-and-handoff.md), [Qwen4 trial](18-qwen4-evaluation-plan.md), [Basalt IQ3_S tuning](19-basalt-flash-next-tuning-plan.md), and [reboot-based driver/IOMMU and DRAM tests](20-driver-iommu-and-memory-validation.md). The host is development/staging; reboots are acceptable. None of these new experiments is claimed complete.
 

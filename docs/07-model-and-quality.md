@@ -2,6 +2,8 @@
 
 **Current baseline:** Qwen3.8-Flash-Next in an IQ3-class pack used by Strata. The **exact** variant, revision and filenames must be recovered from the local agent.
 
+**December 6 update:** for the actual deployed ISTA IQ3_S pack, measured speed comparisons, alternative model cards, RAM feasibility and recommended tests are now documented in [Flash-Next quantization alternatives](22-flash-next-quantization-options.md). The older claim that UD-IQ4_XS is the only potentially higher-quality pack compatible with 96 GB RAM is not established; SSD-backed tables and mixed-precision packs can change that tradeoff.
+
 ## Separate three different optimization decisions
 
 1. **Engine speed on identical weights**: use the same numeric model wherever possible.
