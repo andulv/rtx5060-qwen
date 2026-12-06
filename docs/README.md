@@ -33,8 +33,12 @@ This documentation collects the working context, source-code research, upstream 
 23. [Driver, IOMMU, and DRAM bandwidth validation](20-driver-iommu-and-memory-validation.md)
 24. **[Local-agent execution brief](21-agent-execution-brief.md)**
 25. **[Flash-Next quantization: IQ3 vs IQ4 and other alternatives](22-flash-next-quantization-options.md)**
+26. **[Subsystem opportunities: which competing components performed better than Basalt?](23-subsystem-porting-opportunities.md)**
 
 ## Action documents (2026-12-06)
+
+The [subsystem porting opportunities assessment](23-subsystem-porting-opportunities.md) compares *measured* Strata, capy-flash and llama.cpp subsystem results against Basalt, separates confounded cross-engine benchmarks from isolated gains, and specifies which mechanisms to tune, profile or consider porting. In particular: Strata DFlash2 / fixed verify windows, Basalt short-prefill behavior, and capy-flash's c=3 concurrency.
+
 
 The [quantization alternatives review](22-flash-next-quantization-options.md) records measured IQ3_S/UD-IQ3_XXS/UD-IQ4_XS performance, external fidelity evidence, Mugearite hybrid, NVFP4, GSQ-RCO Coder and Gyro-L, plus a staged test plan. Quality improvements over the current ISTA pack remain unverified.
 
