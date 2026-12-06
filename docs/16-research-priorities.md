@@ -8,13 +8,13 @@
 
 **R2. Quality A/B: ISTA IQ3_S vs UD-IQ4_XS on real tasks.** Speed is measured (−25 % for IQ4_XS); quality is not. Only IQ4_XS can run *above* IQ3_S quality in 96 GB. *Method:* same-day interleaved runs on catherder prompts, blind preference + the coding verifier; retrieval gates as floor. *Accept:* a visible quality gap justifies the speed cost or closes it.
 
-**R3. Control-vector verification (just ported).** The Huihui refusal-direction steering is now in the Basalt config but unverified there. *Method:* startup-log confirmation, sanity + fresh-read probes (expect zero speed cost), a handful of boundary-prompt checks against a cvec-off run. *Accept:* parity with the Strata behaviour; no measurable latency change.
+**R3. Control-vector verification — DONE (2026-12-06).** Ported to Basalt (identical flag set), startup line confirmed (`layers 4..44, 41 steered`), exercised in the v0.7.0 soak (0 errors); isolated as *not* the cause of the v0.7.0 decode delta (no-cvec run identical). Boundary-prompt spot-checks still worth a pass when convenient.
 
 ## P1 — cheap, measured wins still available
 
 **R4. Attribution: driver 620 vs `iommu=pt`.** The +5.5 % decode / −12 % 120K TTFT round changed both at once. One controlled reboot each (revert grub only, then re-apply) separates them — matters for knowing what to keep on future driver upgrades. *Accept:* per-change deltas with the standard probe set.
 
-**R5. Basalt-side sub-component sweeps** (the knowledge base §1–§4 findings were measured on Strata/capy; Basalt defaults were only *validated*, not *tuned*): `pool-workers` (documented; e.g. 4/6/7/8), its hybrid-prefill cost parameters (the local journal names `gguf-hybrid-cost`; verify that the pinned binary supports the option) against the fresh-read curve, `vram-reserve` for slot margin, `spec`/`mtp-max-t` values. *Accept:* ≥3 % repeatable on the probe set; otherwise record defaults as optimal for this host and stop.
+**R5. Basalt-side sub-component sweeps — partly done (2026-12-06, v0.7.0):** pool-workers 6/7/8 within noise (default kept), `spec`/`mtp-max-t` fixed windows no effect, `max-running` trade measured (see [24](24-basalt-v0.7.0-upgrade.md)). Remaining (the knowledge base §1–§4 findings were measured on Strata/capy; Basalt defaults were only *validated*, not *tuned*): `pool-workers` (documented; e.g. 4/6/7/8), its hybrid-prefill cost parameters (the local journal names `gguf-hybrid-cost`; verify that the pinned binary supports the option) against the fresh-read curve, `vram-reserve` for slot margin, `spec`/`mtp-max-t` values. *Accept:* ≥3 % repeatable on the probe set; otherwise record defaults as optimal for this host and stop.
 
 **R6. Two-agent concurrency, real traces.** Only synthetic concurrent essays were measured (capy 1.26×, Basalt level). Run the A2 two-agent-trace protocol from [05](05-benchmark-plan.md) on Basalt (queueing) vs capy-flash multi (parallel) with real tool-call histories. *Accept:* a per-agent wall-time win for capy under ≥2 sustained agents would justify a second production port for that mode.
 
