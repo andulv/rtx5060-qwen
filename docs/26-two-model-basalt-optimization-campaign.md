@@ -42,6 +42,10 @@ A note on v0.7.0: the Flash-Next decode regression coincides with draft acceptan
 
 Upstream pinned documentation: [Basalt v0.7.0 Qwen4 guide](https://github.com/jesdga95/basalt/blob/v0.7.0/docs/models/qwen4-35b-a3b.md), [Basalt v0.7.0 configuration](https://github.com/jesdga95/basalt/blob/v0.7.0/docs/configuration/index.md).
 
+## Parallel operator log review (no change to performance work order)
+
+[28 — Qwen4 autonomous reasoning behavior](28-qwen4-reasoning-behavior-and-log-review.md) records user observations of quick Qwen4 choices (~100 points in many runs; up to 125 at `high`) and a `Focused + xhigh` context-compaction case. This is an **evidence review of existing logs**, not authorization to modify agent instructions, screenshot methods, Basalt sampling defaults, model-selection policy or the performance experiment order. The operator will check real effort propagation and reasoning history before deciding whether higher-precision weights or altered checkpoint computation merit testing.
+
 ## Phase 0 — Finish existing work, freeze per-model controls (P0)
 
 1. Wait for the ongoing Mensa/browser run to complete; preserve its output and summarize the *already-collected* results separately. Do not interfere with or extend this testing.

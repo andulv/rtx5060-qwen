@@ -6,6 +6,12 @@
 
 **AUTHORITATIVE PLANS:** [26 — optimize Qwen4 and Flash-Next independently](26-two-model-basalt-optimization-campaign.md) and [27 — concurrent requests/context capacity](27-concurrency-and-context-capacity.md).
 
+## New operator evidence review (2026-12-06)
+
+The user reports that **Flash-Next Focused** performs particularly well on autonomous visual/browser Mensa runs, whereas **Qwen4** is very fast and has scored 125 at `high` (~7–8 minutes) but often ~100. A Qwen4 `Focused + xhigh` run required context compaction. **Before attributing this to quantization, inspect the EXISTING logs** for actual reasoning effort propagation, reasoning-token allocation per puzzle, timing of answer/click, `preserve_reasoning`, and compaction. The operator is reviewing logs; do not start a new experiment or interfere with active tests. See [28 — Qwen4 reasoning behavior / log-review handoff](28-qwen4-reasoning-behavior-and-log-review.md).
+
+**Out of scope for the investigation:** prescribing problem-solving steps in the prompt, changing vision/screenshot tools, or substituting text puzzles. Preserve minimal instructions and the complete visual browser workflow. Do not conflate this investigation with the separate engine-speed campaign.
+
 ## Decisions already made
 
 - **Both Qwen4-35B-A3B NVFP4 and Qwen3.8-Flash-Next ISTA IQ3_S are retained.** We are optimizing each model's speed, latency, resource use and performance under useful load. This is **not** another model-comparison or model-selection campaign.

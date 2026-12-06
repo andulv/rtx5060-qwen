@@ -45,6 +45,12 @@ Before the current policy, we ran Flash-Next at a server-side default of **Focus
 {"temperature": 0.7, "top_p": 0.98, "top_k": 64}  // Creative
 ```
 
+## Follow-up visual/browser observations — operator report (2026-12-06)
+
+**Preliminary, not yet a per-request/per-item log analysis:** The user reports that **Flash-Next Focused** appears to give the strongest results on the full autonomous visual/browser Mensa task. Qwen4 can reach **125** at `high` in **7–8 minutes**, yet often completes quickly with results near **100**. A Qwen4 `Focused + xhigh` run consumed context and triggered compaction, whereas typical full runs remain under ~100K context. This is a potential **reasoning-allocation / early-decision** issue, not evidence that the screenshot tools need changing. **Focused is not reinstated as the universal server default.**
+
+Before changing any sampling or recommending a new checkpoint, the operator will inspect **effective reasoning effort, per-puzzle thinking tokens, first-click timing, prior-turn reasoning preservation and compaction**. The detailed evidence requirements, competing explanations and model-level follow-ups are in [28 — Qwen4 reasoning behavior / log review](28-qwen4-reasoning-behavior-and-log-review.md). Keep the original visual/browser task with minimal instructions. Do **not** pursue prompt scaffolding or an image-to-text replacement as a remedy.
+
 ## Model-specific notes we measured
 
 - **Flash-Next at 0.3 ("Focused") scored IQ 131** on the Mensa browser test with thinking `low` (2026-12-06) — the model is robust well below its recommended 1.0. It ran production traffic at 0.3 for a day with 0 errors across 308+286 soak turns. Cold sampling is safe for this model on this hardware.
