@@ -8,7 +8,7 @@ This documentation collects the working context, source-code research, upstream 
 
 ## Current agent handoff — read this first
 
-**After the ongoing visual Mensa/browser tests finish**, follow [26 — two-model Basalt optimization campaign](26-two-model-basalt-optimization-campaign.md) and the [current execution brief](21-agent-execution-brief.md). Tune Qwen4 drafting/PLE and recover Flash-Next's v0.7.0 single-stream decode; then tune each model's prefill/cache/concurrency. **Not in scope:** selecting a single model, retesting the extreme nondefault-sampling incident, model-router swap cost. Historical plans below remain for reference only.
+**After the ongoing visual Mensa/browser tests finish**, follow [26 — two-model Basalt optimization campaign](26-two-model-basalt-optimization-campaign.md), [27 — concurrency and context capacity](27-concurrency-and-context-capacity.md) and the [current execution brief](21-agent-execution-brief.md). Tune Qwen4 drafting/PLE and recover Flash-Next's v0.7.0 single-stream decode; then tune each model's prefill/cache/concurrency. **Not in scope:** selecting a single model, retesting the extreme nondefault-sampling incident, model-router swap cost. Historical plans below remain for reference only.
 
 ## Reading order
 
@@ -41,8 +41,12 @@ This documentation collects the working context, source-code research, upstream 
 27. **[Flash-Next quantization: IQ3 vs IQ4 and other alternatives](22-flash-next-quantization-options.md)**
 28. **[Subsystem opportunities: which competing components performed better than Basalt?](23-subsystem-porting-opportunities.md)**
 29. **[Current two-model Basalt optimization campaign — START AFTER MENSA](26-two-model-basalt-optimization-campaign.md)**
+30. **[Concurrency and context capacity — Basalt v0.7.0](27-concurrency-and-context-capacity.md)**
 
 ## Action documents (2026-12-06)
+
+The [concurrency and context study](27-concurrency-and-context-capacity.md) records the Basalt v0.7.0 Flash-Next c=2/3 throughput gains (56.8/62.3 aggregate tok/s), the unknown long-context saturation and unmeasured local Qwen4 multi-client throughput. It specifies 1–8 client load tests, shared KV-pool/preemption metrics, Qwen4's optional **512K/1M native** context trials and separate Flash-Next YaRN experiments. No extended-context test has been claimed complete.
+
 
 The [subsystem porting opportunities assessment](23-subsystem-porting-opportunities.md) compares *measured* Strata, capy-flash and llama.cpp subsystem results against Basalt, separates confounded cross-engine benchmarks from isolated gains, and specifies which mechanisms to tune, profile or consider porting. In particular: Strata DFlash2 / fixed verify windows, Basalt short-prefill behavior, and capy-flash's c=3 concurrency.
 

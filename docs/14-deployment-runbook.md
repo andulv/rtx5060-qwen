@@ -27,6 +27,14 @@ What runs where, how to operate it, and how to fall back. Companion to the [engi
 - **Ops facts:** v0.7.0 binds in <1 s; Flash-Next loads in ~85–90 s, Qwen4 in ~44 s; a model swap costs the target model's load time (both don't fit RAM together, so RAM parking is off).
 - **Packs on disk:** ISTA-IQ3_S 88 GB, UD-IQ3_XXS 88 GB, UD-IQ4_XS 98 GB (Basalt); Qwen4-35B-A3B-NVFP4 34 GB (`/srv/basalt/models-qwen4/`); capy 64 GB edition ~110 GB.
 
+## Concurrent requests and context capacity: current state
+
+Both production model entries currently use `max-running=1`, `max-context=262144`, `kv=int8` and the shared KV pool. The configured 16 GiB / six-slot conversation cache holds **parked histories**, not six simultaneous running requests.
+
+**Flash-Next v0.7.0 tested:** `max-running=3` with 2 active requests **56.8 tok/s aggregate** and 3 active **62.3 tok/s aggregate**, without aggregate collapse in short synthetic essays. **Long 100–200K multi-agent contexts and >3 active requests are not locally tested.**
+
+**Qwen4:** no local concurrency matrix yet. Upstream Basalt supports **1,048,576 native context**, but current config remains **262,144**. Test 524288 and 1048576 **at one active request first**; do not assume 1M works well on 96 GB RAM. Flash-Next stays at native 262K pending a separate YaRN experiment. See [27](27-concurrency-and-context-capacity.md) for memory behavior, staged tests, and stop criteria.
+
 ## Inactive: Strata v0.2.24 (fallback)
 
 - **Install:** `/srv/strata/` — git checkout at tag `v0.2.24` (source tree; binaries in `terminal/engine/`). `deploy/srv.sh start|stop|status` runs it by hand; systemd unit `strata-qwen38.service` (disabled during the Basalt trial; `Conflicts` handles the mutual exclusion if both enabled).
@@ -37,7 +45,7 @@ What runs where, how to operate it, and how to fall back. Companion to the [engi
 
 ## Reference install: capy-flash v0.17.0 (not production)
 
-- `/home/herder/capy-flash/` (release + `flash-next-64gb` model, 109 GB, SHA256SUMS verified; hand-runner `capy-ctl.sh`). The only engine with working parallel requests on this card (`--max-concurrency 3 --kv-ram-active --draft-tokens 1`: 1.26× aggregate at 2 clients, 68 tok/s at 3) at a 20–30 % single-stream cost and with `tool_choice: "required"` refused. Run it on a different port if ever needed (RAM: only one engine at a time).
+- `/home/herder/capy-flash/` (release + `flash-next-64gb` model, 109 GB, SHA256SUMS verified; hand-runner `capy-ctl.sh`). Historically the only engine with a measured aggregate concurrency gain under Basalt v0.6.2; **Basalt v0.7.0 now also improves at c=3 in the synthetic tests** (`--max-concurrency 3 --kv-ram-active --draft-tokens 1`: 1.26× aggregate at 2 clients, 68 tok/s at 3) at a 20–30 % single-stream cost and with `tool_choice: "required"` refused. Run it on a different port if ever needed (RAM: only one engine at a time).
 
 ## Tooling (probes and gates)
 
@@ -60,6 +68,6 @@ What runs where, how to operate it, and how to fall back. Companion to the [engi
 
 - After any reboot: `sudo /home/herder/system-tweaks.sh --now` (persistence mode; swappiness sticks via `/etc/sysctl.d/99-llm.conf`), then `--verify` (driver 620.73.04, IOMMU `identity`).
 - After any driver upgrade: reboot immediately — the mixed userspace/kernel-module state degrades the engine severely (measured 35 vs 60 tok/s) and breaks NVML.
-- Basalt version pinning: the release is a moving target; record the version + pack SHA in any future benchmark. Current: v0.6.2, ISTA-IQ3_S pack as above.
+- Basalt version pinning: the release is a moving target; record the version + pack SHA in any future benchmark. Current: v0.7.0, both model packs as above.
 - Watch `/health` during engine loads (progress percent) and `journalctl -u basalt-qwen38` for restarts.
 - The engine answer sanity check: "What is 17 times 23?" at temperature 0 → `391` (identical across Strata and Basalt on the same weights).

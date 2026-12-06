@@ -4,7 +4,7 @@
 
 **START CONDITION:** only after the ongoing Mensa/visual/browser tests are finished and results saved. The local operator/agent owns the test session; do not interrupt it. Once idle, start this campaign using the staging/test profile. The server is dev/staging and controlled restarts are allowed.
 
-**AUTHORITATIVE PLAN:** [26 — optimize Qwen4 and Flash-Next independently](26-two-model-basalt-optimization-campaign.md).
+**AUTHORITATIVE PLANS:** [26 — optimize Qwen4 and Flash-Next independently](26-two-model-basalt-optimization-campaign.md) and [27 — concurrent requests/context capacity](27-concurrency-and-context-capacity.md).
 
 ## Decisions already made
 
@@ -18,8 +18,9 @@
 1. **After Mensa completes:** preserve results, record current v0.7.0 binaries/configs, pack hashes, sampler, actual loaded drafter, system and baseline on **each** model.
 2. **Qwen4:** compare drafting off vs DFlash2 vs MTP with small `spec` sweep; compare PLE `direct` versus `ram` (then `ple-inflight` only if needed); verify expert hit rates and single/multi-client performance.
 3. **Flash-Next:** reproduce v0.6.2 → 0.7.0 single-stream decode regression with **comparable actual token counts**, `spec 0` and MTP; profile draft/verify before patching. Then tune **338–8K fresh-read hybrid prefill** and CPU/GPU share with the new driver.
-4. **Both:** test model-specific expert/KV/VRAM budgeting, `max-running=1/2/3`, tool/vision gates and parked 5–6 histories. Apply only reproducible speed/latency gains with no unacceptable functionality or memory regressions.
-5. **Only if justified:** prototype a **small** targeted Basalt patch (for example, Flash-Next draft verify path, DFlash2 compatibility or better fixed-window policy), benchmark unchanged upstream vs patch and report maintenance cost.
+4. **Both:** follow [27](27-concurrency-and-context-capacity.md): test `max-running 1/2/3/4`, then 6/8 only if useful, under short and long active histories. Compare parallel execution against queueing; capture KV preemption, expert-cache behavior, tool/vision validity and task completion. Flash-Next v0.7.0 has reached 62.3 aggregate tok/s at c=3 short synthetic decode. Qwen4's local parallel limit is unknown.
+5. **Context:** Qwen4 has native 1,048,576 support; test 524288 and then 1048576 at **one active request first**, with retrieval and memory gates. Flash-Next's 262144 remains native control; optional >262K requires a separate YaRN experiment after other speed tuning.
+6. **Only if justified:** prototype a **small** targeted Basalt patch (for example, Flash-Next draft verify path, DFlash2 compatibility or better fixed-window policy), benchmark unchanged upstream vs patch and report maintenance cost.
 
 Use the test instance and recovery methods in [deployment runbook](14-deployment-runbook.md). Keep production settings intact as control. Leave any unrelated system driver/IOMMU project separate.
 

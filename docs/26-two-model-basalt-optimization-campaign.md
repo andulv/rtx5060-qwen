@@ -131,6 +131,16 @@ Strata previously improved warm long-history speed with **DFlash2** and achieved
 
 **Flash-Next phase deliverable:** `docs/results/YYYY-MM-DD-flash-next-v070-recovery-and-prefill.md`, per-window trace, most efficient settings, any isolated patch with upstream-vs-patched comparison.
 
+## Additional required track: concurrent requests and context capacity (P1/P2)
+
+Read [27 — concurrency and context capacity](27-concurrency-and-context-capacity.md) before modifying `max-running` or `max-context`. This supplements, rather than replaces, the earlier separate Qwen4 drafter/PLE and Flash-Next regression/prefill steps.
+
+- **Measured on Flash-Next in Basalt v0.7.0:** `max-running=3` yields **56.8 tok/s** at 2 active and **62.3 tok/s** at 3 active decodes (short synthetic essay). The older **31.7 tok/s** c=3 result is from v0.6.2; **not** evidence that current batching stalls. Three long 100–200K agent histories are untested.
+- **Qwen4 concurrency:** no local c>=2 matrix. Do not claim a numeric saturation threshold.
+- **Current configured context on both models:** 262,144 tokens, int8 KV and `max-running=1`. **Qwen4 supports native 1,048,576** in pinned upstream v0.7.0 docs, but has no local >262K measurement. First test 524,288 with **one** request, then 1,048,576 if safe. **Flash-Next stays at native 262K** unless an optional YaRN extension passes fresh short-context and long-context quality/speed gates.
+- Test **max-running 1/2/3/4** for each model, then 6/8 only if useful, with short (8–16K) and long (64–128K, later 200–240K) active histories. Compare queued versus parallel useful completion time. Keep the shared KV pool enabled; capture GPU expert-cache displacement, KV preemption, RAM/VRAM, TTFT p95 and task completion.
+- Only combine longer context and multiple simultaneous requests **after each axis is stable separately**. Preserve the 16 GiB / six parked-slot conversation cache and safety reserves. An increased context ceiling or slot count alone is not an improvement.
+
 ## Phase 3 — Validate gains for each model (P1)
 
 With the same engine version and pack per model, test selected profiles against its **own** untouched baseline:
@@ -154,7 +164,7 @@ If Qwen4's DFlash2 and Flash-Next's MTP prefer different tunings, **keep two ind
 | **3** | Qwen4 PLE | `direct` vs `ram`, then inflight only if direct path matters | Reject RAM mode if it starves cache |
 | **4** | Flash-Next regression | Same-pack v0.6.2 vs v0.7.0, `spec 0` + MTP, fixed output-length protocol | Small patch only if isolated |
 | **5** | Flash-Next prefill | 338–8K short-read curve; controlled CPU/GPU share | Keep measured weighted TTFT win |
-| **6** | Both model resources/concurrency | Cache, KV, `max-running 1/2/3`, real tasks | Choose **per-model** profile |
+| **6** | Both model resources/concurrency | [27](27-concurrency-and-context-capacity.md): KV, max-running 1/2/3/4 (optional 6/8), short and long histories; Qwen4 512K/1M solo before combined tests | Choose **per-model** context and slot profile |
 | **7** | Conditional patches | DFlash2 FN port, fixed verify-window or targeted scheduler changes | Do not start absent a measured bottleneck |
 
 **No part of this plan requires changing model defaults, choosing a single winner, solving the outlier repetition issue or optimizing model swaps.** Preserve restarts and rollbacks, use the existing test port `9932`, and keep operator-owned browser testing untouched.
