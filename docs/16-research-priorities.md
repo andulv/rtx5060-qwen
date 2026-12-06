@@ -1,10 +1,10 @@
 # Research priorities — what is worth testing next
 
-**Snapshot:** 2026-12-06. Basalt v0.6.2 (ISTA-IQ3_S) is in production and has beaten tuned Strata on every measured axis; the system floor (driver 620, `iommu=pt`) is applied. What remains is ranked by expected value. Full context: [results](results/2026-12-05-engine-comparison.md), [knowledge base](15-subcomponent-knowledge-base.md), [runbook](14-deployment-runbook.md).
+**Snapshot:** 2026-12-06. Basalt v0.6.2 (ISTA-IQ3_S) is in production and has improved most cold-prompt latency measurements versus tuned Strata while matching its decode speed; the system floor (driver 620, `iommu=pt`) is applied. What remains is ranked by expected value. Full context: [results](results/2026-12-05-engine-comparison.md), [knowledge base](15-subcomponent-knowledge-base.md), [runbook](14-deployment-runbook.md).
 
 ## P0 — open decisions
 
-**R1. Qwen4-35B-A3B cross-model evaluation.** The largest open question ([11](11-qwen4-day-one-assessment.md), [12](12-qwen4-performance-expectations-2026-12-06.md)). All experts GPU-resident on this card → likely far higher throughput, possibly lower ceiling on hard reasoning. Run the existing gate suite + a real catherder agent trace A/B against Flash-Next IQ3_S; decide the production model, then revisit the fork-base ADR. *Method:* Basalt Qwen4 pack vs current, identical fixtures; measure quality (retrieval, coding verifier, agent task completion) and wall time. *Accept:* a quality-parity result with a wall-time win switches the model; otherwise close the question.
+**R1. Qwen4-35B-A3B cross-model evaluation.** The largest open question ([11](11-qwen4-day-one-assessment.md), [12](12-qwen4-performance-expectations-2026-12-06.md)). Published single-5060-Ti Basalt profiles report high GPU expert-hit rates but not total expert residency → potentially much higher throughput, possibly lower ceiling on hard reasoning. Run the existing gate suite + a real catherder agent trace A/B against Flash-Next IQ3_S; decide the production model, then revisit the fork-base ADR. *Method:* Basalt Qwen4 pack vs current, identical fixtures; measure quality (retrieval, coding verifier, agent task completion) and wall time. *Accept:* a quality-parity result with a wall-time win switches the model; otherwise close the question.
 
 **R2. Quality A/B: ISTA IQ3_S vs UD-IQ4_XS on real tasks.** Speed is measured (−25 % for IQ4_XS); quality is not. Only IQ4_XS can run *above* IQ3_S quality in 96 GB. *Method:* same-day interleaved runs on catherder prompts, blind preference + the coding verifier; retrieval gates as floor. *Accept:* a visible quality gap justifies the speed cost or closes it.
 
@@ -14,7 +14,7 @@
 
 **R4. Attribution: driver 620 vs `iommu=pt`.** The +5.5 % decode / −12 % 120K TTFT round changed both at once. One controlled reboot each (revert grub only, then re-apply) separates them — matters for knowing what to keep on future driver upgrades. *Accept:* per-change deltas with the standard probe set.
 
-**R5. Basalt-side sub-component sweeps** (the knowledge base §1–§4 findings were measured on Strata/capy; Basalt defaults were only *validated*, not *tuned*): `expert-cpu-threads` (4–8), its hybrid-prefill cost parameters (`gguf-hybrid-cost`) against the fresh-read curve, `vram-reserve` for slot margin, `spec`/`mtp-max-t` values. *Accept:* ≥3 % repeatable on the probe set; otherwise record defaults as optimal for this host and stop.
+**R5. Basalt-side sub-component sweeps** (the knowledge base §1–§4 findings were measured on Strata/capy; Basalt defaults were only *validated*, not *tuned*): `pool-workers` (documented; e.g. 4/6/7/8), its hybrid-prefill cost parameters (the local journal names `gguf-hybrid-cost`; verify that the pinned binary supports the option) against the fresh-read curve, `vram-reserve` for slot margin, `spec`/`mtp-max-t` values. *Accept:* ≥3 % repeatable on the probe set; otherwise record defaults as optimal for this host and stop.
 
 **R6. Two-agent concurrency, real traces.** Only synthetic concurrent essays were measured (capy 1.26×, Basalt level). Run the A2 two-agent-trace protocol from [05](05-benchmark-plan.md) on Basalt (queueing) vs capy-flash multi (parallel) with real tool-call histories. *Accept:* a per-agent wall-time win for capy under ≥2 sustained agents would justify a second production port for that mode.
 
@@ -33,3 +33,16 @@ Strata-style parallel slots on 16 GB, learned expert profiles, draft-vocabulary 
 ## Standing method
 
 Every test: same-day control, the standard probe set (`engine_gates.sh`), quality gates before speed claims, versions + pack SHA256 recorded. Negative results go into the knowledge base — they are the porting knowledge.
+
+## Detailed execution update — 2026-12-06
+
+The local agent can now use an explicit [execution brief](21-agent-execution-brief.md) and four step-by-step plans:
+
+- [Review and required local files](17-review-evidence-and-handoff.md): sanitize the journal, harness and exact configuration; do not add private conversation content to this public repo.
+- [Qwen4 model evaluation](18-qwen4-evaluation-plan.md): same-engine-version control if possible; >=20 verified coding-agent tasks, mandatory tool calls, conversation resume, 1/2 clients, MTP/DFlash2 and PLE placement.
+- [Basalt IQ3_S tuning](19-basalt-flash-next-tuning-plan.md): new post-driver baseline, worker sweep, 338–2,000-token hybrid prefill, cache and drafter policy. Require a measured real-workload gain.
+- [Reboot-based driver/IOMMU + DRAM validation](20-driver-iommu-and-memory-validation.md): A/B/A with fixed kernel and driver, optional 2x2 driver matrix, verify the implausible 74 GB/s physical DDR4 reading.
+
+Since reboot is acceptable on this development/staging server, the IOMMU study is now a practical P1 task rather than an operational risk that should be skipped. Still require a known-good boot/driver recovery path.
+
+**Corrections to earlier phrasing:** “every measured axis” overstated the cold-prompt results; the two-client aggregate advantage of capy-flash over Basalt is only ~4% in the recorded synthetic case; ~99.5% Qwen4 GPU expert hits do not mean full GPU residency; and the reported ~74 GB/s from seven processes is not proven physical DDR4 bandwidth (dual-channel DDR4-3200 ceiling 51.2 GB/s). Existing measurements stay in their original reports, with methodology caveats.

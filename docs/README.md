@@ -27,6 +27,15 @@ This documentation collects the working context, source-code research, upstream 
 17. **[RESULTS: engine comparison, Strata vs Basalt vs capy-flash (2026-12-05/06)](results/2026-12-05-engine-comparison.md)**
 18. **[Sub-component knowledge base — measured findings for porting (2026-12-06)](15-subcomponent-knowledge-base.md)**
 19. **[Research priorities — what to test next (2026-12-06)](16-research-priorities.md)**
+20. **[Review, requested local evidence, and handoff](17-review-evidence-and-handoff.md)**
+21. **[Qwen4-35B-A3B evaluation plan](18-qwen4-evaluation-plan.md)**
+22. [Current Basalt Flash-Next IQ3_S tuning plan](19-basalt-flash-next-tuning-plan.md)
+23. [Driver, IOMMU, and DRAM bandwidth validation](20-driver-iommu-and-memory-validation.md)
+24. **[Local-agent execution brief](21-agent-execution-brief.md)**
+
+## Action documents (2026-12-06)
+
+Start with the **[local-agent execution brief](21-agent-execution-brief.md)**. It links the [evidence handoff](17-review-evidence-and-handoff.md), [Qwen4 trial](18-qwen4-evaluation-plan.md), [Basalt IQ3_S tuning](19-basalt-flash-next-tuning-plan.md), and [reboot-based driver/IOMMU and DRAM tests](20-driver-iommu-and-memory-validation.md). The host is development/staging; reboots are acceptable. None of these new experiments is claimed complete.
 
 ## Priority change (2026-12-05)
 
@@ -36,9 +45,9 @@ This documentation collects the working context, source-code research, upstream 
 
 **Update 2026-12-06: the local results have arrived.** See [RESULTS: engine comparison](results/2026-12-05-engine-comparison.md):
 
-- **Basalt v0.6.2 with the locally converted ISTA-IQ3_S pack beat tuned Strata on every prompt shape with identical weights** (Class A: 4K TTFT −33 %, 120K cold −13 %, decode equal, same RAM/VRAM) and passed every quality gate plus a 40-minute agent soak with 0 errors. The conversation-resume failure observed on Strata did not reproduce. **Deployed as production** ([runbook](14-deployment-runbook.md)).
-- **capy-flash won concurrency** (1.26× at 2 clients, 68 tok/s at 3) at a 20–30 % single-stream cost and a `tool_choice: required` incompatibility — kept as a reference install, not production.
-- The driver/IOMMU round added a further **+5.5 % decode and −12 % 120K TTFT** ([measured](13-system-and-driver-tuning.md)).
+- **Basalt v0.6.2 with the locally converted ISTA-IQ3_S pack improved most measured cold-prompt latency cases relative to tuned Strata on the same source weights** (Class A: 4K TTFT −33 %, 120K cold −13 %, decode equal, same RAM/VRAM) and passed every quality gate plus a 40-minute agent soak with 0 errors. The conversation-resume failure observed on Strata did not reproduce. **Deployed as production** ([runbook](14-deployment-runbook.md)).
+- **capy-flash increased aggregate throughput in concurrency tests** (1.26× over its own one-client run at 2 clients; only ~4% higher aggregate than Basalt c=2 in the recorded tests; 68 tok/s at 3) at a 20–30 % single-stream cost and a `tool_choice: required` incompatibility — kept as a reference install, not production.
+- The combined driver/IOMMU/kernel round added a further **+5.5 % decode and −12 % 120K TTFT** (individual causes unisolated) ([measured](13-system-and-driver-tuning.md)).
 - The Qwen4-35B-A3B cross-model question (docs 11/12) is still open and now the main pending decision, alongside the fork-base ADR.
 
 Standing principles:

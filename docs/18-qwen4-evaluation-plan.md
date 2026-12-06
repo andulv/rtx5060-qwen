@@ -52,6 +52,10 @@ Run the existing quality gates before speed measurements:
 
 Gate: **no invalid tool calls, no corrupt restore, no unexpected abort**. If a basic gate fails, record the trace and stop performance conclusions until it is explained.
 
+### Control-vector and prompt-contract parity
+
+The local 16-research-priorities document records a recently ported Huihui refusal-direction **control vector** whose Basalt behavior has not yet been verified. Use **control vectors OFF** for the initial cross-model quality/performance baseline unless equivalent, validated vectors exist for both models. Keep any control-vector-on trial explicitly separate, log the vector digest and confirm startup logs. This avoids confusing an output-steering experiment with a model-quality comparison.
+
 ## Phase Q2 — Real coding-agent benchmark (the primary decision)
 
 Build a fixed **20-task minimum** bank from real coding workflows. Prefer task traces previously completed by the incumbent model, with deterministic verifiers. Suggested strata:
