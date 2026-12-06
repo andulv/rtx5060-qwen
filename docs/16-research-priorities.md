@@ -1,5 +1,7 @@
 # Research priorities — what is worth testing next
 
+**Scope update (2026-12-06):** **Both Qwen4-35B-A3B and Flash-Next IQ3_S are retained.** The current objective is **independent speed and latency optimization for each**. Do not resume cross-model selection, nondefault-sampling loop investigation or model-switch cost analysis. Start only after the current Mensa/browser tests finish. Follow [the current execution brief](21-agent-execution-brief.md) and [26 — two-model performance campaign](26-two-model-basalt-optimization-campaign.md). The priorities below are a historical snapshot and are superseded where they conflict.
+
 **Snapshot:** 2026-12-06. Basalt v0.6.2 (ISTA-IQ3_S) is in production and has improved most cold-prompt latency measurements versus tuned Strata while matching its decode speed; the system floor (driver 620, `iommu=pt`) is applied. What remains is ranked by expected value. Full context: [results](results/2026-12-05-engine-comparison.md), [knowledge base](15-subcomponent-knowledge-base.md), [runbook](14-deployment-runbook.md).
 
 ## P0 — open decisions

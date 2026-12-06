@@ -1,10 +1,14 @@
 # RTX 5060 Ti / Qwen inference research
 
 **Research snapshot:** 2026-12-06  
-**Status:** engine evaluation complete — **Basalt v0.7.0 two-model router in production** (Flash-Next IQ3_S + Qwen4-35B-A3B NVFP4, both at pack-default sampling); fork decision still open.  
+**Status:** **Both Flash-Next IQ3_S and Qwen4-35B-A3B NVFP4 are retained in Basalt v0.7.0.** The current work is separate optimization of each, not choosing one model. Current sampling comes from pack defaults; the performance campaign begins after the existing Mensa/browser test runs have ended.  
 **Target:** one NVIDIA RTX 5060 Ti 16 GB, Intel Xeon E-2378 (8C/16T), 96 GB DDR4, Linux/CUDA, principally Qwen3.8-Flash-Next IQ3-class inference.
 
 This documentation collects the working context, source-code research, upstream engines, proposed single-machine engine fork, benchmark protocol, experiments, risks, and decision criteria. It is a **research and execution plan**, not a claim that a custom engine already outperforms upstream.
+
+## Current agent handoff — read this first
+
+**After the ongoing visual Mensa/browser tests finish**, follow [26 — two-model Basalt optimization campaign](26-two-model-basalt-optimization-campaign.md) and the [current execution brief](21-agent-execution-brief.md). Tune Qwen4 drafting/PLE and recover Flash-Next's v0.7.0 single-stream decode; then tune each model's prefill/cache/concurrency. **Not in scope:** selecting a single model, retesting the extreme nondefault-sampling incident, model-router swap cost. Historical plans below remain for reference only.
 
 ## Reading order
 
@@ -29,13 +33,14 @@ This documentation collects the working context, source-code research, upstream 
 19. **[Research priorities — what to test next (2026-12-06)](16-research-priorities.md)**
 20. **[Basalt v0.7.0 upgrade — measured findings (2026-12-06)](24-basalt-v0.7.0-upgrade.md)**
 21. **[Sampling policy — presets, defaults, and why (2026-12-06)](25-sampling-policy.md)**
-20. **[Review, requested local evidence, and handoff](17-review-evidence-and-handoff.md)**
-21. **[Qwen4-35B-A3B evaluation plan](18-qwen4-evaluation-plan.md)**
-22. [Current Basalt Flash-Next IQ3_S tuning plan](19-basalt-flash-next-tuning-plan.md)
-23. [Driver, IOMMU, and DRAM bandwidth validation](20-driver-iommu-and-memory-validation.md)
-24. **[Local-agent execution brief](21-agent-execution-brief.md)**
-25. **[Flash-Next quantization: IQ3 vs IQ4 and other alternatives](22-flash-next-quantization-options.md)**
-26. **[Subsystem opportunities: which competing components performed better than Basalt?](23-subsystem-porting-opportunities.md)**
+22. **[Review, requested local evidence, and handoff](17-review-evidence-and-handoff.md)**
+23. **[Qwen4-35B-A3B evaluation plan](18-qwen4-evaluation-plan.md)**
+24. [Current Basalt Flash-Next IQ3_S tuning plan](19-basalt-flash-next-tuning-plan.md)
+25. [Driver, IOMMU, and DRAM bandwidth validation](20-driver-iommu-and-memory-validation.md)
+26. **[Local-agent execution brief](21-agent-execution-brief.md)**
+27. **[Flash-Next quantization: IQ3 vs IQ4 and other alternatives](22-flash-next-quantization-options.md)**
+28. **[Subsystem opportunities: which competing components performed better than Basalt?](23-subsystem-porting-opportunities.md)**
+29. **[Current two-model Basalt optimization campaign — START AFTER MENSA](26-two-model-basalt-optimization-campaign.md)**
 
 ## Action documents (2026-12-06)
 
@@ -45,7 +50,7 @@ The [subsystem porting opportunities assessment](23-subsystem-porting-opportunit
 The [quantization alternatives review](22-flash-next-quantization-options.md) records measured IQ3_S/UD-IQ3_XXS/UD-IQ4_XS performance, external fidelity evidence, Mugearite hybrid, NVFP4, GSQ-RCO Coder and Gyro-L, plus a staged test plan. Quality improvements over the current ISTA pack remain unverified.
 
 
-Start with the **[local-agent execution brief](21-agent-execution-brief.md)**. It links the [evidence handoff](17-review-evidence-and-handoff.md), [Qwen4 trial](18-qwen4-evaluation-plan.md), [Basalt IQ3_S tuning](19-basalt-flash-next-tuning-plan.md), and [reboot-based driver/IOMMU and DRAM tests](20-driver-iommu-and-memory-validation.md). The host is development/staging; reboots are acceptable. None of these new experiments is claimed complete.
+Use the **[current local-agent execution brief](21-agent-execution-brief.md)** and **[26 — active two-model campaign](26-two-model-basalt-optimization-campaign.md)**, not the old model-selection sequence. It links the [evidence handoff](17-review-evidence-and-handoff.md), [Qwen4 trial](18-qwen4-evaluation-plan.md), [Basalt IQ3_S tuning](19-basalt-flash-next-tuning-plan.md), and [reboot-based driver/IOMMU and DRAM tests](20-driver-iommu-and-memory-validation.md). The host is development/staging; reboots are acceptable. None of these new experiments is claimed complete.
 
 ## Priority change (2026-12-05)
 
@@ -58,7 +63,7 @@ Start with the **[local-agent execution brief](21-agent-execution-brief.md)**. I
 - **Basalt v0.6.2 with the locally converted ISTA-IQ3_S pack improved most measured cold-prompt latency cases relative to tuned Strata on the same source weights** (Class A: 4K TTFT −33 %, 120K cold −13 %, decode equal, same RAM/VRAM) and passed every quality gate plus a 40-minute agent soak with 0 errors. The conversation-resume failure observed on Strata did not reproduce. **Deployed as production** ([runbook](14-deployment-runbook.md)).
 - **capy-flash increased aggregate throughput in concurrency tests** (1.26× over its own one-client run at 2 clients; only ~4% higher aggregate than Basalt c=2 in the recorded tests; 68 tok/s at 3) at a 20–30 % single-stream cost and a `tool_choice: required` incompatibility — kept as a reference install, not production.
 - The combined driver/IOMMU/kernel round added a further **+5.5 % decode and −12 % 120K TTFT** (individual causes unisolated) ([measured](13-system-and-driver-tuning.md)).
-- The Qwen4-35B-A3B cross-model question (docs 11/12) is still open and now the main pending decision, alongside the fork-base ADR.
+- **Superseded:** Both Qwen4 and Flash-Next are retained. The current decision is the best **per-model performance configuration**, not which model survives. Follow [26](26-two-model-basalt-optimization-campaign.md).
 
 Standing principles:
 

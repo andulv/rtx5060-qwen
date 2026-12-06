@@ -1,5 +1,7 @@
 # Qwen3.8-Flash-Next quantization alternatives: quality, speed and RAM
 
+**Current priority (2026-12-06):** Defer extra pack downloads and cross-quantization selection until the **current two-model Basalt performance campaign** has tested supported engine controls. This document remains a candidate/reference list, not an immediate order to replace either retained model. See [26](26-two-model-basalt-optimization-campaign.md).
+
 **Research snapshot:** 2026-12-06
 **Target:** Basalt, one NVIDIA RTX 5060 Ti 16 GB, Xeon E-2378, 96 GB DDR4, Linux.
 **Decision status:** no new quantization selected. **Measured** local outcomes are distinguished from **upstream-reported** fidelity and third-party benchmarks.

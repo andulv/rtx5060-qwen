@@ -1,5 +1,7 @@
 # Low-risk Basalt tuning plan for the current Flash-Next IQ3_S
 
+**Current work order (2026-12-06):** This page records the *older v0.6.2-oriented Flash-Next tuning plan*. Basalt **v0.7.0** is installed, with a measured single-stream decode regression that must be isolated first. Both Flash-Next and Qwen4 are retained. Use [26 — two-model performance campaign](26-two-model-basalt-optimization-campaign.md) and [current execution brief](21-agent-execution-brief.md) for priorities, baselines, default-sampling policy and the condition to start only after the Mensa/browser tests finish. Do not run old v0.6.2 flags or profiles blindly on v0.7.0.
+
 **Date:** 2026-12-06
 **Status:** Proposed experiment campaign. The settings below have not all been tested on Basalt.
 **Baseline:** Basalt v0.6.2, converted Qwen3.8-Flash-Next ISTA GSQ-RCO IQ3_S, one RTX 5060 Ti, Xeon E-2378, 96 GB RAM, driver 620.73.04, kernel 7.0.0-44-generic, iommu=pt.

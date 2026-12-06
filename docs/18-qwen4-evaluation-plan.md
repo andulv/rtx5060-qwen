@@ -1,5 +1,7 @@
 # Qwen4-35B-A3B evaluation on a single RTX 5060 Ti
 
+**Scope update (2026-12-06):** This original document is retained as a *historical Qwen4 model-selection and initial acceptance plan*. That decision is **closed**: Qwen4 and Flash-Next will **both** be used. The current performance tuning tasks, including DFlash2/MTP, PLE and GPU resources, now live in [26 — two-model Basalt optimization campaign](26-two-model-basalt-optimization-campaign.md). Do not repeat the 20-task cross-model contest or sampling incident investigation as a prerequisite. Wait for the currently running visual Mensa/browser tests to finish before beginning any optimization runs.
+
 **Date:** 2026-12-06
 **Status:** Proposed executable test campaign; **no local Qwen4 results yet**.
 **Objective:** decide whether Qwen4-35B-A3B offers higher **correct coding-agent work per wall-clock minute** than Qwen3.8-Flash-Next IQ3_S on one RTX 5060 Ti 16 GB with 96 GB host RAM.

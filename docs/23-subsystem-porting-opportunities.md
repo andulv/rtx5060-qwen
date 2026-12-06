@@ -1,5 +1,7 @@
 # Subsystem opportunities: what has beaten Basalt, and what is worth borrowing?
 
+**Current priority (2026-12-06):** Basalt **v0.7.0** has now reached **62.3 aggregate tok/s** at three concurrent clients on Flash-Next, against the old v0.6.2 figure of 31.7 and capy-flash's 68.0 (different pack/conditions). **Do not port capy-flash's scheduler based on the v0.6.2 gap.** The two retained models have independent optimization tracks in [26](26-two-model-basalt-optimization-campaign.md); Flash-Next speculative regression and Qwen4's built-in DFlash2/PLE options take priority.
+
 **Review date:** 2026-12-06  
 **Hardware:** Dell PowerEdge T350; Xeon E-2378, 96 GB DDR4, RTX 5060 Ti 16 GB, PCIe Gen4 x8.  
 **Baseline:** Basalt v0.6.2, Qwen3.8-Flash-Next ISTA IQ3_S; the original engine comparison was measured before driver 620, while later Basalt reference results used driver 620 + `iommu=pt` + a kernel update.  
