@@ -43,6 +43,7 @@ This documentation collects the working context, source-code research, upstream 
 29. **[Current two-model Basalt optimization campaign — START AFTER MENSA](26-two-model-basalt-optimization-campaign.md)**
 30. **[Concurrency and context capacity — Basalt v0.7.0](27-concurrency-and-context-capacity.md)**
 31. **[Qwen4 autonomous reasoning behavior — operator log review](28-qwen4-reasoning-behavior-and-log-review.md)**
+32. **[Production tuning profile applied 2026-12-07](29-production-tuning-profile-2026-12-07.md)**
 
 ## Action documents (2026-12-06)
 
