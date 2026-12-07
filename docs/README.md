@@ -48,6 +48,7 @@ This documentation collects the working context, source-code research, upstream 
 
 **Operator log-review handoff:** [28 — Qwen4 autonomous reasoning behavior](28-qwen4-reasoning-behavior-and-log-review.md) records the new browser/Mensa observations (Flash-Next Focused performs well; Qwen4 often finishes fast with ~100, but has reached 125 in 7–8 minutes; Qwen4 Focused/xhigh caused compaction). The operator will inspect existing reasoning/token/tool/compaction logs. **Do not change screenshots, the browser-agent's minimal instructions, or model settings in order to test this hypothesis.** A higher-precision Qwen4 pack and experimental recurrence adapter are possible *later* investigations, not established fixes.
 
+**Initial campaign result:** [Basalt v0.7.0 exploration (2026-12-07)](results/2026-12-07-basalt-v070-exploration.md), with sanitized [metrics CSV](results/2026-12-07-basalt-v070-exploration.csv). These are preliminary data points, not an acceptance decision.
 
 The [concurrency and context study](27-concurrency-and-context-capacity.md) records the Basalt v0.7.0 Flash-Next c=2/3 throughput gains (56.8/62.3 aggregate tok/s), the unknown long-context saturation and unmeasured local Qwen4 multi-client throughput. It specifies 1–8 client load tests, shared KV-pool/preemption metrics, Qwen4's optional **512K/1M native** context trials and separate Flash-Next YaRN experiments. No extended-context test has been claimed complete.
 
