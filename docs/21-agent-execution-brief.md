@@ -1,4 +1,6 @@
-# Current execution brief — two-model Basalt optimization
+# Historical execution brief — two-model Basalt campaign
+
+**For new sessions use [the lab workflow](lab.md).** The sequence and authority below applied to the Dec 6 campaign, not to each new experiment. See the [resulting profile](29-production-tuning-profile-2026-12-07.md).
 
 **Updated:** 2026-12-06. **Scope supersedes the original model-selection brief** in this file's earlier revisions.
 

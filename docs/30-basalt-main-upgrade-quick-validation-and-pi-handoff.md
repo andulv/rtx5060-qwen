@@ -1,7 +1,8 @@
 # Basalt latest-main upgrade: quick validation and manual Pi handoff
 
 **Created:** 2026-12-08  
-**Status:** Planned. No build, benchmark, deployment, or Pi test is complete under this plan.  
+**Status:** Historical procedure. The [Dec 8 result](results/2026-12-08-basalt-main-quick-validation.md) records the completed build/checks and inconclusive performance comparison; no Pi handoff or rollout occurred. Use [the lab workflow](lab.md) rather than repeating this matrix for each change.
+
 **Scope:** Build unmodified upstream Basalt `main`, run short checks on the existing RTX 5060 Ti host, then hand off to the operator for a **manual local Pi agent test**. Do not start the Pi test automatically.
 
 ## Goal and constraints
@@ -24,7 +25,7 @@ Upstream has made relevant fixes after v0.7.0:
 - [`1189d31a5`](https://github.com/jesdga95/basalt/commit/1189d31a5): correct the prefill chunk cap when experts stream from RAM.
 - [`6137925e7`](https://github.com/jesdga95/basalt/commit/6137925e7): remove the costly staged PCIe expert-share path in batch verification.
 
-**Before any run:** Confirm that the pinned `main` commit contains all three fixes. The original handoff called the solo CUDA-graph admission candidate in [issue #1248](https://github.com/jesdga95/basalt/issues/1248) unmerged. A source check on 2026-12-08 found it already present as `8945de9c` in the validated main commit; do not recreate or apply it as a duplicate patch. Preserve the unmodified upstream result and test it as part of main.
+**Follow-up after execution:** the tested `03e897d4` includes all three fixes and [`8945de9c`, the first-solo-graph fix for #1248](https://github.com/jesdga95/basalt/commit/8945de9ca81828431dc7736573442c8f339448d2). It is not a separate patch to apply. See the [recorded build comparison](results/2026-12-08-basalt-main-quick-validation.md).
 
 ## Phase 1 — Build and fast checks (local agent)
 

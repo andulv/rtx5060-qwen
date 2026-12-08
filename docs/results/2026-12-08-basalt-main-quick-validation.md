@@ -82,14 +82,11 @@ Qwen4's code and required-tool checks passed. Candidate warm TTFT was lower in t
 
 Main is not materially worse on the tested matched controls, and the Flash-Next acceptance/window behavior improved as expected from the three upstream fixes. It also passed both models' functional gate. However, the measured tok/s recovery is not clear enough to authorize a manual Pi trial under the plan's evidence rule.
 
-The next repeat should use more stable fixed-output request classes and either:
+**Server-agent follow-up (Dec 8):** the original suggestion to try a separate #1248 patch was mistaken. [Solo-graph fix `8945de9c`](https://github.com/jesdga95/basalt/commit/8945de9ca81828431dc7736573442c8f339448d2) is [already in the tested `03e897d4`](https://github.com/jesdga95/basalt/compare/8945de9ca81828431dc7736573442c8f339448d2...03e897d4d5534075733607eddce2e04832d4c213). Do not recreate it. The agent flagged the substantially lower Qwen4 warm TTFT above, not a material decode gain. This whole-build comparison cannot attribute the latency change to that commit alone.
 
-1. repeat Flash-Next spec 4/8 once more in ABBA, preferably with fixed code output and a longer warm context, or
-2. test the existing cost-aware MTP rule as a diagnostic (`--exp mtp_rule=1`, then `mtp_skip=1` only if the first result helps).
+For Flash-Next follow-up, the server agent proposed either a fixed-code, longer-warm-context spec 4/8 comparison or a separate trial of the existing cost-aware MTP rule (`--exp mtp_rule=1`, then `mtp_skip=1` only if the first result helps). See the [code-gain candidates](../31-basalt-code-gain-candidates-2026-12-08.md).
 
-A source check found the former issue #1248 candidate already merged in the validated main commit as `8945de9c`. Do not create a duplicate solo-graph patch. See [the code-gain candidates](../31-basalt-code-gain-candidates-2026-12-08.md).
-
-Do not mix those steps. The current production v0.7.0 profile and binary remain the rollback and active baseline.
+The original decode verdict and measurements stand; v0.7.0 remains the recorded daily profile and rollback. For new experiments see the [source and fork review](../research-2026-12-08.md).
 
 ## Local artifacts
 

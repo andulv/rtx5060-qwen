@@ -1,7 +1,8 @@
 # Concurrent requests and context capacity — Basalt v0.7.0
 
 **Date:** 2026-12-06  
-**Status:** Evidence review and executable test plan. **No new machine tests were run for this document.**  
+**Status:** Historical capacity plan, not a standing load test. The [applied profile](29-production-tuning-profile-2026-12-07.md) records which limits were actually tested. Use [the lab workflow](lab.md) for new experiments.
+
 **Scope:** Optimize **both retained models independently**: Qwen3.8-Flash-Next ISTA IQ3_S and Qwen4-35B-A3B NVFP4. This is not a model-selection or model-switch-cost study.  
 **Start gate:** Do not begin performance experiments until the ongoing Mensa/browser tests have completed and their outputs are saved. Preserve the current default sampling from each pack. Use [26 — active campaign](26-two-model-basalt-optimization-campaign.md) and [21 — agent brief](21-agent-execution-brief.md).
 

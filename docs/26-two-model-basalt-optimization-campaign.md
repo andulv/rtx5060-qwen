@@ -1,8 +1,9 @@
 # Basalt performance campaign: optimize BOTH Qwen4 and Flash-Next
 
 **Date:** 2026-12-06  
-**Status:** READY FOR LOCAL AGENT. **Begin only after the ongoing visual Mensa/browser tests have completed and their results are saved.** Documentation preparation does not start any server tests.  
-**Execution authority:** this document and [current execution brief](21-agent-execution-brief.md) supersede older *model-selection* phases in [18](18-qwen4-evaluation-plan.md), [16](16-research-priorities.md) and the older baseline of [19](19-basalt-flash-next-tuning-plan.md). Preserve historical measurements, but do not treat their stale priorities as new tasks.
+**Status:** Historical campaign plan. See the [applied profile and results](29-production-tuning-profile-2026-12-07.md); use [the lab workflow](lab.md) for new experiments.
+
+**At the time of the campaign:** this document and [current execution brief](21-agent-execution-brief.md) supersede older *model-selection* phases in [18](18-qwen4-evaluation-plan.md), [16](16-research-priorities.md) and the older baseline of [19](19-basalt-flash-next-tuning-plan.md). Preserve historical measurements, but do not treat their stale priorities as new tasks.
 
 ## Mission and explicit exclusions
 

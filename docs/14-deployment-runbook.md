@@ -1,4 +1,4 @@
-# Deployment runbook — current production state (2026-12-06)
+# Deployment runbook — service operation and recovery
 
 What runs where, how to operate it, and how to fall back. Companion to the [engine comparison results](results/2026-12-05-engine-comparison.md) and the [system tuning notes](13-system-and-driver-tuning.md).
 
@@ -19,7 +19,7 @@ What runs where, how to operate it, and how to fall back. Companion to the [engi
 - **Install:** `/srv/basalt/` — `current` → `basalt-v0.7.0-linux-x64/` (prebuilt release; upgrades = `ln -sfn /srv/basalt/basalt-vX.Y.Z-linux-x64 /srv/basalt/current` + restart; Python server needs `/srv/.venv-basalt`, rebuilt 2026-12-06).
 - **Config:** `/srv/basalt/basalt_config.json` — a two-model router config (a request's `model` field picks; one engine loaded at a time; a swap ends the other engine, clients wait through it with keep-alives; conversations survive swaps via `conversation-cache-disk-mib: 32768`):
   - `qwen3.8-flash-next-iq3_s` — ISTA-IQ3_S pack (SHA256 35c70816…), `kv int8`, 262,144 ctx, `max-running 1`, `vision dynamic`, `fit-max-tokens`, **control vector on** (Huihui refusal-direction, layers 4–44, project/per-layer). **No sampling keys** (see [25](25-sampling-policy.md)).
-  - `qwen4-35b-a3b-nvfp4` — NVFP4 pack (SHA256 bf3508be…), same engine settings, no cvec (none exists). **No sampling keys.**
+  - `qwen4-35b-a3b-nvfp4` — NVFP4 pack (SHA256 bf3508be…), `kv int8`, 524,288 ctx, `max-running 4`, MTP 8, direct PLE, no cvec. **No sampling keys.**
   - **Sampling:** both models default to their pack metadata (verified: temperature 1.0 / top_p 0.95 / top_k 20 for both). See [25-sampling-policy.md](25-sampling-policy.md) for the preset history and why.
 - **Engine (shared):** `resident-experts`, grammar on, conversation cache 16 GiB / 6 slots / ≥1,024 tokens + 32 GiB disk tier.
 - **Service:** `basalt-qwen38.service` (systemd, `Conflicts=strata-qwen38.service`). `ExecStart=/srv/basalt/start-basalt-qwen38.sh` → `current`. Log: `journalctl -u basalt-qwen38`; per-model engine logs under `~/.cache/basalt/<hash>/engine.log` (two hashes now: a1369f… = Flash-Next pack, d166f… = Qwen4 pack).
@@ -27,13 +27,9 @@ What runs where, how to operate it, and how to fall back. Companion to the [engi
 - **Ops facts:** v0.7.0 binds in <1 s; Flash-Next loads in ~85–90 s, Qwen4 in ~44 s; a model swap costs the target model's load time (both don't fit RAM together, so RAM parking is off).
 - **Packs on disk:** ISTA-IQ3_S 88 GB, UD-IQ3_XXS 88 GB, UD-IQ4_XS 98 GB (Basalt); Qwen4-35B-A3B-NVFP4 34 GB (`/srv/basalt/models-qwen4/`); capy 64 GB edition ~110 GB.
 
-## Concurrent requests and context capacity: current state
+## Concurrent requests and context capacity
 
-Both production model entries currently use `max-running=1`, `max-context=262144`, `kv=int8` and the shared KV pool. The configured 16 GiB / six-slot conversation cache holds **parked histories**, not six simultaneous running requests.
-
-**Flash-Next v0.7.0 tested:** `max-running=3` with 2 active requests **56.8 tok/s aggregate** and 3 active **62.3 tok/s aggregate**, without aggregate collapse in short synthetic essays. **Long 100–200K multi-agent contexts and >3 active requests are not locally tested.**
-
-**Qwen4:** no local concurrency matrix yet. Upstream Basalt supports **1,048,576 native context**, but current config remains **262,144**. Test 524288 and 1048576 **at one active request first**; do not assume 1M works well on 96 GB RAM. Flash-Next stays at native 262K pending a separate YaRN experiment. See [27](27-concurrency-and-context-capacity.md) for memory behavior, staged tests, and stop criteria.
+Use the [Dec 7 applied profile](29-production-tuning-profile-2026-12-07.md) for exact per-model settings and limits. Qwen4's 524,288 context and four active requests were tested separately, **not** as four simultaneous 512K histories. Flash-Next stays at one active request. The 16 GiB / six-slot conversation cache holds parked histories, not six running requests.
 
 ## Inactive: Strata v0.2.24 (fallback)
 

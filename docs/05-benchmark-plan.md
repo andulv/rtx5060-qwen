@@ -1,6 +1,6 @@
 # Controlled benchmark and profiling plan
 
-**Owner:** local benchmarking agent. **Status:** awaiting raw server results.
+**Use:** reference protocol for a controlled comparison, not the default for a local tweak. See the [engine comparison results](results/2026-12-05-engine-comparison.md) and [everyday experiment loop](lab.md).
 
 ## Questions this plan must answer
 
