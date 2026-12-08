@@ -8,7 +8,7 @@ This documentation collects the working context, source-code research, upstream 
 
 ## Current agent handoff — read this first
 
-**Current next action (2026-12-08):** Follow [30 — Basalt latest-main build, quick validation and manual Pi handoff](30-basalt-main-upgrade-quick-validation-and-pi-handoff.md). First build unmodified upstream `main` and run short controlled v0.7.0 comparisons. If the smoke and speed checks pass, hand the pinned test instance to the operator for a **manual local Pi trial**. Do not start Pi tests or deploy to production automatically.
+**Current next action (2026-12-08):** The [latest-main quick validation](results/2026-12-08-basalt-main-quick-validation.md) built unmodified upstream `main` and completed the controlled smoke/performance checks. Result: **INCONCLUSIVE**, so the next action is a focused repeat or a separate issue #1248 branch, not a manual Pi handoff or production rollout. Follow [30](30-basalt-main-upgrade-quick-validation-and-pi-handoff.md) and preserve the unmodified-main evidence first.
 
 **After the ongoing visual Mensa/browser tests finish**, follow [26 — two-model Basalt optimization campaign](26-two-model-basalt-optimization-campaign.md), [27 — concurrency and context capacity](27-concurrency-and-context-capacity.md), [28 — Qwen4 reasoning log review](28-qwen4-reasoning-behavior-and-log-review.md) and the [current execution brief](21-agent-execution-brief.md). Tune Qwen4 drafting/PLE and recover Flash-Next's v0.7.0 single-stream decode; then tune each model's prefill/cache/concurrency. **Not in scope:** selecting a single model, retesting the extreme nondefault-sampling incident, model-router swap cost. Historical plans below remain for reference only.
 
