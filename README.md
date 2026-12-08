@@ -1,7 +1,16 @@
-# Basalt on the RTX 5060 Ti
+# Local inference research — RTX 5060 Ti
 
-This is the lab notebook for one local inference server: RTX 5060 Ti 16 GB, Xeon E-2378, 96 GB RAM. We keep **both** Qwen3.8-Flash-Next ISTA IQ3_S and Qwen4-35B-A3B NVFP4. Plans and results live here; engine changes belong in [andulv/basalt](https://github.com/andulv/basalt).
+A research lab for practical local inference on one RTX 5060 Ti 16 GB, Xeon E-2378 and 96 GB RAM. We want significant improvements in speed, quality, latency, resource use and capability, not an ongoing regression-test campaign.
 
-- **Using the server?** The last recorded known-good setup is [Basalt v0.7.0 with these per-model settings](docs/29-production-tuning-profile-2026-12-07.md). Leave it alone during daily use. The [runbook](docs/14-deployment-runbook.md) covers service operation and recovery.
-- **Trying an idea?** Start with the [experiment loop and next bets](docs/lab.md). One hypothesis, one affected workload, one cheap comparison. A trial is not a release.
-- **Looking for evidence?** The [notebook index](docs/README.md) separates measured results from proposals and raw artifacts. The numbered plans are not a queue.
+Both Qwen3.8-Flash-Next ISTA IQ3_S and Qwen4-35B-A3B NVFP4 remain useful. Basalt v0.7.0 is the last recorded production baseline, not a limit on research.
+
+- [AGENTS.md](AGENTS.md) — research mandate.
+- [SYSTEM.md](SYSTEM.md) — recorded hardware, models and configuration.
+- [KNOWLEDGE.md](KNOWLEDGE.md) — measurements, limitations and lessons.
+- [IDEAS.md](IDEAS.md) — optional hypotheses and research directions.
+- [RUNBOOK.md](RUNBOOK.md) — operate and test without disturbing production.
+- [results/](results/) — dated evidence, not instructions.
+
+Engine experiments belong in [andulv/basalt](https://github.com/andulv/basalt). Use the experimental branch for prototypes; promote only after useful evidence and operator approval.
+
+The [pre-cleanup archive](https://github.com/andulv/rtx5060-qwen/tree/archive/2026-12-08-pre-cleanup) preserves old plans, research notes, raw Pi sessions and visual test data. Consult it only for a specific question; do not execute old plans. Current findings take precedence.
