@@ -41,6 +41,17 @@ Local measurements unless stated otherwise. Figures describe the tested configur
 - Upstream Qwen4 parser fix 650e475a (#1391) handles real calls opened within thinking; tested main includes it. A lost call can look like poor reasoning. No proof this caused the visual-score variation.
 - Historical protocol checks: Basalt and Strata support required tool choice; tested capy refused it. Tool-call correctness and actual task completion matter more than token rate.
 
+## Limits of the Dec 8 cost model
+
+The [outside review](DeepSeek-Review-20261208.md) is useful for selecting hypotheses, but it contains no new measurements. Do not treat its estimates as established hardware limits.
+
+- **Qwen4:** the reported ~273–285 tok/s retrieval rates use speculative decoding; the 10K essay measured 102.8 tok/s without drafting and 136.7 with MTP8. Verification reuses weights across rows, and the model has mixed precision, PLE and other costs. Dividing nominal VRAM bandwidth by 3B active parameters at 4.5 bits is not a valid universal bound on emitted tok/s. Further gains are possible; actual headroom is unknown.
+- **Flash-Next:** host-side expert work is a strong candidate bottleneck, supported by the hit-rate/decode relationship and limited resident experts. The proposed 75–80% host share and 200 tok/s all-resident estimate are not measured. CPU, GPU and transfers overlap; low GPU power is not a measure of idle time. Use critical-path timings to establish the exposed cost.
+- **Pruning:** GSQ-RCO Coder reduces total routed weights 46.8→23.42 GiB, but still selects ten experts per token. It does not halve per-expert weight bytes or active expert arithmetic. Improved residency and changed routing may reduce miss count and prefill union size; quality, actual RSS and speed must be measured. The proposed 30–60% gain is not an established prediction.
+- **Warm TTFT:** the improvement on tested main is a whole-build result. It cannot be attributed to #1248 alone, nor is the -0.9% Qwen4 decode difference evidence of a real regression. Consider the actual task-latency benefit separately from throughput.
+- **Model swaps:** the recorded load times (~85–90 s Flash-Next, ~44 s Qwen4) are real; frequency and stage costs are not established here. Basalt RAM parking retains process and model state plus suspended GPU state, subject to free-RAM guards; pack size alone cannot establish feasibility. A smaller pack could open this option.
+- **PCIe miss split:** Strata's optimum is not transferable to Basalt; verify that the relevant path and control exist before trying it. No established Basalt optimal split or proof of unshared expert fetches across verify rows.
+
 ## Further evidence
 
 [results/](results/) retains dated reports and numeric CSVs. For source details, see the [archived research index](https://github.com/andulv/rtx5060-qwen/blob/f96d96184a1bf7cf767498cb7afb50903ebc4045/docs/README.md), [sources](https://github.com/andulv/rtx5060-qwen/blob/f96d96184a1bf7cf767498cb7afb50903ebc4045/docs/09-sources.md) and [subsystem review](https://github.com/andulv/rtx5060-qwen/blob/f96d96184a1bf7cf767498cb7afb50903ebc4045/docs/23-subsystem-porting-opportunities.md). These are evidence shelves, not active priorities. See [IDEAS.md](IDEAS.md) for open hypotheses.

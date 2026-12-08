@@ -12,6 +12,8 @@ Both Qwen3.8-Flash-Next ISTA IQ3_S and Qwen4-35B-A3B NVFP4 remain useful. Basalt
 - [results/](results/) — dated evidence, not instructions.
 - [DeepSeek-Review-20261208.md](DeepSeek-Review-20261208.md) — outside review: hypotheses and an estimated cost model, no new measurements.
 
+**Current direction:** pursue larger gains through better model packs, reduced expert traffic and critical-path profiling, and investigate load/swap latency where it affects real use. See [the current research direction](IDEAS.md#current-research-direction--dec-8). The outside review is input, not a new test plan; its cost estimates are not measurements.
+
 Engine experiments belong in [andulv/basalt](https://github.com/andulv/basalt). Use the experimental branch for prototypes; promote only after useful evidence and operator approval.
 
 The [pre-cleanup archive](https://github.com/andulv/rtx5060-qwen/tree/archive/2026-12-08-pre-cleanup) preserves old plans, research notes, raw Pi sessions and visual test data. Consult it only for a specific question; do not execute old plans. Current findings take precedence.
