@@ -10,6 +10,7 @@ Both Qwen3.8-Flash-Next ISTA IQ3_S and Qwen4-35B-A3B NVFP4 remain useful. Basalt
 - [IDEAS.md](IDEAS.md) — optional hypotheses and research directions.
 - [RUNBOOK.md](RUNBOOK.md) — operate and test without disturbing production.
 - [results/](results/) — dated evidence, not instructions.
+- [DeepSeek-Review-20261208.md](DeepSeek-Review-20261208.md) — outside review: hypotheses and an estimated cost model, no new measurements.
 
 Engine experiments belong in [andulv/basalt](https://github.com/andulv/basalt). Use the experimental branch for prototypes; promote only after useful evidence and operator approval.
 
