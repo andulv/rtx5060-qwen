@@ -85,7 +85,9 @@ Main is not materially worse on the tested matched controls, and the Flash-Next 
 The next repeat should use more stable fixed-output request classes and either:
 
 1. repeat Flash-Next spec 4/8 once more in ABBA, preferably with fixed code output and a longer warm context, or
-2. test the still-unmerged solo graph-admission candidate from issue #1248 only as a separate branch after this unmodified-main result is preserved.
+2. test the existing cost-aware MTP rule as a diagnostic (`--exp mtp_rule=1`, then `mtp_skip=1` only if the first result helps).
+
+A source check found the former issue #1248 candidate already merged in the validated main commit as `8945de9c`. Do not create a duplicate solo-graph patch. See [the code-gain candidates](../31-basalt-code-gain-candidates-2026-12-08.md).
 
 Do not mix those steps. The current production v0.7.0 profile and binary remain the rollback and active baseline.
 

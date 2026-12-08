@@ -47,6 +47,7 @@ This documentation collects the working context, source-code research, upstream 
 31. **[Qwen4 autonomous reasoning behavior — operator log review](28-qwen4-reasoning-behavior-and-log-review.md)**
 32. **[Production tuning profile applied 2026-12-07](29-production-tuning-profile-2026-12-07.md)**
 33. **[Basalt latest-main quick validation and manual Pi handoff (2026-12-08)](30-basalt-main-upgrade-quick-validation-and-pi-handoff.md)**
+34. **[Basalt code-gain candidates after latest-main validation](31-basalt-code-gain-candidates-2026-12-08.md)**
 
 ## Action documents (2026-12-06)
 

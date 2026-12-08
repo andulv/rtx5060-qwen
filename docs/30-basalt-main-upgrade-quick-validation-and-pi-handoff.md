@@ -24,7 +24,7 @@ Upstream has made relevant fixes after v0.7.0:
 - [`1189d31a5`](https://github.com/jesdga95/basalt/commit/1189d31a5): correct the prefill chunk cap when experts stream from RAM.
 - [`6137925e7`](https://github.com/jesdga95/basalt/commit/6137925e7): remove the costly staged PCIe expert-share path in batch verification.
 
-**Before any run:** Confirm that the pinned `main` commit contains all three fixes. Note if they are absent or superseded. There is also a separate, unmerged candidate fix for solo CUDA-graph admission in [upstream issue #1248](https://github.com/jesdga95/basalt/issues/1248); **do not apply it in this phase**. Establish the unmodified upstream result first.
+**Before any run:** Confirm that the pinned `main` commit contains all three fixes. The original handoff called the solo CUDA-graph admission candidate in [issue #1248](https://github.com/jesdga95/basalt/issues/1248) unmerged. A source check on 2026-12-08 found it already present as `8945de9c` in the validated main commit; do not recreate or apply it as a duplicate patch. Preserve the unmodified upstream result and test it as part of main.
 
 ## Phase 1 — Build and fast checks (local agent)
 
