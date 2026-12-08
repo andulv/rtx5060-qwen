@@ -17,7 +17,7 @@ Last recorded production state: December 7–8, 2026. Verify actual state on the
 | Setting | Flash-Next | Qwen4 |
 | --- | --- | --- |
 | Alias | qwen3.8-flash-next-iq3_s | qwen4-35b-a3b-nvfp4 |
-| Pack | Qwen3.8-FN-ISTA-IQ3_S.basalt (35c70816…) | Qwen4-35B-A3B-NVFP4.basalt (last recorded bf3508be…) |
+| Pack | Qwen3.8-FN-ISTA-IQ3_S.basalt (35c70816…) | Qwen4-35B-A3B-NVFP4-09bc931b.basalt (`09bc931b…`; old `bf3508be…` retained) |
 | Context | 262144 | 524288 |
 | max-running | 1 | 4 |
 | spec | 4 | 8 |
