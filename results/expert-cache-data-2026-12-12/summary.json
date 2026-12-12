@@ -1,0 +1,13 @@
+{
+  "run_start": "12-12 17:35:14 UTC",
+  "extracted_at_utc": "2026-12-12T19:58:15.795943+00:00",
+  "request_records": 163,
+  "adaptation_records": 13,
+  "decode_windows_reported": 26000,
+  "sum_output_tokens": 78177,
+  "sum_fresh_tokens": 332628,
+  "sum_reused_tokens": 28775226,
+  "sum_hit_lookups": 43690080,
+  "sum_hit_hits": 24964103,
+  "learned_profile_present": false
+}

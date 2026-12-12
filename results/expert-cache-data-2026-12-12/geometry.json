@@ -1,0 +1,359 @@
+{
+  "geometry": {
+    "name": "Qwen3.8-Flash-Next ISTA-IQ3_S",
+    "pack_format": "basalt",
+    "pack_version": 2,
+    "layers": 48,
+    "experts_per_layer": 512,
+    "top_k": 10,
+    "context_length": 262144,
+    "expert_blob_bytes": [
+      1510400,
+      1715200,
+      1868800,
+      1971200,
+      2176000,
+      2329600,
+      2662400
+    ],
+    "expert_section_bytes": 50292326400
+  },
+  "layers": [
+    {
+      "layer": 0,
+      "gu_type": 18,
+      "d_type": 20,
+      "offset": 0,
+      "blob_bytes": 2176000
+    },
+    {
+      "layer": 1,
+      "gu_type": 22,
+      "d_type": 42,
+      "offset": 1114112000,
+      "blob_bytes": 1510400
+    },
+    {
+      "layer": 2,
+      "gu_type": 22,
+      "d_type": 20,
+      "offset": 1887436800,
+      "blob_bytes": 1971200
+    },
+    {
+      "layer": 3,
+      "gu_type": 22,
+      "d_type": 20,
+      "offset": 2896691200,
+      "blob_bytes": 1971200
+    },
+    {
+      "layer": 4,
+      "gu_type": 22,
+      "d_type": 20,
+      "offset": 3905945600,
+      "blob_bytes": 1971200
+    },
+    {
+      "layer": 5,
+      "gu_type": 22,
+      "d_type": 20,
+      "offset": 4915200000,
+      "blob_bytes": 1971200
+    },
+    {
+      "layer": 6,
+      "gu_type": 22,
+      "d_type": 20,
+      "offset": 5924454400,
+      "blob_bytes": 1971200
+    },
+    {
+      "layer": 7,
+      "gu_type": 18,
+      "d_type": 20,
+      "offset": 6933708800,
+      "blob_bytes": 2176000
+    },
+    {
+      "layer": 8,
+      "gu_type": 22,
+      "d_type": 42,
+      "offset": 8047820800,
+      "blob_bytes": 1510400
+    },
+    {
+      "layer": 9,
+      "gu_type": 22,
+      "d_type": 20,
+      "offset": 8821145600,
+      "blob_bytes": 1971200
+    },
+    {
+      "layer": 10,
+      "gu_type": 22,
+      "d_type": 42,
+      "offset": 9830400000,
+      "blob_bytes": 1510400
+    },
+    {
+      "layer": 11,
+      "gu_type": 22,
+      "d_type": 20,
+      "offset": 10603724800,
+      "blob_bytes": 1971200
+    },
+    {
+      "layer": 12,
+      "gu_type": 18,
+      "d_type": 42,
+      "offset": 11612979200,
+      "blob_bytes": 1715200
+    },
+    {
+      "layer": 13,
+      "gu_type": 22,
+      "d_type": 42,
+      "offset": 12491161600,
+      "blob_bytes": 1510400
+    },
+    {
+      "layer": 14,
+      "gu_type": 18,
+      "d_type": 20,
+      "offset": 13264486400,
+      "blob_bytes": 2176000
+    },
+    {
+      "layer": 15,
+      "gu_type": 22,
+      "d_type": 20,
+      "offset": 14378598400,
+      "blob_bytes": 1971200
+    },
+    {
+      "layer": 16,
+      "gu_type": 18,
+      "d_type": 20,
+      "offset": 15387852800,
+      "blob_bytes": 2176000
+    },
+    {
+      "layer": 17,
+      "gu_type": 21,
+      "d_type": 20,
+      "offset": 16501964800,
+      "blob_bytes": 2329600
+    },
+    {
+      "layer": 18,
+      "gu_type": 18,
+      "d_type": 20,
+      "offset": 17694720000,
+      "blob_bytes": 2176000
+    },
+    {
+      "layer": 19,
+      "gu_type": 22,
+      "d_type": 20,
+      "offset": 18808832000,
+      "blob_bytes": 1971200
+    },
+    {
+      "layer": 20,
+      "gu_type": 18,
+      "d_type": 42,
+      "offset": 19818086400,
+      "blob_bytes": 1715200
+    },
+    {
+      "layer": 21,
+      "gu_type": 21,
+      "d_type": 42,
+      "offset": 20696268800,
+      "blob_bytes": 1868800
+    },
+    {
+      "layer": 22,
+      "gu_type": 18,
+      "d_type": 20,
+      "offset": 21653094400,
+      "blob_bytes": 2176000
+    },
+    {
+      "layer": 23,
+      "gu_type": 22,
+      "d_type": 20,
+      "offset": 22767206400,
+      "blob_bytes": 1971200
+    },
+    {
+      "layer": 24,
+      "gu_type": 22,
+      "d_type": 20,
+      "offset": 23776460800,
+      "blob_bytes": 1971200
+    },
+    {
+      "layer": 25,
+      "gu_type": 21,
+      "d_type": 20,
+      "offset": 24785715200,
+      "blob_bytes": 2329600
+    },
+    {
+      "layer": 26,
+      "gu_type": 22,
+      "d_type": 20,
+      "offset": 25978470400,
+      "blob_bytes": 1971200
+    },
+    {
+      "layer": 27,
+      "gu_type": 21,
+      "d_type": 20,
+      "offset": 26987724800,
+      "blob_bytes": 2329600
+    },
+    {
+      "layer": 28,
+      "gu_type": 21,
+      "d_type": 20,
+      "offset": 28180480000,
+      "blob_bytes": 2329600
+    },
+    {
+      "layer": 29,
+      "gu_type": 21,
+      "d_type": 20,
+      "offset": 29373235200,
+      "blob_bytes": 2329600
+    },
+    {
+      "layer": 30,
+      "gu_type": 18,
+      "d_type": 42,
+      "offset": 30565990400,
+      "blob_bytes": 1715200
+    },
+    {
+      "layer": 31,
+      "gu_type": 18,
+      "d_type": 20,
+      "offset": 31444172800,
+      "blob_bytes": 2176000
+    },
+    {
+      "layer": 32,
+      "gu_type": 22,
+      "d_type": 20,
+      "offset": 32558284800,
+      "blob_bytes": 1971200
+    },
+    {
+      "layer": 33,
+      "gu_type": 18,
+      "d_type": 20,
+      "offset": 33567539200,
+      "blob_bytes": 2176000
+    },
+    {
+      "layer": 34,
+      "gu_type": 22,
+      "d_type": 20,
+      "offset": 34681651200,
+      "blob_bytes": 1971200
+    },
+    {
+      "layer": 35,
+      "gu_type": 21,
+      "d_type": 20,
+      "offset": 35690905600,
+      "blob_bytes": 2329600
+    },
+    {
+      "layer": 36,
+      "gu_type": 22,
+      "d_type": 42,
+      "offset": 36883660800,
+      "blob_bytes": 1510400
+    },
+    {
+      "layer": 37,
+      "gu_type": 18,
+      "d_type": 20,
+      "offset": 37656985600,
+      "blob_bytes": 2176000
+    },
+    {
+      "layer": 38,
+      "gu_type": 18,
+      "d_type": 20,
+      "offset": 38771097600,
+      "blob_bytes": 2176000
+    },
+    {
+      "layer": 39,
+      "gu_type": 22,
+      "d_type": 20,
+      "offset": 39885209600,
+      "blob_bytes": 1971200
+    },
+    {
+      "layer": 40,
+      "gu_type": 21,
+      "d_type": 20,
+      "offset": 40894464000,
+      "blob_bytes": 2329600
+    },
+    {
+      "layer": 41,
+      "gu_type": 18,
+      "d_type": 20,
+      "offset": 42087219200,
+      "blob_bytes": 2176000
+    },
+    {
+      "layer": 42,
+      "gu_type": 18,
+      "d_type": 20,
+      "offset": 43201331200,
+      "blob_bytes": 2176000
+    },
+    {
+      "layer": 43,
+      "gu_type": 18,
+      "d_type": 20,
+      "offset": 44315443200,
+      "blob_bytes": 2176000
+    },
+    {
+      "layer": 44,
+      "gu_type": 21,
+      "d_type": 20,
+      "offset": 45429555200,
+      "blob_bytes": 2329600
+    },
+    {
+      "layer": 45,
+      "gu_type": 21,
+      "d_type": 20,
+      "offset": 46622310400,
+      "blob_bytes": 2329600
+    },
+    {
+      "layer": 46,
+      "gu_type": 18,
+      "d_type": 20,
+      "offset": 47815065600,
+      "blob_bytes": 2176000
+    },
+    {
+      "layer": 47,
+      "gu_type": 23,
+      "d_type": 20,
+      "offset": 48929177600,
+      "blob_bytes": 2662400
+    }
+  ]
+}

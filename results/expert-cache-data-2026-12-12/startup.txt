@@ -1,0 +1,31 @@
+12-12 17:35:08 basalt: system: Linux, CUDA driver 13.5 / runtime 13.3
+12-12 17:35:08 basalt: gpus: RTX 5060 Ti (nvidia-smi 0)
+12-12 17:35:09 basalt generate: VRAM reserve: 700 MiB (the model's default)
+12-12 17:35:09 basalt generate: PCIe probe: 13.9 GB/s host->device (best of 13.9 13.9 13.9 13.9) -> pcie_frac 0.38 (default 0.55)
+12-12 17:35:09 basalt generate: adaptive tier: at most 27 swaps a round (13.9 GB/s link)
+12-12 17:35:09 basalt generate: prompt chunks stream every expert from 8192 tokens on (13.9 GB/s link)
+12-12 17:35:09 basalt generate: /srv/basalt/models/Qwen3.8-FN-ISTA-IQ3_S.basalt experts (largest blob 2.66 MB), token embedding IQ4_XS in mapped host memory (322 MiB, 0.1 s), its first 8192 rows in VRAM (10.6 MiB)
+12-12 17:35:09 basalt generate: profile /srv/basalt/basalt-v0.7.2-linux-x64/data/profiles/qwen4exp-48x512.prof: 24576 ranked pairs, built for 24576 slots
+12-12 17:35:13 basalt generate: slots: slot 0 on CUDA0 is the solo session (0.12 GiB)
+12-12 17:35:13 basalt generate: slots: 1 slot sessions on CUDA0 (0.00 GiB in all); 12.29 GiB free
+12-12 17:35:13 basalt generate: 1 slots: 0.11 GiB of KV cache and state per slot (262144 tokens), 0.11 GiB in all; the slots beyond the solo one take 0.00 GiB of VRAM on CUDA0 that the expert cache would otherwise hold
+12-12 17:35:13 basalt hc8: the draft layer's hyper-connection matrices as 8-bit copies only (37.5 MiB of bf16 left out)
+12-12 17:35:13 basalt mtp: draft layer loaded, 1073 MiB of VRAM (experts 675, dense 73), files read in 0.10 s (7554 MiB/s)
+12-12 17:35:14 basalt generate: batch windows: 6 rows (8 would leave experts out of VRAM)
+12-12 17:35:14 basalt generate: expert cache auto: 10.47 GiB free, 700 MiB reserved (+37 MiB for the draft head, +556 MiB for what the start loads after, +61 MiB for the first requests) -> 3689 slots
+12-12 17:35:14 basalt generate: elastic KV: 4096 cells backed per session, the other 3.19 GiB of KV are the expert cache's last 1683 slots until a request needs them
+12-12 17:35:14 basalt generate: expert cache 4774 slots, 9.15 GiB of VRAM; policy is
+12-12 17:35:14 basalt generate: pre-filled 4774 of 4774 slots from the profile (9820 MB, read in the start's pass; slot 0 verified after it)
+12-12 17:35:14 basalt generate: R4 hit path ON - resident experts are computed on the GPU
+12-12 17:35:14 basalt generate: session is up (engine 0.7.2)
+12-12 17:35:15 basalt generate: 7 expert-pool workers + the host thread
+12-12 17:35:15 basalt generate: RAM floor 5.8 GiB (0.0 file cache) of 70.0 GiB free, 0.0 GiB experts on SSD, RAM copy target 37.7 GiB
+12-12 17:35:15 basalt: FileExpertSource: allocating 47.13 GiB page-locked cache complement
+12-12 17:35:15 basalt: FileExpertSource: 123 free places for the adaptive swaps (7 blob sizes, 242 MiB)
+12-12 17:35:15 basalt load: total 55032540672
+12-12 17:36:15 basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 2.0 s, 50.29 GB read in the start's pass (unbuffered)
+12-12 17:36:15 basalt: FileExpertSource: mapped pinned cache complement ready: resident 47.13 GiB, pinned 47.13 GiB in 60 s; page-locked and mapped
+12-12 17:36:15 basalt: FileExpertSource: 4774 of the prompt path's 4774 lendable slots keep their experts in RAM too
+12-12 17:36:15 basalt generate: resident RAM mode: 47.13 GiB of experts in RAM (page-locked), 4774 in the GPU cache; adaptive swaps exchange them with the GPU cache (no file reads)
+12-12 17:36:15 basalt verify: batch windows of up to 1 sequences (layers [0, 48))
+12-12 17:36:15 basalt generate: experts live in VRAM 9.1 GiB (20%), peer GPU 0.0 GiB (0%), RAM 37.7 GiB (80%), file (SSD) 0.0 GiB (0%); 46.8 GiB in all
