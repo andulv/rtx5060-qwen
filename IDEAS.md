@@ -50,6 +50,33 @@ These are suggestions for gaining knowledge, not a second test matrix. Reuse the
 
 Prefer a few observations that change our understanding of the system. Follow a new lead if it offers more value. Record the useful finding or negative result concisely and leave routine raw data on the server.
 
+## External logbook — Dec 12: additional experiments
+
+Source: [Stormbreaker, Qwen4-35B-A3B Logbook](https://dilithium.lol/Encyclopedia/qwen4-logbook.html), PDF snapshot dated 2026-12-12, especially sections 13–16 (pages 11–16). The reported Basalt experiments are dated Dec 10. These are external measurements, not results from our server.
+
+The other machine has the same RTX 5060 Ti 16 GB and 96 GB RAM, but a Core Ultra 9 285K, DDR5-5600 and a much faster host-to-device link (25.3 GiB/s in its llama.cpp tuner versus our historical ~7.7 GB/s probe; methods differ). Its Basalt configuration uses FP16 KV, PLE in RAM, spec 8 and a 196608 daily context ceiling. Our recorded Qwen4 configuration uses INT8 KV, direct PLE, MTP8 and a 524288 ceiling. The exact external Basalt revision and pack hash are not established. Different prompts, sampling and cache state prevent a direct performance comparison.
+
+### First choice: FP16 versus INT8 KV on Qwen4
+
+The external matched cold-prefill test at approximately 182K context measured a median of 8130 tok/s with FP16 versus 6616 with Q4_0 (+23%). Fresh decode was approximately 2% slower and deep decode was variable. FP16 was adopted on that machine. This result compares FP16 with Q4_0, **not** INT8.
+
+- Check the installed Basalt build's supported KV formats. Compare our current INT8 against `--kv fp16` on the revised Qwen4 pack, with the same binary, drafter, sampling, PLE and otherwise comparable settings.
+- Use one representative long cold prompt (for example 120–180K if it fits both formats) and a short generation. Record prefill time/rate, TTFT, decode rate, output sanity and VRAM use. Confirm that both arms actually prefill the prompt rather than restore a cached prefix.
+- Check the resulting expert-cache residency or hit rate if readily available. FP16 may reduce conversion work but consumes more KV memory, which can displace experts or reduce usable context/concurrency. A common lower test ceiling is acceptable if needed; do not silently change production capacity.
+- If there is a clear useful gain, check whether it is relevant to our actual mostly-cached agent workload and whether the memory trade is acceptable. Consider a reversible manual trial after operator agreement. If there is no useful signal, stop. Do not sweep every KV format or context size.
+
+### Other observations worth investigating
+
+- **CPU affinity and SMT:** the external llama.cpp tests lost about 40% when using 16 threads rather than eight P-cores. Our Xeon has SMT, not E-cores, and Basalt is a different engine. This is a reason to investigate, not a transferable speed estimate. Check actual topology and current worker placement first. If cheap, compare Flash-Next CPU expert processing on eight physical cores (one logical CPU per core) with the current worker/affinity policy. Prefer worker-specific affinity if supported; avoid system-wide SMT changes. Reuse the combined CPU experiment and timing diagnostics where practical. Do not sweep thread counts.
+- **Expert-cache traffic:** the external llama.cpp comparison improved from 46.2 to 67.7 tok/s with a 2 GiB cache (+46%); Basalt already has its own adaptive expert cache. The external Basalt probes often reported 95–99% hit rates, but a different deep cold-prefill fixture had much lower rates. Obtain our Qwen4 and Flash-Next cache-hit, resident-expert and CPU/PCIe miss-cost observations where available. Distinguish prompt-prefix reuse from expert-cache hits, cold from warm, and actual bytes moved from hit percentages. Look for structural opportunities, not another cache-size sweep.
+- **Pack and engine identity:** establish the external model pack revision/hash, actual drafter and Basalt version if available from the logbook or author. Compare with our recorded Qwen4 pack `09bc931b` and engine. The reported ~208.8 tok/s fresh chat and ~165–195 tok/s at 60–72K in real traffic are useful reference points, not matched targets. The synthetic 64K ladder showed bimodal results (232.9–511.3 tok/s); do not treat these as typical structured-output benchmarks.
+- **PLE in RAM:** already screened locally; direct I/O saved about 10 GiB RSS for little measured latency cost. Keep direct unless a real profile or a new workload identifies PLE as a material bottleneck. The other machine's RAM configuration is not sufficient reason to repeat the sweep.
+- **GPU clock lock:** the external GPU was locked at 3120 MHz. Our earlier results indicate memory/host-side constraints; no isolated clock-lock benefit is established by the external report. Low priority. Inspect clock behavior during real stalls first. Only if there is a credible clock-related hypothesis, try a supported reversible setting within hardware limits; restore defaults afterward.
+
+The logbook also reversed its initial prediction that Basalt could not materially beat llama.cpp on this hardware. Its eventual engine/pack change produced much larger gains than its earlier tuning. Treat analytical limits as hypotheses and stay open to new mechanisms.
+
+Use the smallest useful test. These suggestions are not a mandatory campaign and do not replace more promising research. No new local results are claimed.
+
 ## Reduce the work, not just the cost of a kernel
 
 - **Expert traffic:** can routing history, semantic locality or inexpensive predictors place the right experts in VRAM before use? Can compressed representations, pruning, repacking, sharing or layer-aware placement reduce bytes moved? Study other engines and new MoE methods. Earlier learned profiles failed; new predictive signals may change the result.
