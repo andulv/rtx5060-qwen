@@ -77,6 +77,19 @@ The logbook also reversed its initial prediction that Basalt could not materiall
 
 Use the smallest useful test. These suggestions are not a mandatory campaign and do not replace more promising research. No new local results are claimed.
 
+## Expert placement and offline research — Dec 12
+
+**Promising direction for Flash-Next:** learn how our actual workloads use the experts, then evaluate better placement policies without running the GPU for every candidate. See [EXPERT-CACHE-DATA.md](EXPERT-CACHE-DATA.md) for the data-collection task and simulator input requirements.
+
+- Basalt already has a frequency-ranked initial profile, adaptive residency, prompt-derived usage seeding, periodic decay and optional profile persistence. Use the existing mechanisms before adding new code. Collect learned profiles from normal use, separately from the shipped profile. A saved profile is a residency-first ranking, not a raw activation history.
+- The earlier Strata learned-profile experiment lost performance. Another attempt did not activate the intended configuration. Do not infer that all workload-specific profiles fail, or automatically replace the known-good profile. Look at differences between tasks and how long an initial-placement advantage survives.
+- Investigate a cache simulator driven by actual routed expert demands in execution order. Compare the existing policy, static rankings, LRU/LFU, cost-weighted admission, predictive placement and an optimistic future-aware reference. Account for bytes transferred, pending copies, changing cache capacity and exposed CPU/GPU wait. Separate a replay of fixed routes from an actual model run: placement can change numerical rounding and subsequent routing.
+- A useful starting hypothesis is score = expected reuse × avoided exposed miss cost / expert bytes, with a penalty for migration. Look at expert reuse within verify windows, worker imbalance and draft-specific costs if the drafter has a separately placeable expert tier. Do not assume that a target expert and a drafter expert with the same ID share weights or storage.
+- K8V5/K8V4 KV formats can reduce KV allocation compared with INT8 and may leave more VRAM for experts. The benefit depends on real context length, slots, expert hit rate and precision. In the inspected revision these formats lack shared-window attention kernels; this matters less at our current Flash-Next single active slot. Use a short comparison if the memory benefit looks meaningful; preserve quality on representative tasks.
+- Combine CPU affinity/SMT observations and the existing AVX-512/tail-weight work with expert-miss timings. A faster host path changes the value of each cache admission.
+
+Prefer a small capture from ordinary local-agent work and offline analysis to a new benchmark campaign. Do not tune many parameters until we know whether there is useful headroom.
+
 ## Reduce the work, not just the cost of a kernel
 
 - **Expert traffic:** can routing history, semantic locality or inexpensive predictors place the right experts in VRAM before use? Can compressed representations, pruning, repacking, sharing or layer-aware placement reduce bytes moved? Study other engines and new MoE methods. Earlier learned profiles failed; new predictive signals may change the result.

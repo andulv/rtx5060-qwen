@@ -8,6 +8,7 @@ Both Qwen3.8-Flash-Next ISTA IQ3_S and Qwen4-35B-A3B NVFP4 remain useful. Basalt
 - [SYSTEM.md](SYSTEM.md) — recorded hardware, models and configuration.
 - [KNOWLEDGE.md](KNOWLEDGE.md) — measurements, limitations and lessons.
 - [IDEAS.md](IDEAS.md) — optional hypotheses and research directions.
+- [EXPERT-CACHE-DATA.md](EXPERT-CACHE-DATA.md) — targeted data request for offline expert-cache research.
 - [RUNBOOK.md](RUNBOOK.md) — operate and test without disturbing production.
 - [results/](results/) — dated evidence, not instructions.
 - [DeepSeek-Review-20261208.md](DeepSeek-Review-20261208.md) — outside review: hypotheses and an estimated cost model, no new measurements.
