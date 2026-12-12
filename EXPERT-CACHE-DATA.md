@@ -66,6 +66,8 @@ If saving is already active, use the existing files instead. If enabling it is i
 
 ## 4. Minimal route capture for the simulator
 
+**Implementation available:** [Basalt diagnostic branch `experiments/expert-cache-trace-v072`](https://github.com/andulv/basalt/tree/experiments/expert-cache-trace-v072), based on the recorded production 0.7.2 commit `c696074aa1`. Follow the [branch's capture instructions](https://github.com/andulv/basalt/blob/experiments/expert-cache-trace-v072/docs/experiments/expert-cache-trace-v072.md). Build separately, check a short 16-window capture, then collect a bounded sample from normal local-agent use if valid. This branch has not yet been compiled or GPU-tested. It captures target verify/decode demands and prefill usage seeds, not ordered prefill routes or individual drafter expert accesses. No new tracing implementation is required for the first trial.
+
 The core requirement is a **time-ordered sequence of expert demands** plus initial cache state and the actual capacity/placement changes. Aggregate counts cannot answer questions about reuse distance, short-term prediction or migration timing.
 
 First check existing tracing. The inspected CLI supports `--dump-routing` for per-layer and per-position expert IDs/weights. This is a possible seed for a simplified simulator, but verify which paths it captures; a CLI route dump alone does not necessarily contain real serving prefill, draft/verify boundaries, cache events or timing. `--diag-tier-frozen` changes execution and is not a faithful trace of normal adaptive behavior.
