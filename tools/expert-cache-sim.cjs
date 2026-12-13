@@ -87,7 +87,7 @@ function simulate(events, options = {}) {
       for(let j=0;j<ids.length;j++){let i=ids[j],g=gpu.get(i);if(g>0&&g<counts[j]){actual.hits+=g;actual.parts[window<=split?0:1].hits+=g;actual.perLayer[e.layer][1]+=g;}}
       record(replay,e,ids,counts,i=>observed[i]>=0);
       for(const p of policies){record(p.stats,e,ids,counts,i=>p.res[i]>=0);if(!p.static)for(let j=0;j<ids.length;j++){let i=ids[j];p.heat[i]+=p.groups?1:counts[j];if(p.last[i]!==window){p.prev[i]=p.last[i];p.last[i]=window;}if(p.res[i]>=0&&p.admitted.has(i))p.admitted.set(i,true);}}
-      demands.push({window,layer:e.layer,ids,counts,quota:quotaNow[e.layer]});
+      demands.push({window,layer:e.layer,ids,counts,quota:quotaNow[e.layer],budget:quotaNow.reduce((sum,q,l)=>sum+q*bytes[l],0)});
     }else if(e.event==="window_end"){if(!e.ok||!e.complete_routes||layerCount!==L)throw Error("Incomplete window");complete++;
     }else if(e.event==="prompt_seed"){for(const p of policies)seed(p,e);
     }else if(e.event==="usage_checkpoint"){let baseline=policies.find(p=>p.name==="decay-085");if(!baseline)continue;let h=baseline.heat,err=0,sum=0,ref=new Float64Array(N);for(const [i,v] of e.usage)ref[i]=v;for(let i=0;i<N;i++){err+=Math.abs(h[i]-ref[i]);sum+=Math.abs(ref[i]);}checkpoints.push({window,relativeL1:err/(sum||1)});}
@@ -102,11 +102,27 @@ function simulate(events, options = {}) {
   if(complete!==end.complete_windows||unknownKinds)throw Error("Unsupported coverage/kinds");
   // Same fixed per-layer quota, learned on first half and evaluated only on second half.
   function staticProfile(name,counts,holdout){const s=stats();const rank=new Int32Array(N);for(let l=0;l<L;l++){let a=Array.from({length:E},(_,j)=>l*E+j);a.sort((i,j)=>counts[j]-counts[i]||i-j);a.forEach((i,j)=>rank[i]=j);}for(const d of demands)if(!holdout||d.window>split)record(s,d,d.ids,d.counts,i=>rank[i]<d.quota);return {name,...s};}
+  // Hypothetical reallocation of the cache across layers. Greedy byte-density
+  // ranking, without slot fragmentation, initial loads or resize-transfer costs.
+  // The training profile is never scored on the windows used to build it.
+  function staticGlobal(name,counts,holdout){
+    const s=stats(),order=Array.from({length:N},(_,i)=>i);
+    order.sort((a,b)=>counts[b]/bytes[Math.floor(b/E)]-counts[a]/bytes[Math.floor(a/E)]||a-b);
+    const prefix=[0],rank=new Int32Array(N);
+    for(let j=0;j<N;j++){const i=order[j];rank[i]=j;prefix.push(prefix[j]+bytes[Math.floor(i/E)]);}
+    function fit(b){let lo=0,hi=N+1;while(lo+1<hi){let m=(lo+hi)>>1;if(prefix[m]<=b)lo=m;else hi=m;}return lo;}
+    for(const d of demands)if(!holdout||d.window>split){const n=fit(d.budget);record(s,d,d.ids,d.counts,i=>rank[i]<n);}
+    const budgets=demands.filter(d=>d.layer===0&&(!holdout||d.window>split)).map(d=>d.budget).sort((a,b)=>a-b);
+    if(!budgets.length)return {name,...s};
+    const median=budgets[Math.floor(budgets.length/2)],n=fit(median),allocation=Array(L).fill(0);
+    for(let j=0;j<n;j++)allocation[Math.floor(order[j]/E)]++;
+    return {name,...s,referenceBudget:median,allocation,allocationBytes:prefix[n]};
+  }
   // Idealized per-layer group replay with future information and CPU bypass.
   // At each group boundary, retain the quota experts whose next use is earliest.
   // No prefetch of undemanded experts; no copy latency/limit. Row hits are not optimized.
   function oracle(){const s=stats(),next=new Int32Array(N).fill(2147483647),positions=demands.map(d=>new Int32Array(d.ids.length));for(let k=demands.length-1;k>=0;k--){let d=demands[k];for(let j=0;j<d.ids.length;j++){let i=d.ids[j];positions[k][j]=next[i];next[i]=k;}}const sets=Array.from({length:L},()=>new Set());for(let i=0;i<N;i++)if(initial.residency[i]>=0)sets[Math.floor(i/E)].add(i);for(let k=0;k<demands.length;k++){let d=demands[k],set=sets[d.layer];if(set.size>d.quota){set=new Set([...set].sort((a,b)=>next[a]-next[b]||a-b).slice(0,d.quota));sets[d.layer]=set;}record(s,d,d.ids,d.counts,i=>set.has(i));for(let j=0;j<d.ids.length;j++)next[d.ids[j]]=positions[k][j];const pool=new Set([...set,...d.ids]),keep=[...pool].sort((a,b)=>next[a]-next[b]||a-b).slice(0,d.quota);for(const i of keep)if(!set.has(i)){planStats(s,d,[i]);s.ready++;s.readyBytes+=bytes[d.layer];}sets[d.layer]=new Set(keep);}return {name:"future-group-bypass",...s};}
-  const result={schema:2,dynamic,recordedProtection,windows:complete,split,events:seq,geometry:{layers:L,experts:E,quotas,initialSlots:initial.slots,initialResidents:quotas.reduce((a,b)=>a+b),slotCounts:[...sizes],cacheBytes:[...capacities],slotChanges,quotaMismatch,protectedCount,minLogical,maxLogical,logicalOverSlots,quotaChanges,resizeDuringPending},audit:{classificationMismatch,snapshotCorrections,reasons,unknownKinds,checkpoints,actualPending:actualPending.size},policies:[{name:"observed",...actual},{name:"recorded-residency",...replay},...policies.map(p=>({name:p.name,...p.stats})),...(options.references===false?[]:[staticProfile("static-trained-first-half",trainCounts,true),staticProfile("static-hindsight",allCounts,false),oracle()])]};
+  const result={schema:2,dynamic,recordedProtection,windows:complete,split,events:seq,geometry:{layers:L,experts:E,quotas,initialSlots:initial.slots,initialResidents:quotas.reduce((a,b)=>a+b),slotCounts:[...sizes],cacheBytes:[...capacities],slotChanges,quotaMismatch,protectedCount,minLogical,maxLogical,logicalOverSlots,quotaChanges,resizeDuringPending},audit:{classificationMismatch,snapshotCorrections,reasons,unknownKinds,checkpoints,actualPending:actualPending.size},policies:[{name:"observed",...actual},{name:"recorded-residency",...replay},...policies.map(p=>({name:p.name,...p.stats})),...(options.references===false?[]:[staticProfile("static-trained-first-half",trainCounts,true),staticProfile("static-hindsight",allCounts,false),staticGlobal("static-global-trained-first-half",trainCounts,true),staticGlobal("static-global-hindsight",allCounts,false),oracle()])]};
   return result;
 }
 const sweepPolicies = [
@@ -123,7 +139,11 @@ if (require.main === module) {
   if (!path) throw Error("Usage: node tools/expert-cache-sim.cjs TRACE.jsonl[.gz] [RESULT.json]");
   const input = fs.readFileSync(path);
   const raw = path.endsWith(".gz") ? zlib.gunzipSync(input) : input;
-  const result = simulate(raw.toString("utf8").trimEnd().split("\n").map(JSON.parse), {dynamic: !process.argv.includes("--fixed"), recordedProtection: !process.argv.includes("--ignore-protection"), policies: process.argv.includes("--sweep") ? sweepPolicies : undefined, references: !process.argv.includes("--sweep")});
+  const flags = process.argv.slice(2);
+  const sensitivity = flags.includes("--sensitivity");
+  const sweep = flags.includes("--sweep");
+  const policies = sensitivity ? sweepPolicies.filter(p=>["decay-085","slow-decay-095","d095-m3-cap54","d0.98-m4","d0.95-m6"].includes(p.name)) : sweep ? sweepPolicies : flags.includes("--reference-only") ? [] : undefined;
+  const result = simulate(raw.toString("utf8").trimEnd().split("\n").map(JSON.parse), {dynamic: !flags.includes("--fixed"), recordedProtection: !sensitivity && !flags.includes("--ignore-protection"), policies, references: !sweep && !sensitivity});
   result.traceSha256 = crypto.createHash("sha256").update(raw).digest("hex");
   const json = JSON.stringify(result, null, 2) + "\n";
   if (args[1]) fs.writeFileSync(args[1], json); else process.stdout.write(json);
