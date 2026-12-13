@@ -8,7 +8,7 @@ function simulate(events, options = {}) {
   const initial=events.find(e=>e.event==="state"&&e.residency);
   const quotas=Array(L).fill(0), observed=Int32Array.from(initial.residency), snapshot=Int32Array.from(observed);
   for(let i=0;i<N;i++)if(observed[i]>=0){quotas[Math.floor(i/E)]++;if(start.slot_bytes[observed[i]]<bytes[Math.floor(i/E)])throw Error("Invalid initial slot");}
-  const policies=[
+  const policies=(options.policies || [
     {name:"initial-static",static:true},
     {name:"decay-085",decay:.85,min:2,margin:1.5,cap:Infinity},
     {name:"hysteresis-3",decay:.85,min:2,margin:3,cap:Infinity},
@@ -16,7 +16,7 @@ function simulate(events, options = {}) {
     {name:"slow-decay-095",decay:.95,min:2,margin:3,cap:Infinity},
     {name:"two-window",decay:.85,min:2,margin:1.5,cap:Infinity,repeat:true},
     {name:"group-cost",decay:.85,min:1,margin:1.5,cap:Infinity,groups:true}
-  ];
+  ]).map(p=>({...p}));
   function stats(){return {rows:0,hits:0,groups:0,hitGroups:0,planned:0,plannedBytes:0,ready:0,readyBytes:0,evicted:0,loadedEvictions:0,unusedEvictions:0,resizeIn:0,resizeOut:0,resizeBytes:0,perLayer:Array.from({length:L},()=>[0,0,0,0]),parts:[{rows:0,hits:0,groups:0,hitGroups:0,planned:0,plannedBytes:0},{rows:0,hits:0,groups:0,hitGroups:0,planned:0,plannedBytes:0}]};}
   const actual=stats(),replay=stats(), split=Math.floor(end.complete_windows/2);
   for(const p of policies){p.res=Int32Array.from(observed);p.heat=new Float64Array(N);for(const [i,v] of start.usage)p.heat[i]=v;p.last=new Int32Array(N).fill(-2);p.prev=new Int32Array(N).fill(-3);p.stats=stats();p.pending=new Map();p.admitted=new Map();p.evictedPending=new Set();}
@@ -90,8 +90,8 @@ function simulate(events, options = {}) {
       demands.push({window,layer:e.layer,ids,counts,quota:quotaNow[e.layer]});
     }else if(e.event==="window_end"){if(!e.ok||!e.complete_routes||layerCount!==L)throw Error("Incomplete window");complete++;
     }else if(e.event==="prompt_seed"){for(const p of policies)seed(p,e);
-    }else if(e.event==="usage_checkpoint"){let h=policies[1].heat,err=0,sum=0,ref=new Float64Array(N);for(const [i,v] of e.usage)ref[i]=v;for(let i=0;i<N;i++){err+=Math.abs(h[i]-ref[i]);sum+=Math.abs(ref[i]);}checkpoints.push({window,relativeL1:err/(sum||1)});}
-    else if(e.event==="adapt_round"){round=e.engine_round;for(const p of policies){if(p.pending.size)throw Error("Overlapping rounds not supported");let m=rank(p,e);p.pending.set(round,m);for(const x of m)planStats(p.stats,e,x);for(let i=0;i<N;i++)p.heat[i]*=p.decay||1;}}
+    }else if(e.event==="usage_checkpoint"){let baseline=policies.find(p=>p.name==="decay-085");if(!baseline)continue;let h=baseline.heat,err=0,sum=0,ref=new Float64Array(N);for(const [i,v] of e.usage)ref[i]=v;for(let i=0;i<N;i++){err+=Math.abs(h[i]-ref[i]);sum+=Math.abs(ref[i]);}checkpoints.push({window,relativeL1:err/(sum||1)});}
+    else if(e.event==="adapt_round"){round=e.engine_round;for(const p of policies){if(p.pending.size)throw Error("Overlapping rounds not supported");let m=e.planned>0?rank(p,e):[];if(e.planned>0)p.pending.set(round,m);for(const x of m)planStats(p.stats,e,x);for(let i=0;i<N;i++)p.heat[i]*=p.decay||1;}}
     else if(e.event==="moves"){
       const key=e.planned_round;
       if(e.phase==="planned"){actualPending.set(key,{moves:e.moves,evicted:false});for(const m of e.moves)planStats(actual,e,m);}
@@ -106,18 +106,26 @@ function simulate(events, options = {}) {
   // At each group boundary, retain the quota experts whose next use is earliest.
   // No prefetch of undemanded experts; no copy latency/limit. Row hits are not optimized.
   function oracle(){const s=stats(),next=new Int32Array(N).fill(2147483647),positions=demands.map(d=>new Int32Array(d.ids.length));for(let k=demands.length-1;k>=0;k--){let d=demands[k];for(let j=0;j<d.ids.length;j++){let i=d.ids[j];positions[k][j]=next[i];next[i]=k;}}const sets=Array.from({length:L},()=>new Set());for(let i=0;i<N;i++)if(initial.residency[i]>=0)sets[Math.floor(i/E)].add(i);for(let k=0;k<demands.length;k++){let d=demands[k],set=sets[d.layer];if(set.size>d.quota){set=new Set([...set].sort((a,b)=>next[a]-next[b]||a-b).slice(0,d.quota));sets[d.layer]=set;}record(s,d,d.ids,d.counts,i=>set.has(i));for(let j=0;j<d.ids.length;j++)next[d.ids[j]]=positions[k][j];const pool=new Set([...set,...d.ids]),keep=[...pool].sort((a,b)=>next[a]-next[b]||a-b).slice(0,d.quota);for(const i of keep)if(!set.has(i)){planStats(s,d,[i]);s.ready++;s.readyBytes+=bytes[d.layer];}sets[d.layer]=new Set(keep);}return {name:"future-group-bypass",...s};}
-  const result={schema:2,dynamic,recordedProtection,windows:complete,split,events:seq,geometry:{layers:L,experts:E,quotas,initialSlots:initial.slots,initialResidents:quotas.reduce((a,b)=>a+b),slotCounts:[...sizes],cacheBytes:[...capacities],slotChanges,quotaMismatch,protectedCount,minLogical,maxLogical,logicalOverSlots,quotaChanges,resizeDuringPending},audit:{classificationMismatch,snapshotCorrections,reasons,unknownKinds,checkpoints,actualPending:actualPending.size},policies:[{name:"observed",...actual},{name:"recorded-residency",...replay},...policies.map(p=>({name:p.name,...p.stats})),staticProfile("static-trained-first-half",trainCounts,true),staticProfile("static-hindsight",allCounts,false),oracle()]};
+  const result={schema:2,dynamic,recordedProtection,windows:complete,split,events:seq,geometry:{layers:L,experts:E,quotas,initialSlots:initial.slots,initialResidents:quotas.reduce((a,b)=>a+b),slotCounts:[...sizes],cacheBytes:[...capacities],slotChanges,quotaMismatch,protectedCount,minLogical,maxLogical,logicalOverSlots,quotaChanges,resizeDuringPending},audit:{classificationMismatch,snapshotCorrections,reasons,unknownKinds,checkpoints,actualPending:actualPending.size},policies:[{name:"observed",...actual},{name:"recorded-residency",...replay},...policies.map(p=>({name:p.name,...p.stats})),...(options.references===false?[]:[staticProfile("static-trained-first-half",trainCounts,true),staticProfile("static-hindsight",allCounts,false),oracle()])]};
   return result;
 }
+const sweepPolicies = [
+  {name:"decay-085",decay:.85,min:2,margin:1.5,cap:Infinity},
+  {name:"slow-decay-095",decay:.95,min:2,margin:3,cap:Infinity},
+  ...[.85,.90,.95,.98].flatMap(decay=>[2,4,6].map(margin=>({name:"d"+decay+"-m"+margin,decay,min:2,margin,cap:Infinity}))),
+  ...[27,54,81].map(cap=>({name:"d095-m3-cap"+cap,decay:.95,min:2,margin:3,cap})),
+  {name:"d095-m3-group",decay:.95,min:1,margin:3,cap:Infinity,groups:true},
+];
 if (require.main === module) {
   const fs = require("node:fs"), zlib = require("node:zlib"), crypto = require("node:crypto");
-  const path = process.argv[2];
+  const args = process.argv.slice(2).filter(a=>!a.startsWith("--"));
+  const path = args[0];
   if (!path) throw Error("Usage: node tools/expert-cache-sim.cjs TRACE.jsonl[.gz] [RESULT.json]");
   const input = fs.readFileSync(path);
   const raw = path.endsWith(".gz") ? zlib.gunzipSync(input) : input;
-  const result = simulate(raw.toString("utf8").trimEnd().split("\n").map(JSON.parse), {dynamic: !process.argv.includes("--fixed"), recordedProtection: !process.argv.includes("--ignore-protection")});
+  const result = simulate(raw.toString("utf8").trimEnd().split("\n").map(JSON.parse), {dynamic: !process.argv.includes("--fixed"), recordedProtection: !process.argv.includes("--ignore-protection"), policies: process.argv.includes("--sweep") ? sweepPolicies : undefined, references: !process.argv.includes("--sweep")});
   result.traceSha256 = crypto.createHash("sha256").update(raw).digest("hex");
   const json = JSON.stringify(result, null, 2) + "\n";
-  if (process.argv[3]) fs.writeFileSync(process.argv[3], json); else process.stdout.write(json);
+  if (args[1]) fs.writeFileSync(args[1], json); else process.stdout.write(json);
 }
-module.exports = {simulate};
+module.exports = {simulate, sweepPolicies};
