@@ -149,3 +149,7 @@ Inspected Basalt experimental snapshot: `d40362214b400687cf3ed09c959af3f76da6cb0
 - [Flash-Next memory and KV](https://github.com/andulv/basalt/blob/d40362214b400687cf3ed09c959af3f76da6cb04/docs/models/qwen38-flash-next.md).
 
 The instructions in [AGENTS.md](AGENTS.md) and [RUNBOOK.md](RUNBOOK.md) apply. No production promotion, destructive cleanup, extensive benchmark suite or mandatory full data matrix. Send useful partial data as soon as it is available; identify the next missing input instead of collecting everything by default.
+
+## Update 2026-12-13: offline simulation
+
+The full schema-1 capture has been replayed. See [the simulation results and reproduction commands](results/expert-cache-simulation-20261213/README.md) and [the simulator](tools/expert-cache-sim.cjs). The recorded-residency replay agrees with all 2,155,680 routed activations. The approximate adaptive baseline is close to measured hit rate and traffic. The first live candidate is a configuration-only change to decay 0.98; the next candidates increase the per-layer promotion margin. No production changes have been made.
