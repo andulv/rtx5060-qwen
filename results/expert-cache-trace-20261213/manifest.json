@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "capture_file": "normal-20261213T005844Z.jsonl",
+  "capture_completed": true,
+  "build": {
+    "version": "0.7.2",
+    "commit": "751354bf2c46d85bc84516771d9cf351a0b4424d",
+    "binary": "/home/herder/basalt/bin/basalt",
+    "binary_sha256": "9a950ee8d3b3c25cee9891d60a2f2b96e3ad44e8ee0d2e5606e41973b53e6a92"
+  },
+  "pack": {
+    "path": "/srv/basalt/models/Qwen3.8-FN-ISTA-IQ3_S.basalt",
+    "sha256": "35c70816114e87d8796ee1c42f0b06705de9f430d9ab1badcc37198d6b106ec0",
+    "sha256_provenance": "existing converter-verified record"
+  },
+  "trace_sha256": "614051fde84362ad3de504f6e9f7d0203363fe623e909f514a18328f30590623",
+  "compressed_sha256": "03f90803db38939e05756b3b63584280a0bba888599c502f7dd30da5cf82ed03",
+  "summary": {
+    "file": "/srv/basalt/expert-traces/normal-20261213T005844Z.jsonl",
+    "events": {
+      "start": 1,
+      "state": 1512,
+      "prompt_chunk": 38,
+      "window_begin": 1500,
+      "demand": 72000,
+      "window_end": 1500,
+      "kept": 1500,
+      "prompt_seed": 17,
+      "usage_checkpoint": 4,
+      "adapt_round": 491,
+      "moves": 1472,
+      "end": 1
+    },
+    "complete_windows": 1500,
+    "incomplete_windows": 0,
+    "route_entries": 2155680,
+    "execution_kinds": {
+      "-1": 781886,
+      "0": 1373794
+    },
+    "vram_hit_fraction": 0.6372903213835077,
+    "moves": {
+      "planned": 50233,
+      "planned_in_bytes": 101307776000,
+      "planned_out_bytes": 0,
+      "ready_ok": 50171
+    },
+    "stop_reason": "window_limit",
+    "errors": []
+  },
+  "privacy": [
+    "No prompt text",
+    "No token IDs",
+    "No outputs or logits",
+    "No tool arguments",
+    "No weights"
+  ],
+  "instrumentation_notes": [
+    "Target verify/decode route demand only",
+    "Prefill represented by prompt seed histograms, not ordered routes",
+    "MTP expert accesses not individually captured",
+    "Normal throughput is instrumented and must not be benchmarked"
+  ]
+}

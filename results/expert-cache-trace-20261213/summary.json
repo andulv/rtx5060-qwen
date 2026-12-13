@@ -1,0 +1,33 @@
+{
+  "file": "trace.jsonl.gz",
+  "events": {
+    "start": 1,
+    "state": 1512,
+    "prompt_chunk": 38,
+    "window_begin": 1500,
+    "demand": 72000,
+    "window_end": 1500,
+    "kept": 1500,
+    "prompt_seed": 17,
+    "usage_checkpoint": 4,
+    "adapt_round": 491,
+    "moves": 1472,
+    "end": 1
+  },
+  "complete_windows": 1500,
+  "incomplete_windows": 0,
+  "route_entries": 2155680,
+  "execution_kinds": {
+    "-1": 781886,
+    "0": 1373794
+  },
+  "vram_hit_fraction": 0.6372903213835077,
+  "moves": {
+    "planned": 50233,
+    "planned_in_bytes": 101307776000,
+    "planned_out_bytes": 0,
+    "ready_ok": 50171
+  },
+  "stop_reason": "window_limit",
+  "errors": []
+}

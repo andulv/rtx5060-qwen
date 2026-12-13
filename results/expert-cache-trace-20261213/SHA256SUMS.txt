@@ -1,0 +1,4 @@
+614051fde84362ad3de504f6e9f7d0203363fe623e909f514a18328f30590623  /srv/basalt/expert-traces/normal-20261213T005844Z.jsonl
+03f90803db38939e05756b3b63584280a0bba888599c502f7dd30da5cf82ed03  /home/herder/expert-cache-trace-20261213/trace.jsonl.gz
+9a950ee8d3b3c25cee9891d60a2f2b96e3ad44e8ee0d2e5606e41973b53e6a92  /home/herder/basalt/bin/basalt
+pack 35c70816114e87d8796ee1c42f0b06705de9f430d9ab1badcc37198d6b106ec0  /srv/basalt/models/Qwen3.8-FN-ISTA-IQ3_S.basalt (existing verified record)
