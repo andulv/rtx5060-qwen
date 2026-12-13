@@ -132,6 +132,12 @@ const sweepPolicies = [
   ...[27,54,81].map(cap=>({name:"d095-m3-cap"+cap,decay:.95,min:2,margin:3,cap})),
   {name:"d095-m3-group",decay:.95,min:1,margin:3,cap:Infinity,groups:true},
 ];
+const configPolicies = [
+  ...[.85,.90,.95,.98,.99].map(decay=>({name:"config-d"+decay,decay,min:2,margin:1.5,cap:Infinity})),
+  {name:"d0.98-m3",decay:.98,min:2,margin:3,cap:Infinity},
+  {name:"d0.99-m2",decay:.99,min:2,margin:2,cap:Infinity},
+  {name:"d0.99-m4",decay:.99,min:2,margin:4,cap:Infinity},
+];
 if (require.main === module) {
   const fs = require("node:fs"), zlib = require("node:zlib"), crypto = require("node:crypto");
   const args = process.argv.slice(2).filter(a=>!a.startsWith("--"));
@@ -142,10 +148,11 @@ if (require.main === module) {
   const flags = process.argv.slice(2);
   const sensitivity = flags.includes("--sensitivity");
   const sweep = flags.includes("--sweep");
-  const policies = sensitivity ? sweepPolicies.filter(p=>["decay-085","slow-decay-095","d095-m3-cap54","d0.98-m4","d0.95-m6"].includes(p.name)) : sweep ? sweepPolicies : flags.includes("--reference-only") ? [] : undefined;
-  const result = simulate(raw.toString("utf8").trimEnd().split("\n").map(JSON.parse), {dynamic: !flags.includes("--fixed"), recordedProtection: !sensitivity && !flags.includes("--ignore-protection"), policies, references: !sweep && !sensitivity});
+  const followup = flags.includes("--config-sweep");
+  const policies = followup ? configPolicies : sensitivity ? sweepPolicies.filter(p=>["decay-085","slow-decay-095","d095-m3-cap54","d0.98-m4","d0.95-m6"].includes(p.name)) : sweep ? sweepPolicies : flags.includes("--reference-only") ? [] : undefined;
+  const result = simulate(raw.toString("utf8").trimEnd().split("\n").map(JSON.parse), {dynamic: !flags.includes("--fixed"), recordedProtection: !sensitivity && !flags.includes("--ignore-protection"), policies, references: !sweep && !sensitivity && !followup});
   result.traceSha256 = crypto.createHash("sha256").update(raw).digest("hex");
   const json = JSON.stringify(result, null, 2) + "\n";
   if (args[1]) fs.writeFileSync(args[1], json); else process.stdout.write(json);
 }
-module.exports = {simulate, sweepPolicies};
+module.exports = {simulate, sweepPolicies, configPolicies};
