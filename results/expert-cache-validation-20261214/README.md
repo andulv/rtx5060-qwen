@@ -43,3 +43,25 @@ Verify 1,184 complete windows, partial=true, trace SHA-256, zero classification 
 Use a matched workload and identical model, context, cache budget, concurrency and sampling settings. Compare 0.98/1.5, 0.99/1.5, 0.99/3, 0.99/4 and optionally 0.99/6. Include existing 0.98/3 and 0.98/4 if matched data are available. Record decode throughput, TTFT, acceptance, draft length, cache hits, adaptive bytes and demand-transfer bytes separately. Repeat runs and distinguish warm and cold cache states. Prefer global settings before adding layer-specific configuration complexity. The frozen profile is not clearly superior to global alternatives on the complete holdout.
 
 Investigate the usage checkpoint divergence before relying on finer-grained policy optimization. In particular, check prefill seeding, adaptation rounds with zero recorded planned moves, protection assumptions and snapshot reconciliation.
+
+
+## Physical slot allocation comparison
+
+Use `tools/expert-cache-physical-allocation.cjs` to compare fixed per-layer quotas, exact size classes,
+ideal best-fit across physical slot capacities, and ideal free-byte allocation. Each policy receives the same
+observed occupied physical slots and causal heat (decay 0.98 at recorded rounds). Compare the row/group hit rate,
+newly loaded bytes, resident count, and unused capacity. Capacity or observed quota changes force an immediate
+replan; report the number of replans as well as the requested interval.
+
+```sh
+node tools/expert-cache-physical-allocation.cjs --self-test
+node tools/expert-cache-physical-allocation.cjs \
+  results/expert-cache-decay098-2026-12-13/partial-1184.jsonl.gz \
+  results/expert-cache-validation-20261214/physical-allocation-partial.json
+```
+
+This is an idealized target-selection experiment, not a replay of the v0.7.3 runtime's bounded one-for-one swap
+policy. It does not simulate RAM spare capacity, relocation traffic, copy latency, protected experts, prompt seeding
+or the adaptation pipeline. Best-fit's targets can rearrange retained experts without charging for relocation.
+All policies charge only newly loaded blob bytes. Free-byte allocation includes 256-byte alignment.
+Do not interpret a target hit-rate difference as a throughput prediction.
