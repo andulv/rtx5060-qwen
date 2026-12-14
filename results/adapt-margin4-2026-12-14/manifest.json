@@ -1,0 +1,20 @@
+{
+  "extracted_at_unix": 1797264699.241768,
+  "build_commit": "9177ac5fb8b08757611a7e96e4fcaf63dca19d71",
+  "binary_sha256": "96265580082af89248420491930f7390dd70c203be8fe9aa28c06287d663f98e",
+  "pack_sha256": "35c70816114e87d8796ee1c42f0b06705de9f430d9ab1badcc37198d6b106ec0",
+  "adapt_decay": 0.98,
+  "promotion_margin": 4.0,
+  "override_verified_by_engine_log": true,
+  "trace_enabled": false,
+  "source_log": "/srv/basalt/logs/adapt-test.margin4.server.log",
+  "request_rows": 116,
+  "adaptation_rows": 9,
+  "run_status_at_extraction": "active/snapshot",
+  "privacy": [
+    "No prompts or completions",
+    "No token IDs",
+    "No tool arguments",
+    "No source files"
+  ]
+}
