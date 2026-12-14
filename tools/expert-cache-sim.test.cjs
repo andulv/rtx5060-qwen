@@ -191,3 +191,15 @@ assert.equal(o.plannedBytes,100);
 assert.throws(()=>simulate(events.slice(0,-1)));
 assert.throws(()=>simulate(events.map((e,i)=>i===4?{...e,seq:99}:e)));
 console.log("Expert cache simulator smoke tests passed.");
+
+// Explicitly allow a complete-window prefix, but never an open window.
+const partial=simulate(events.slice(0,-1),{allowPartial:true,references:false});
+assert.equal(partial.partial,true);
+assert.equal(partial.windows,2);
+assert.throws(()=>simulate(events.slice(0,-2),{allowPartial:true}));
+const strict=simulate(events,{references:false,policies:[{name:"layer",decay:0,margin:1.5,decayByLayer:[0],marginByLayer:[3],min:2,cap:1}]});
+assert.equal(strict.policies.find(p=>p.name==="layer").planned,0);
+const low=simulate(events,{references:false,policies:[{name:"layer",decay:0,margin:3,decayByLayer:[0],marginByLayer:[1.5],min:2,cap:1}]});
+assert.equal(low.policies.find(p=>p.name==="layer").perLayer[0][5],100);
+assert.throws(()=>simulate(events,{policies:[{name:"bad",decayByLayer:[0,1]}]}));
+assert.throws(()=>simulate(events,{policies:[{name:"bad",marginByLayer:[-1]}]}));

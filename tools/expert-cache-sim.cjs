@@ -1,8 +1,19 @@
 // Offline fixed-route research simulator, schema 1.
 function simulate(events, options = {}) {
   const dynamic = options.dynamic !== false, recordedProtection = options.recordedProtection !== false;
-  const start=events[0], end=events.at(-1);
-  if(start.event!=="start"||start.schema!==1||end.event!=="end"||end.open_window) throw Error("Incomplete or unsupported trace");
+  const start=events[0];
+  let end=events.at(-1),partial=false;
+  if(start.event!=="start"||start.schema!==1) throw Error("Unsupported trace");
+  if(end.event!=="end"){
+    if(!options.allowPartial) throw Error("Incomplete trace: use --allow-partial for complete-window prefix only");
+    let open=false,n=0;
+    for(const e of events){if(e.event==="window_begin"){if(open)throw Error("Nested window");open=true;}
+      if(e.event==="window_end"){if(!open||!e.ok||!e.complete_routes)throw Error("Incomplete window");open=false;n++;}}
+    if(open||!n)throw Error("Partial trace ends inside a window");
+    partial=true;
+    end={event:"end",complete_windows:n,open_window:false};
+  }
+  if(end.open_window) throw Error("Incomplete window at footer");
   const L=start.layers,E=start.experts_per_layer,N=L*E,bytes=start.layer_bytes;
   if(start.across_layers) throw Error("Cross-layer swaps not supported");
   const initial=events.find(e=>e.event==="state"&&e.residency);
@@ -17,7 +28,22 @@ function simulate(events, options = {}) {
     {name:"two-window",decay:.85,min:2,margin:1.5,cap:Infinity,repeat:true},
     {name:"group-cost",decay:.85,min:1,margin:1.5,cap:Infinity,groups:true}
   ]).map(p=>({...p}));
-  function stats(){return {rows:0,hits:0,groups:0,hitGroups:0,planned:0,plannedBytes:0,ready:0,readyBytes:0,evicted:0,loadedEvictions:0,unusedEvictions:0,resizeIn:0,resizeOut:0,resizeBytes:0,perLayer:Array.from({length:L},()=>[0,0,0,0]),parts:[{rows:0,hits:0,groups:0,hitGroups:0,planned:0,plannedBytes:0},{rows:0,hits:0,groups:0,hitGroups:0,planned:0,plannedBytes:0}]};}
+  function layerValues(vector,scalar,lo,hi,label){
+    if(vector==null||vector.length===0) return Array(L).fill(scalar);
+    if(!Array.isArray(vector)||vector.length!==L||vector.some(v=>!Number.isFinite(v)||v<lo||v>hi))
+      throw Error("Invalid "+label+" vector");
+    return vector.slice();
+  }
+  for(const p of policies){
+    p.decay=p.decay??start.adapt_decay??.85;
+    p.margin=p.margin??start.promotion_margin??1.5;
+    p.min=p.min??2;p.cap=p.cap??Infinity;
+    if(!Number.isFinite(p.decay)||p.decay<0||p.decay>1||!Number.isFinite(p.margin)||p.margin<0)
+      throw Error("Invalid policy scalar: "+p.name);
+    p.decays=layerValues(p.decayByLayer,p.decay,0,1,"decay");
+    p.margins=layerValues(p.marginByLayer,p.margin,0,1e6,"margin");
+  }
+  function stats(){return {rows:0,hits:0,groups:0,hitGroups:0,planned:0,plannedBytes:0,ready:0,readyBytes:0,evicted:0,loadedEvictions:0,unusedEvictions:0,resizeIn:0,resizeOut:0,resizeBytes:0,perLayer:Array.from({length:L},()=>[0,0,0,0,0,0,0,0]),parts:[{rows:0,hits:0,groups:0,hitGroups:0,planned:0,plannedBytes:0},{rows:0,hits:0,groups:0,hitGroups:0,planned:0,plannedBytes:0}]};}
   const actual=stats(),replay=stats(), split=Math.floor(end.complete_windows/2);
   for(const p of policies){p.res=Int32Array.from(observed);p.heat=new Float64Array(N);for(const [i,v] of start.usage)p.heat[i]=v;p.last=new Int32Array(N).fill(-2);p.prev=new Int32Array(N).fill(-3);p.stats=stats();p.pending=new Map();p.admitted=new Map();p.evictedPending=new Set();}
   const allCounts=new Uint32Array(N),trainCounts=new Uint32Array(N);
@@ -26,11 +52,11 @@ function simulate(events, options = {}) {
   let seq=0,window=0,layerCount=0,complete=0,protectedCount=0,protectedNow=new Set(),quotaMismatch=0,slotChanges=0,snapshotCorrections=0,classificationMismatch=0,unknownKinds=0;
   const admitted=new Map(), actualPending=new Map();
   function record(s,e,ids,counts,hit){const part=s.parts[e.window<=split?0:1],lay=s.perLayer[e.layer];for(let j=0;j<ids.length;j++){let c=counts[j],h=hit(ids[j],j);s.rows+=c;s.groups++;part.rows+=c;part.groups++;lay[0]+=c;lay[2]++;if(h){s.hits+=c;s.hitGroups++;part.hits+=c;part.hitGroups++;lay[1]+=c;lay[3]++;}}}
-  function planStats(s,e,m){const b=bytes[Math.floor(m[0]/E)],part=s.parts[e.window<=split?0:1];s.planned++;s.plannedBytes+=b;part.planned++;part.plannedBytes+=b;}
+  function planStats(s,e,m){const b=bytes[Math.floor(m[0]/E)],part=s.parts[e.window<=split?0:1];s.planned++;s.plannedBytes+=b;part.planned++;part.plannedBytes+=b;const l=s.perLayer[Math.floor(m[0]/E)];l[4]++;l[5]+=b;}
   function evict(s,active,i){s.evicted++;if(active.has(i)){s.loadedEvictions++;if(!active.get(i))s.unusedEvictions++;}active.delete(i);}
   function reserved(i){return recordedProtection&&protectedNow.has(i);}
   function seed(p,e){if(!e.applied||p.static)return;const h=p.heat;for(let i=0;i<N;i++)h[i]*=.3;const top=e.hist.filter(([i,c])=>c>0&&p.res[i]<0&&!reserved(i)).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,32);const allow=new Set(top.map(x=>x[0]));for(const [i,c] of e.hist)if(p.res[i]>=0||reserved(i)||allow.has(i))h[i]+=64/e.tokens*c;}
-  function rank(p,e){if(p.static)return [];const swaps=[],h=p.heat;for(let l=0;l<L;l++){const c=[],v=[];for(let i=l*E;i<(l+1)*E;i++){if(reserved(i))continue;if(p.res[i]>=0)v.push(i);else if(h[i]>=p.min&&(!p.repeat||p.last[i]>=e.window-3&&p.prev[i]>=e.window-6))c.push(i);}if(!c.length||!v.length)continue;c.sort((a,b)=>h[b]-h[a]||a-b);v.sort((a,b)=>h[a]-h[b]||a-b);for(let j=0;j<Math.min(c.length,v.length);j++){let gain=h[c[j]]-h[v[j]];if(gain<p.margin)break;swaps.push([c[j],v[j],p.res[v[j]],gain*(p.groups?1/bytes[l]:1)]);}}
+  function rank(p,e){if(p.static)return [];const swaps=[],h=p.heat;for(let l=0;l<L;l++){const c=[],v=[];for(let i=l*E;i<(l+1)*E;i++){if(reserved(i))continue;if(p.res[i]>=0)v.push(i);else if(h[i]>=p.min&&(!p.repeat||p.last[i]>=e.window-3&&p.prev[i]>=e.window-6))c.push(i);}if(!c.length||!v.length)continue;c.sort((a,b)=>h[b]-h[a]||a-b);v.sort((a,b)=>h[a]-h[b]||a-b);for(let j=0;j<Math.min(c.length,v.length);j++){let gain=h[c[j]]-h[v[j]];if(gain<p.margins[l])break;swaps.push([c[j],v[j],p.res[v[j]],gain*(p.groups?1/bytes[l]:1)]);}}
     swaps.sort((a,b)=>b[3]-a[3]||a[0]-b[0]);return swaps.slice(0,Math.min(e.cap,p.cap));}
   // Exogenous budget changes: use observed layer slot allocation, not observed expert identities.
   // Pending evicted slots remain allocated to their layer until the copy completes.
@@ -53,7 +79,7 @@ function simulate(events, options = {}) {
         }else if(excess<0){
           missing.sort((a,b)=>score(b)-score(a)||a-b);
           if(missing.length< -excess)throw Error("Not enough resize candidates");
-          for(const i of missing.slice(0,-excess)){p.res[i]=0;p.stats.resizeIn++;p.stats.resizeBytes+=bytes[l];}
+          for(const i of missing.slice(0,-excess)){p.res[i]=0;p.stats.resizeIn++;p.stats.resizeBytes+=bytes[l];p.stats.perLayer[l][7]+=bytes[l];}
         }
       }
     }
@@ -87,16 +113,16 @@ function simulate(events, options = {}) {
       for(let j=0;j<ids.length;j++){let i=ids[j],g=gpu.get(i);if(g>0&&g<counts[j]){actual.hits+=g;actual.parts[window<=split?0:1].hits+=g;actual.perLayer[e.layer][1]+=g;}}
       record(replay,e,ids,counts,i=>observed[i]>=0);
       for(const p of policies){record(p.stats,e,ids,counts,i=>p.res[i]>=0);if(!p.static)for(let j=0;j<ids.length;j++){let i=ids[j];p.heat[i]+=p.groups?1:counts[j];if(p.last[i]!==window){p.prev[i]=p.last[i];p.last[i]=window;}if(p.res[i]>=0&&p.admitted.has(i))p.admitted.set(i,true);}}
-      demands.push({window,layer:e.layer,ids,counts,quota:quotaNow[e.layer],budget:quotaNow.reduce((sum,q,l)=>sum+q*bytes[l],0)});
+      if(options.references!==false)demands.push({window,layer:e.layer,ids,counts,quota:quotaNow[e.layer],budget:quotaNow.reduce((sum,q,l)=>sum+q*bytes[l],0)});
     }else if(e.event==="window_end"){if(!e.ok||!e.complete_routes||layerCount!==L)throw Error("Incomplete window");complete++;
     }else if(e.event==="prompt_seed"){for(const p of policies)seed(p,e);
-    }else if(e.event==="usage_checkpoint"){let baseline=policies.find(p=>p.name==="decay-085");if(!baseline)continue;let h=baseline.heat,err=0,sum=0,ref=new Float64Array(N);for(const [i,v] of e.usage)ref[i]=v;for(let i=0;i<N;i++){err+=Math.abs(h[i]-ref[i]);sum+=Math.abs(ref[i]);}checkpoints.push({window,relativeL1:err/(sum||1)});}
-    else if(e.event==="adapt_round"){round=e.engine_round;for(const p of policies){if(p.pending.size)throw Error("Overlapping rounds not supported");let m=e.planned>0?rank(p,e):[];if(e.planned>0)p.pending.set(round,m);for(const x of m)planStats(p.stats,e,x);for(let i=0;i<N;i++)p.heat[i]*=p.decay||1;}}
+    }else if(e.event==="usage_checkpoint"){let baseline=policies.find(p=>p.name==="recorded-policy")||policies.find(p=>p.name==="decay-085");if(!baseline)continue;let h=baseline.heat,err=0,sum=0,ref=new Float64Array(N);for(const [i,v] of e.usage)ref[i]=v;for(let i=0;i<N;i++){err+=Math.abs(h[i]-ref[i]);sum+=Math.abs(ref[i]);}checkpoints.push({window,relativeL1:err/(sum||1)});}
+    else if(e.event==="adapt_round"){round=e.engine_round;for(const p of policies){if(p.pending.size)throw Error("Overlapping rounds not supported");let m=e.planned>0?rank(p,e):[];if(e.planned>0)p.pending.set(round,m);for(const x of m)planStats(p.stats,e,x);for(let l=0;l<L;l++){const factor=p.decays[l];for(let i=l*E;i<(l+1)*E;i++)p.heat[i]*=factor;}}}
     else if(e.event==="moves"){
       const key=e.planned_round;
       if(e.phase==="planned"){actualPending.set(key,{moves:e.moves,evicted:false});for(const m of e.moves)planStats(actual,e,m);}
       if(e.phase==="evicted"){if(actualPending.has(key))actualPending.get(key).evicted=true;for(const p of policies)p.evictedPending.add(key);for(const m of e.moves){observed[m[1]]=-1;evict(actual,admitted,m[1]);}for(const p of policies)for(const m of p.pending.get(key)||[]){p.res[m[1]]=-1;evict(p.stats,p.admitted,m[1]);}}
-      if(e.phase==="ready"||e.phase==="published_unsettled"){for(const m of e.moves)if(m[5]===1){observed[m[0]]=m[2];actual.ready++;actual.readyBytes+=m[3];admitted.set(m[0],false);}actualPending.delete(key);for(const p of policies){for(const m of p.pending.get(key)||[]){p.res[m[0]]=m[2];p.stats.ready++;p.stats.readyBytes+=bytes[Math.floor(m[0]/E)];p.admitted.set(m[0],false);}p.pending.delete(key);p.evictedPending.delete(key);}}
+      if(e.phase==="ready"||e.phase==="published_unsettled"){for(const m of e.moves)if(m[5]===1){observed[m[0]]=m[2];actual.ready++;actual.readyBytes+=m[3];actual.perLayer[Math.floor(m[0]/E)][6]+=m[3];admitted.set(m[0],false);}actualPending.delete(key);for(const p of policies){for(const m of p.pending.get(key)||[]){p.res[m[0]]=m[2];p.stats.ready++;p.stats.readyBytes+=bytes[Math.floor(m[0]/E)];p.stats.perLayer[Math.floor(m[0]/E)][6]+=bytes[Math.floor(m[0]/E)];p.admitted.set(m[0],false);}p.pending.delete(key);p.evictedPending.delete(key);}}
     }
   }
   if(complete!==end.complete_windows||unknownKinds)throw Error("Unsupported coverage/kinds");
@@ -122,7 +148,7 @@ function simulate(events, options = {}) {
   // At each group boundary, retain the quota experts whose next use is earliest.
   // No prefetch of undemanded experts; no copy latency/limit. Row hits are not optimized.
   function oracle(){const s=stats(),next=new Int32Array(N).fill(2147483647),positions=demands.map(d=>new Int32Array(d.ids.length));for(let k=demands.length-1;k>=0;k--){let d=demands[k];for(let j=0;j<d.ids.length;j++){let i=d.ids[j];positions[k][j]=next[i];next[i]=k;}}const sets=Array.from({length:L},()=>new Set());for(let i=0;i<N;i++)if(initial.residency[i]>=0)sets[Math.floor(i/E)].add(i);for(let k=0;k<demands.length;k++){let d=demands[k],set=sets[d.layer];if(set.size>d.quota){set=new Set([...set].sort((a,b)=>next[a]-next[b]||a-b).slice(0,d.quota));sets[d.layer]=set;}record(s,d,d.ids,d.counts,i=>set.has(i));for(let j=0;j<d.ids.length;j++)next[d.ids[j]]=positions[k][j];const pool=new Set([...set,...d.ids]),keep=[...pool].sort((a,b)=>next[a]-next[b]||a-b).slice(0,d.quota);for(const i of keep)if(!set.has(i)){planStats(s,d,[i]);s.ready++;s.readyBytes+=bytes[d.layer];}sets[d.layer]=new Set(keep);}return {name:"future-group-bypass",...s};}
-  const result={schema:2,dynamic,recordedProtection,windows:complete,split,events:seq,geometry:{layers:L,experts:E,quotas,initialSlots:initial.slots,initialResidents:quotas.reduce((a,b)=>a+b),slotCounts:[...sizes],cacheBytes:[...capacities],slotChanges,quotaMismatch,protectedCount,minLogical,maxLogical,logicalOverSlots,quotaChanges,resizeDuringPending},audit:{classificationMismatch,snapshotCorrections,reasons,unknownKinds,checkpoints,actualPending:actualPending.size},policies:[{name:"observed",...actual},{name:"recorded-residency",...replay},...policies.map(p=>({name:p.name,...p.stats})),...(options.references===false?[]:[staticProfile("static-trained-first-half",trainCounts,true),staticProfile("static-hindsight",allCounts,false),staticGlobal("static-global-trained-first-half",trainCounts,true),staticGlobal("static-global-hindsight",allCounts,false),oracle()])]};
+  const result={schema:3,partial,dynamic,recordedProtection,recordedSettings:{decay:start.adapt_decay??null,margin:start.promotion_margin??1.5,decayByLayer:start.adapt_decay_by_layer??[],marginByLayer:start.promotion_margin_by_layer??[]},perLayerFields:["rows","hits","groups","hitGroups","planned","plannedBytes","readyBytes","resizeBytes"],windows:complete,split,events:seq,geometry:{layers:L,experts:E,quotas,initialSlots:initial.slots,initialResidents:quotas.reduce((a,b)=>a+b),slotCounts:[...sizes],cacheBytes:[...capacities],slotChanges,quotaMismatch,protectedCount,minLogical,maxLogical,logicalOverSlots,quotaChanges,resizeDuringPending},audit:{classificationMismatch,snapshotCorrections,reasons,unknownKinds,checkpoints,actualPending:actualPending.size},policies:[{name:"observed",...actual},{name:"recorded-residency",...replay},...policies.map(p=>({name:p.name,decay:p.decay,margin:p.margin,decayByLayer:p.decays,marginByLayer:p.margins,...p.stats})),...(options.references===false?[]:[staticProfile("static-trained-first-half",trainCounts,true),staticProfile("static-hindsight",allCounts,false),staticGlobal("static-global-trained-first-half",trainCounts,true),staticGlobal("static-global-hindsight",allCounts,false),oracle()])]};
   return result;
 }
 const sweepPolicies = [
@@ -138,6 +164,22 @@ const configPolicies = [
   {name:"d0.99-m2",decay:.99,min:2,margin:2,cap:Infinity},
   {name:"d0.99-m4",decay:.99,min:2,margin:4,cap:Infinity},
 ];
+function recordedPolicy(start){return {name:"recorded-policy",decay:start.adapt_decay??.85,margin:start.promotion_margin??1.5,decayByLayer:start.adapt_decay_by_layer,marginByLayer:start.promotion_margin_by_layer,min:2,cap:Infinity};}
+const validationPolicies = [.85,.95,.98,.99].flatMap(decay=>[1.5,3,4,6,8].map(margin=>({name:"d"+decay+"-m"+margin,decay,margin,min:2,cap:Infinity})));
+// Select each layer using training data only, with an explicit hit-loss budget.
+// The full combined profile must be replayed because the global cap couples layers.
+function selectLayerPolicy(training, maxLossPP=.5){
+  const base=training.policies.find(p=>p.name==="d0.98-m1.5");
+  if(!base)throw Error("Missing training baseline");
+  const candidates=training.policies.filter(p=>/^d[0-9.]+-m[0-9.]+$/.test(p.name));
+  const choices=base.perLayer.map((b,l)=>{
+    const floor=b[2]?b[3]/b[2]-maxLossPP/100:0;
+    const eligible=candidates.filter(p=>{const a=p.perLayer[l];return a[2]&&a[3]/a[2]>=floor;});
+    eligible.sort((p,q)=>p.perLayer[l][5]-q.perLayer[l][5]||q.perLayer[l][3]-p.perLayer[l][3]||p.name.localeCompare(q.name));
+    return eligible[0]||base;
+  });
+  return {name:"trained-layer-loss-"+maxLossPP,decay:.98,margin:1.5,min:2,cap:Infinity,decayByLayer:choices.map(p=>p.decay),marginByLayer:choices.map(p=>p.margin),maxLossPP,trainingChoices:choices.map(p=>p.name)};
+}
 if (require.main === module) {
   const fs = require("node:fs"), zlib = require("node:zlib"), crypto = require("node:crypto");
   const args = process.argv.slice(2).filter(a=>!a.startsWith("--"));
@@ -149,10 +191,16 @@ if (require.main === module) {
   const sensitivity = flags.includes("--sensitivity");
   const sweep = flags.includes("--sweep");
   const followup = flags.includes("--config-sweep");
-  const policies = followup ? configPolicies : sensitivity ? sweepPolicies.filter(p=>["decay-085","slow-decay-095","d095-m3-cap54","d0.98-m4","d0.95-m6"].includes(p.name)) : sweep ? sweepPolicies : flags.includes("--reference-only") ? [] : undefined;
-  const result = simulate(raw.toString("utf8").trimEnd().split("\n").map(JSON.parse), {dynamic: !flags.includes("--fixed"), recordedProtection: !sensitivity && !flags.includes("--ignore-protection"), policies, references: !sweep && !sensitivity && !followup});
+  const events=raw.toString("utf8").trimEnd().split("\n").map(JSON.parse);
+  const validation=flags.includes("--validation-sweep");
+  const profileFlag=flags.find(a=>a.startsWith("--profile="));
+  const profile=profileFlag?JSON.parse(fs.readFileSync(profileFlag.slice(10),"utf8")):null;
+  const policies = validation ? [recordedPolicy(events[0]),...validationPolicies,...(profile?[profile]:[])] : profile ? [recordedPolicy(events[0]),profile] : followup ? configPolicies : sensitivity ? sweepPolicies.filter(p=>["decay-085","slow-decay-095","d095-m3-cap54","d0.98-m4","d0.95-m6"].includes(p.name)) : sweep ? sweepPolicies : flags.includes("--reference-only") ? [] : undefined;
+  const result = simulate(events, {dynamic: !flags.includes("--fixed"), recordedProtection: !sensitivity && !flags.includes("--ignore-protection"), policies, allowPartial:flags.includes("--allow-partial"), references: !sweep && !sensitivity && !followup && !validation && !profile});
+  const selectFlag=flags.find(a=>a.startsWith("--select-profile="));
+  if(selectFlag){if(!validation)throw Error("--select-profile requires --validation-sweep");fs.writeFileSync(selectFlag.slice(17),JSON.stringify(selectLayerPolicy(result),null,2)+"\n");}
   result.traceSha256 = crypto.createHash("sha256").update(raw).digest("hex");
   const json = JSON.stringify(result, null, 2) + "\n";
   if (args[1]) fs.writeFileSync(args[1], json); else process.stdout.write(json);
 }
-module.exports = {simulate, sweepPolicies, configPolicies};
+module.exports = {simulate, sweepPolicies, configPolicies, validationPolicies, recordedPolicy, selectLayerPolicy};

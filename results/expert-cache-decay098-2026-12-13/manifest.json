@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "setting": {
+    "model_alias": "qwen3.8-flash-next-iq3_s",
+    "adapt-decay": 0.98
+  },
+  "build": {
+    "version": "0.7.2",
+    "branch": "experiments/expert-cache-trace-v072",
+    "commit": "751354bf2c46d85bc84516771d9cf351a0b4424d",
+    "binary_sha256": "9a950ee8d3b3c25cee9891d60a2f2b96e3ad44e8ee0d2e5606e41973b53e6a92"
+  },
+  "pack": {
+    "path": "/srv/basalt/models/Qwen3.8-FN-ISTA-IQ3_S.basalt",
+    "sha256": "35c70816114e87d8796ee1c42f0b06705de9f430d9ab1badcc37198d6b106ec0"
+  },
+  "captures": [
+    {
+      "name": "partial-1184",
+      "raw_sha256": "749218a9089850490db3df08cc651a001864c04314fded9ed6c818f8e6e5b11d",
+      "compressed_sha256": "c382df67361f18ae43590e1d3c1fe155bc8f4878a78444e5c5f18c9f4927c0a0",
+      "raw_bytes": 27934507,
+      "compressed_bytes": 6567067,
+      "summary": {
+        "file": "/srv/basalt/expert-traces/decay098-20261213T014719Z.jsonl",
+        "events": {
+          "start": 1,
+          "state": 1186,
+          "prompt_chunk": 12,
+          "window_begin": 1184,
+          "demand": 56832,
+          "window_end": 1184,
+          "kept": 1183,
+          "prompt_seed": 6,
+          "usage_checkpoint": 4,
+          "adapt_round": 391,
+          "moves": 1173
+        },
+        "complete_windows": 1184,
+        "incomplete_windows": 0,
+        "route_entries": 1502400,
+        "execution_kinds": {
+          "-1": 495245,
+          "0": 1007155
+        },
+        "vram_hit_fraction": 0.6703640841320554,
+        "moves": {
+          "planned": 19100,
+          "planned_in_bytes": 38672844800,
+          "planned_out_bytes": 0,
+          "ready_ok": 19100
+        },
+        "stop_reason": null,
+        "errors": [
+          "missing footer: file may still be open or truncated"
+        ]
+      }
+    },
+    {
+      "name": "complete-1500",
+      "raw_sha256": "394e40ef9e78a41d20434e67bbb5a163c0a426354738499b0f958e0ce53c2a58",
+      "compressed_sha256": "e9836cfc1e5f813547c613415fdc0d2aa6c1070c0a1765cd9925d96c7dbf6334",
+      "raw_bytes": 45881825,
+      "compressed_bytes": 12009399,
+      "summary": {
+        "file": "/srv/basalt/expert-traces/decay098-20261213T224451Z.jsonl",
+        "events": {
+          "start": 1,
+          "state": 1500,
+          "prompt_chunk": 54,
+          "window_begin": 1500,
+          "demand": 72000,
+          "window_end": 1500,
+          "kept": 1500,
+          "prompt_seed": 21,
+          "usage_checkpoint": 4,
+          "adapt_round": 487,
+          "moves": 1459,
+          "end": 1
+        },
+        "complete_windows": 1500,
+        "incomplete_windows": 0,
+        "route_entries": 2301600,
+        "execution_kinds": {
+          "-1": 754726,
+          "0": 1546874
+        },
+        "vram_hit_fraction": 0.6720863746958637,
+        "moves": {
+          "planned": 34918,
+          "planned_in_bytes": 70970777600,
+          "planned_out_bytes": 0,
+          "ready_ok": 34891
+        },
+        "stop_reason": "window_limit",
+        "errors": []
+      }
+    }
+  ],
+  "privacy": [
+    "No prompt text",
+    "No token IDs",
+    "No outputs or logits",
+    "No tool arguments",
+    "No weights"
+  ],
+  "limitations": [
+    "Target verify/decode routes only",
+    "Prefill is represented by prompt-seed histograms, not ordered routes",
+    "MTP-drafter expert accesses are not individually captured",
+    "Instrumented rates are not clean production benchmarks",
+    "partial-1184 ended without a footer and must not be treated as a complete run"
+  ]
+}
