@@ -1,0 +1,9 @@
+{
+  "path": "results/expert-cache-decay098-2026-12-13/complete-1500.jsonl.gz",
+  "blob": "308e1385df69a8870ca7ad6d286cdf0328d992bd",
+  "rawBytes": 45881825,
+  "compressedBytes": 12009399,
+  "gzipCRC": "verified",
+  "events": 80027,
+  "runner": "JavaScript runtime, same checked-in simulation core"
+}
