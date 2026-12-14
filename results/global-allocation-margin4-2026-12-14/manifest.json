@@ -1,0 +1,23 @@
+{
+  "extracted_at_unix": 1797284825.9116228,
+  "build_commit": "1b8b21711e95a73ed6777ba9f1a75ca320092256",
+  "branch": "experiments/expert-cache-global-allocation",
+  "binary_sha256": "71d8143c7a3ead0eac7a73955f802738e601252b1068bbcbdeca1bb356817e86",
+  "pack_sha256": "35c70816114e87d8796ee1c42f0b06705de9f430d9ab1badcc37198d6b106ec0",
+  "adapt_decay": 0.98,
+  "promotion_margin": 4.0,
+  "global_allocation": true,
+  "global_allocation_scope": "equal blob-size classes only",
+  "settings_verified_by_engine_log": true,
+  "trace_enabled": false,
+  "source_log": "/srv/basalt/logs/global-allocation.global-margin4.server.log",
+  "request_rows": 193,
+  "adaptation_rows": 17,
+  "run_status_at_extraction": "active/snapshot",
+  "privacy": [
+    "No prompts or completions",
+    "No token IDs",
+    "No tool arguments",
+    "No source files"
+  ]
+}
