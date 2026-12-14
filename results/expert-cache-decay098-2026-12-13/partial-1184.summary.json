@@ -1,0 +1,34 @@
+{
+  "file": "/srv/basalt/expert-traces/decay098-20261213T014719Z.jsonl",
+  "events": {
+    "start": 1,
+    "state": 1186,
+    "prompt_chunk": 12,
+    "window_begin": 1184,
+    "demand": 56832,
+    "window_end": 1184,
+    "kept": 1183,
+    "prompt_seed": 6,
+    "usage_checkpoint": 4,
+    "adapt_round": 391,
+    "moves": 1173
+  },
+  "complete_windows": 1184,
+  "incomplete_windows": 0,
+  "route_entries": 1502400,
+  "execution_kinds": {
+    "-1": 495245,
+    "0": 1007155
+  },
+  "vram_hit_fraction": 0.6703640841320554,
+  "moves": {
+    "planned": 19100,
+    "planned_in_bytes": 38672844800,
+    "planned_out_bytes": 0,
+    "ready_ok": 19100
+  },
+  "stop_reason": null,
+  "errors": [
+    "missing footer: file may still be open or truncated"
+  ]
+}

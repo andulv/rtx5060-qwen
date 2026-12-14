@@ -1,0 +1,33 @@
+{
+  "file": "/srv/basalt/expert-traces/decay098-20261213T224451Z.jsonl",
+  "events": {
+    "start": 1,
+    "state": 1500,
+    "prompt_chunk": 54,
+    "window_begin": 1500,
+    "demand": 72000,
+    "window_end": 1500,
+    "kept": 1500,
+    "prompt_seed": 21,
+    "usage_checkpoint": 4,
+    "adapt_round": 487,
+    "moves": 1459,
+    "end": 1
+  },
+  "complete_windows": 1500,
+  "incomplete_windows": 0,
+  "route_entries": 2301600,
+  "execution_kinds": {
+    "-1": 754726,
+    "0": 1546874
+  },
+  "vram_hit_fraction": 0.6720863746958637,
+  "moves": {
+    "planned": 34918,
+    "planned_in_bytes": 70970777600,
+    "planned_out_bytes": 0,
+    "ready_ok": 34891
+  },
+  "stop_reason": "window_limit",
+  "errors": []
+}
