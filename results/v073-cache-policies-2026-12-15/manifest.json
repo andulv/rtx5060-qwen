@@ -1,0 +1,38 @@
+{
+  "extracted_at_unix": 1797297479.791313,
+  "engine_version": "0.7.3",
+  "build_commit": "7260bbf16367474f971c43ad51f7df2390404fc7",
+  "binary_sha256": "30b60af8422dd37c9fb3ceaff20d2d559263b0ed8e74221eb6c8f9fbcb9a41be",
+  "pack_sha256": "35c70816114e87d8796ee1c42f0b06705de9f430d9ab1badcc37198d6b106ec0",
+  "runs": {
+    "upstream-default": {
+      "adapt_decay": 0.85,
+      "promotion_margin": 1.5,
+      "global_allocation": false,
+      "trace_file": "upstream-default/trace.jsonl.gz",
+      "request_rows": 104,
+      "adaptation_rows": 9,
+      "page_lock_warnings": 19
+    },
+    "equal-size-margin4": {
+      "adapt_decay": 0.98,
+      "promotion_margin": 4.0,
+      "global_allocation": "equal-size",
+      "request_rows": 150,
+      "adaptation_rows": 16,
+      "page_lock_warnings": 1
+    }
+  },
+  "privacy": [
+    "No prompts or completions",
+    "No token IDs",
+    "No tool arguments",
+    "No source files"
+  ],
+  "limitations": [
+    "Observational active-run snapshots",
+    "Workloads differ",
+    "upstream-default memlock-limited TTFT is confounded",
+    "Not a matched ABBA result"
+  ]
+}

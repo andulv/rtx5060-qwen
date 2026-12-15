@@ -1,0 +1,146 @@
+[
+  {
+    "timestamp": "12-15 00:25:01",
+    "window": 2000,
+    "swaps": 31668,
+    "rounds": 674,
+    "vram_per_layer_window": 21.1,
+    "cpu_per_layer_window": 8.7,
+    "draft_ranked_rounds": 643
+  },
+  {
+    "timestamp": "12-15 00:27:00",
+    "window": 4000,
+    "swaps": 13488,
+    "rounds": 671,
+    "vram_per_layer_window": 21.89,
+    "cpu_per_layer_window": 5.57,
+    "draft_ranked_rounds": 661
+  },
+  {
+    "timestamp": "12-15 00:29:08",
+    "window": 6000,
+    "swaps": 18637,
+    "rounds": 671,
+    "vram_per_layer_window": 22.49,
+    "cpu_per_layer_window": 6.81,
+    "draft_ranked_rounds": 658
+  },
+  {
+    "timestamp": "12-15 00:30:43",
+    "window": 8000,
+    "swaps": 13522,
+    "rounds": 669,
+    "vram_per_layer_window": 20.12,
+    "cpu_per_layer_window": 4.9,
+    "draft_ranked_rounds": 663
+  },
+  {
+    "timestamp": "12-15 00:33:23",
+    "window": 10000,
+    "swaps": 22650,
+    "rounds": 671,
+    "vram_per_layer_window": 22.88,
+    "cpu_per_layer_window": 8.34,
+    "draft_ranked_rounds": 655
+  },
+  {
+    "timestamp": "12-15 00:35:01",
+    "window": 12000,
+    "swaps": 13289,
+    "rounds": 672,
+    "vram_per_layer_window": 20.32,
+    "cpu_per_layer_window": 5.11,
+    "draft_ranked_rounds": 667
+  },
+  {
+    "timestamp": "12-15 00:36:24",
+    "window": 14000,
+    "swaps": 11220,
+    "rounds": 670,
+    "vram_per_layer_window": 20.21,
+    "cpu_per_layer_window": 4.99,
+    "draft_ranked_rounds": 666
+  },
+  {
+    "timestamp": "12-15 00:38:09",
+    "window": 16000,
+    "swaps": 14018,
+    "rounds": 669,
+    "vram_per_layer_window": 21.72,
+    "cpu_per_layer_window": 6.22,
+    "draft_ranked_rounds": 663
+  },
+  {
+    "timestamp": "12-15 00:39:37",
+    "window": 18000,
+    "swaps": 12687,
+    "rounds": 669,
+    "vram_per_layer_window": 20.08,
+    "cpu_per_layer_window": 5.35,
+    "draft_ranked_rounds": 665
+  },
+  {
+    "timestamp": "12-15 00:41:15",
+    "window": 20000,
+    "swaps": 13798,
+    "rounds": 670,
+    "vram_per_layer_window": 19.06,
+    "cpu_per_layer_window": 5.69,
+    "draft_ranked_rounds": 663
+  },
+  {
+    "timestamp": "12-15 00:43:08",
+    "window": 22000,
+    "swaps": 13119,
+    "rounds": 669,
+    "vram_per_layer_window": 20.1,
+    "cpu_per_layer_window": 5.96,
+    "draft_ranked_rounds": 664
+  },
+  {
+    "timestamp": "12-15 00:44:34",
+    "window": 24000,
+    "swaps": 12755,
+    "rounds": 670,
+    "vram_per_layer_window": 20.77,
+    "cpu_per_layer_window": 5.57,
+    "draft_ranked_rounds": 667
+  },
+  {
+    "timestamp": "12-15 00:46:30",
+    "window": 26000,
+    "swaps": 17763,
+    "rounds": 670,
+    "vram_per_layer_window": 19.74,
+    "cpu_per_layer_window": 7.27,
+    "draft_ranked_rounds": 660
+  },
+  {
+    "timestamp": "12-15 01:09:22",
+    "window": 28000,
+    "swaps": 22363,
+    "rounds": 677,
+    "vram_per_layer_window": 21.96,
+    "cpu_per_layer_window": 8.02,
+    "draft_ranked_rounds": 654
+  },
+  {
+    "timestamp": "12-15 01:11:14",
+    "window": 30000,
+    "swaps": 22188,
+    "rounds": 672,
+    "vram_per_layer_window": 21.74,
+    "cpu_per_layer_window": 7.3,
+    "draft_ranked_rounds": 657
+  },
+  {
+    "timestamp": "12-15 01:14:02",
+    "window": 32000,
+    "swaps": 23170,
+    "rounds": 668,
+    "vram_per_layer_window": 29.05,
+    "cpu_per_layer_window": 15.52,
+    "draft_ranked_rounds": 659
+  }
+]

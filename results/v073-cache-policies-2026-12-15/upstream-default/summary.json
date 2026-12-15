@@ -1,0 +1,50 @@
+{
+  "setting": {
+    "engine": "v0.7.3",
+    "adapt_decay": 0.85,
+    "promotion_margin": 1.5,
+    "global_allocation": false
+  },
+  "build": {
+    "commit": "7260bbf16367474f971c43ad51f7df2390404fc7",
+    "binary_sha256": "30b60af8422dd37c9fb3ceaff20d2d559263b0ed8e74221eb6c8f9fbcb9a41be"
+  },
+  "requests": 104,
+  "output_tokens": 55109,
+  "prompt_tokens": 4941787,
+  "reused_tokens": 4831996,
+  "decode_tok_s": {
+    "n": 104,
+    "mean": 53.6673,
+    "median": 55.95,
+    "min": 32.1,
+    "max": 72.2
+  },
+  "hit_pct": {
+    "n": 104,
+    "mean": 62.4529,
+    "median": 62.45,
+    "min": 34.2,
+    "max": 79.0
+  },
+  "ttft_s": {
+    "n": 104,
+    "mean": 6.2683,
+    "median": 1.7,
+    "min": 0.2,
+    "max": 98.7
+  },
+  "page_lock_warnings": 19,
+  "long_500": {
+    "n_requests": 36,
+    "output_tokens": 43794,
+    "decode_tok_s": 52.1596,
+    "output_weighted_hit_pct": 68.8467
+  },
+  "short_1_199": {
+    "n_requests": 50,
+    "output_tokens": 5177,
+    "decode_tok_s": 53.083,
+    "output_weighted_hit_pct": 58.2615
+  }
+}

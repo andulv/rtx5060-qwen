@@ -1,0 +1,33 @@
+{
+  "file": "/home/herder/rtx5060-qwen/results/v073-cache-policies-2026-12-15/upstream-default/trace.jsonl",
+  "events": {
+    "start": 1,
+    "state": 1499,
+    "prompt_chunk": 52,
+    "window_begin": 1500,
+    "demand": 72000,
+    "window_end": 1500,
+    "kept": 1500,
+    "prompt_seed": 20,
+    "usage_checkpoint": 4,
+    "adapt_round": 489,
+    "moves": 1467,
+    "end": 1
+  },
+  "complete_windows": 1500,
+  "incomplete_windows": 0,
+  "route_entries": 2521920,
+  "execution_kinds": {
+    "-1": 767423,
+    "0": 1754497
+  },
+  "vram_hit_fraction": 0.6956989119401091,
+  "moves": {
+    "planned": 48154,
+    "planned_in_bytes": 97342438400,
+    "planned_out_bytes": 0,
+    "ready_ok": 48154
+  },
+  "stop_reason": "window_limit",
+  "errors": []
+}
