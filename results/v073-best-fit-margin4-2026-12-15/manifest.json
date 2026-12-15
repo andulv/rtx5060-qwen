@@ -1,0 +1,25 @@
+{
+  "extracted_at_unix": 1797369766.6718717,
+  "engine_version": "0.7.3",
+  "build_commit": "7260bbf16367474f971c43ad51f7df2390404fc7",
+  "binary_sha256": "30b60af8422dd37c9fb3ceaff20d2d559263b0ed8e74221eb6c8f9fbcb9a41be",
+  "pack_sha256": "35c70816114e87d8796ee1c42f0b06705de9f430d9ab1badcc37198d6b106ec0",
+  "adapt_decay": 0.98,
+  "promotion_margin": 4.0,
+  "global_allocation": "best-fit",
+  "settings_verified_by_engine_log": true,
+  "request_rows": 84,
+  "adaptation_rows": 5,
+  "trace_enabled": false,
+  "run_status_at_extraction": "active/snapshot",
+  "validation": {
+    "runtime_normal_requests": true,
+    "tier_rank_test": "failed in best-fit constructed ordering fixture"
+  },
+  "privacy": [
+    "No prompts or completions",
+    "No token IDs",
+    "No tool arguments",
+    "No source files"
+  ]
+}

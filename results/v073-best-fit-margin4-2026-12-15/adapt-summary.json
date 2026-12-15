@@ -1,0 +1,22 @@
+{
+  "records": 5,
+  "last_window": 10000,
+  "swaps": {
+    "mean": 24579.2,
+    "median": 24018,
+    "min": 19118,
+    "max": 29374
+  },
+  "vram_per_layer_window": {
+    "mean": 20.374,
+    "median": 20.06,
+    "min": 17.44,
+    "max": 23.66
+  },
+  "cpu_per_layer_window": {
+    "mean": 7.942,
+    "median": 8.11,
+    "min": 5.61,
+    "max": 9.72
+  }
+}
