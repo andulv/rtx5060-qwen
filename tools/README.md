@@ -1,0 +1,4 @@
+# Tools
+
+- `expert-cache-sim.cjs`, `expert-cache-slot-swaps.cjs`, `expert-cache-physical-allocation.cjs`, `expert-cache-layer-allocation.cjs` — offline Flash-Next expert-cache simulators driven by the ordered route traces in `results/`. Node 20+, no GPU. Start with `node tools/expert-cache-sim.test.cjs` and the reproduction commands in [results/expert-cache-simulation-20261213/README.md](../results/expert-cache-simulation-20261213/README.md). They replay fixed routes: useful for ranking policies, not for predicting tok/s.
+- `collect_request_stats.py` — sanitized per-request statistics (prompt/decode timing, draft counters, expert hits) from the local Basalt metrics endpoint into CSV/JSON; no prompt text or completions. Written against Basalt 0.7.2 metrics; check field names against the running version.

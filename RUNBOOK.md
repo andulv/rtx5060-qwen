@@ -1,31 +1,54 @@
 # Operate and experiment
 
-Recorded setup as of Dec 7–8, 2026. Verify actual state before acting. See [SYSTEM.md](SYSTEM.md) for per-model settings.
+Recorded Dec 20, 2026. Versions and paths are in [SYSTEM.md](SYSTEM.md). Verify the live state before acting.
 
-## Stable service
+## Production service
 
-- Install: `/srv/basalt/`; `current` symlink to `basalt-v0.7.0-linux-x64/`, Python venv `/srv/.venv-basalt`.
-- Router config: `/srv/basalt/basalt_config.json`. Service: `basalt-qwen38.service`, launcher `/srv/basalt/start-basalt-qwen38.sh`. Log: `journalctl -u basalt-qwen38`; model logs under `~/.cache/basalt/<hash>/engine.log`.
-- Production port 9931, Caddy TLS proxy. One model engine loaded at a time. Router model swap preserves conversation disk cache; historically Flash-Next loads ~85–90 s, Qwen4 ~44 s. Check `/health` for progress.
-- Packs: `/srv/basalt/models/` (ISTA IQ3_S, UD-IQ3_XXS, UD-IQ4_XS), `/srv/basalt/models-qwen4/` (NVFP4). Check disk space before adding packs.
+- Unit `basalt-qwen38.service` → `/srv/basalt/start-basalt-qwen38.sh` → `cd /srv/basalt/current && ./bin/basalt serve --api-key-file /etc/basalt/key --config /srv/basalt/basalt_config.v0100.json --python /srv/.venv-basalt/bin/python`. The unit sets `LimitMEMLOCK=infinity` and conflicts with the disabled `strata-qwen38.service`.
+- Port 9931 on localhost, behind Caddy (`llama.catherder.eu`, `ollama.catherder.eu`). `/health` needs no key; `/v1/status` and `/metrics` do (`-H "Authorization: Bearer $(cat /etc/basalt/key)"`).
+- One model is loaded at a time. A request for another alias swaps: Flash-Next ~85 s, Mistral ~60 s, Qwen4 ~42 s, Inkling ~22 s. Conversation caches survive swaps.
+- Logs: `journalctl -u basalt-qwen38`, server logs in `/srv/basalt/logs/`, per-model engine logs in `~/.cache/basalt/<hash>/engine.log` (the hash is printed at startup).
+
+**Hand the running server back to systemd** (needed once, as of Dec 20 the process was started by hand and lacks the memlock limit). Wait for an idle moment (`/health` shows no `swap`, engine log shows no live request), then:
+
+```bash
+pkill -f 'serve.server --engine-bin /srv/basalt/basalt-v0.10.0' ; sleep 8
+sudo systemctl start basalt-qwen38.service && sleep 5 && curl -fsS http://127.0.0.1:9931/health
+grep 'locked memory' /proc/$(pgrep -f 'bin/basalt --serve')/limits     # expect unlimited
+```
+
+After a reboot: `sudo /home/herder/system-tweaks.sh --now`, then `--verify` (driver 620.73.04, IOMMU identity, swappiness 10). Reboot after driver upgrades.
 
 ## Quick experiment
 
-1. Select a useful hypothesis and workload. Check that the server is idle before parking the production engine. Do not disrupt active requests.
-2. Use a separate source/build/config and the test port 9932. Existing scripts: `/srv/basalt/test-ctl.sh` (Flash-Next), `/srv/basalt/qwen4-ctl.sh` (Qwen4). Inspect script options on the host. Production can be parked with `POST /unload` on 9931 and restored with `POST /load`. Both ports share one GPU; do not assume simultaneous engines fit.
-3. Set probe `BASE` and `MODEL` explicitly (defaults may target production). Use the smallest useful comparison. A single matched pair can screen an idea. Repeat only if a decision needs more confidence. Record actual model/pack/build, changes and relevant observations.
-4. Stop the test engine and restore the original model if parked, including after a failed test. Check health and a normal request. Keep the working binary, config and packs unchanged.
+1. Confirm production is idle, then park the loaded model (router stays up): `curl -fsS -X POST http://127.0.0.1:9931/unload`. Both engines share one GPU.
+2. Start the test engine on port 9932 with the engine `current` points to (or `ENGINE_DIR=<new install>`):
+   ```bash
+   /srv/basalt/test-ctl.sh start /srv/basalt/basalt_config.v0100.json [--spec 8 ...]
+   ```
+   The script derives a test config: port 9932 on localhost, no API key, and `-test9932` suffixed cache directories, so production caches are never touched. Extra arguments go to the engine. The first request loads the model.
+3. Probe with `BASE=http://127.0.0.1:9932 MODEL=<alias>`: `/home/herder/inference-tests/decode_probe.py`, `prefill_probe.py`, `req4k.py`, `pair120k.py`, `concurrent_probe.py`, `vision_read_test.py`, `soak_agent.py` (Python: `/srv/.venv-basalt/bin/python`; the legacy probes also run under `/srv/strata/.venv/bin/python`). `tools/collect_request_stats.py` in this repo turns the metrics endpoint into a sanitized per-request CSV.
+4. Use the smallest useful comparison: a matched pair on a representative resumed turn, repeated only if the decision needs it. Record build, pack, settings and the actual output.
+5. Finish: `/srv/basalt/test-ctl.sh stop`, then `curl -fsS -X POST http://127.0.0.1:9931/load` and check `/health` plus one normal request.
 
-Existing probes at `/home/herder/inference-tests/`: `decode_probe.py`, `prefill_probe.py`, `pair120k.py`, `req4k.py`, `vision_read_test.py`, `concurrent_probe.py`, `soak_agent.py`, `engine_gates.sh` (full gate set, optional for promotion). Python `/srv/strata/.venv/bin/python`. Use `--draft-log`, `--decode-timing`, status and metrics when relevant. Raw logs stay local; add sanitized findings only.
+## Build and promote a new upstream release
 
-## Promotion and recovery
+```bash
+cd /home/herder/basalt && git fetch upstream --tags
+git worktree add ../basalt-v0.11.0 v0.11.0
+cd ../basalt-v0.11.0 && cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+  -DBASALT_MODELS="qwen4exp;inkling2;mistral5" -DCMAKE_CUDA_ARCHITECTURES=120 -DBUILD_TESTING=ON && cmake --build build -j8
+bin/basalt config check /srv/basalt/basalt_config.v0100.json && bin/basalt doctor --config /srv/basalt/basalt_config.v0100.json
+```
 
-Only promote with operator approval. Keep the old binary/config pair and restore path. Validate the affected behavior on a real workload, and select regression checks proportional to the code or config risk. A shared server/cache change may need both models; a local microkernel experiment need not. Change the production symlink/config only for an approved promotion. Restart with systemd and check health plus a useful request; roll back both config and binary if necessary. Tested upstream main does not support the local `sampling-log` config key.
+Assemble `/srv/basalt/basalt-v0.11.0-linux-x64` with the same layout as the current install (`bin/`, `data/`, `serve/`, `tools/`, `docs/`, `pyproject.toml`, `uv.lock`, a `BUILD.json` with version, commit, models and binary SHA-256). Test it with `ENGINE_DIR=/srv/basalt/basalt-v0.11.0-linux-x64 /srv/basalt/test-ctl.sh start …`: one smoke request per model, one real resumed turn, a tool call and an image.
 
-After reboot: `sudo /home/herder/system-tweaks.sh --now`, then `/home/herder/system-tweaks.sh --verify`. Expected driver 620.73.04, IOMMU identity, persistence enabled, swappiness 10. Reboot after driver upgrades to avoid mixed kernel/userspace modules.
+Promote only with operator approval: repoint `current`, keep the previous install and config as the rollback pair, `sudo systemctl restart basalt-qwen38`, check `/health` and a useful request. Roll back by restoring the symlink and config together. Remove the older install once the new one has served real work for a few days.
 
-Historical fallback: Strata v0.2.24 under `/srv/strata/`, mutually exclusive systemd service `strata-qwen38.service`; capy-flash reference under `/home/herder/capy-flash/`. See [archived runbook](https://github.com/andulv/rtx5060-qwen/blob/f96d96184a1bf7cf767498cb7afb50903ebc4045/docs/14-deployment-runbook.md) for exact fallback configuration and commands. Do not switch without operator approval.
+## Recording
 
-## Notes
+Record hypothesis, build/pack/settings, observed outcome, confidence and implication — no template, no standing test queue. Sanitized findings go in [results/](results/README.md); raw logs and traces stay on the server or in the archive tags. Never commit prompts, completions, keys or tool arguments.
 
-Record only useful evidence: hypothesis, build/pack and relevant setting, observed outcome, confidence or limitation, and implication. No report template or standing test queue. For longer reports use [results/](results/).
+## Removed on Dec 20, 2026
+
+Strata, llama.cpp, kvmem-llama.cpp, exllama/tabbyAPI, Basalt v0.6.2–v0.8.0 installs, the unused Flash-Next IQ4_XS and old Qwen4 NVFP4 packs, all pre-v0.8.0 configs, probes and stale caches. Kept: `/srv/strata/.venv` (probe Python), `/srv/strata/Strata-data/control-vectors` (live config reference), `/srv/basalt/archive/strata-local-changes-20261220` (local Strata patches and start scripts). Left for sudo: `rm -rf /srv/llama.cpp /srv/exllama`, `rmdir /srv/kvmem-llama.cpp /srv/basalt/src-repo`, and deleting the unit files `strata-qwen38.service`, `llamacpp-qwen38.service`, `kvmem-qwen38.service` followed by `daemon-reload`.
