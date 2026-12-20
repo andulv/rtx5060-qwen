@@ -1,0 +1,9 @@
+{
+  "path": "results/expert-cache-trace-20261213/trace.jsonl.gz",
+  "blob": "86737e71294ef01a289d885614291b1badb36a44",
+  "rawBytes": 45964943,
+  "compressedBytes": 11606783,
+  "gzipCRC": "verified",
+  "events": 80036,
+  "runner": "JavaScript runtime, same checked-in simulation core"
+}

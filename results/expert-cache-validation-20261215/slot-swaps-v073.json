@@ -1,0 +1,3462 @@
+{
+  "schema": 1,
+  "windows": 1500,
+  "rows": 2521920,
+  "groups": 1790611,
+  "rounds": 489,
+  "states": 1499,
+  "settings": {
+    "decay": 0.850000024,
+    "margin": 1.5,
+    "globalBySize": false,
+    "globalBestFit": false
+  },
+  "observed": {
+    "hits": 1754497,
+    "groupHits": 1161793,
+    "swaps": 48154,
+    "crossSizeSwaps": 0,
+    "crossLayerSwaps": 0,
+    "loadBytes": 97342438400,
+    "evictedBlobBytes": null,
+    "resizeIn": null,
+    "resizeOut": null,
+    "resizeBytes": null,
+    "groupMissBytes": 1277181952000,
+    "peakUnusedBytes": 0,
+    "unusedEvictions": null,
+    "loadedEvictions": null,
+    "perLayer": [
+      {
+        "rows": 52540,
+        "hits": 16392,
+        "groups": 47791,
+        "groupHits": 14396,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 24066,
+        "groups": 40018,
+        "groupHits": 16896,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 23552,
+        "groups": 40811,
+        "groupHits": 16756,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 37297,
+        "groups": 35958,
+        "groupHits": 23450,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 33622,
+        "groups": 37926,
+        "groupHits": 22266,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 32634,
+        "groups": 36705,
+        "groupHits": 20653,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 28173,
+        "groups": 37567,
+        "groupHits": 18330,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 25199,
+        "groups": 38425,
+        "groupHits": 16819,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 34728,
+        "groups": 34444,
+        "groupHits": 21284,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 37938,
+        "groups": 34526,
+        "groupHits": 23352,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 30627,
+        "groups": 36030,
+        "groupHits": 19620,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 38271,
+        "groups": 35504,
+        "groupHits": 24568,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 30243,
+        "groups": 39501,
+        "groupHits": 21491,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 32328,
+        "groups": 36822,
+        "groupHits": 21195,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 37955,
+        "groups": 38138,
+        "groupHits": 26243,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 47749,
+        "groups": 33669,
+        "groupHits": 29525,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 46433,
+        "groups": 34568,
+        "groupHits": 29378,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 38782,
+        "groups": 37815,
+        "groupHits": 26476,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 31132,
+        "groups": 39662,
+        "groupHits": 22212,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 41978,
+        "groups": 36450,
+        "groupHits": 27665,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 41916,
+        "groups": 37131,
+        "groupHits": 28218,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 34476,
+        "groups": 37577,
+        "groupHits": 22931,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 28966,
+        "groups": 40895,
+        "groupHits": 20873,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 39865,
+        "groups": 37573,
+        "groupHits": 26747,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 36795,
+        "groups": 37135,
+        "groupHits": 24416,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 41046,
+        "groups": 36883,
+        "groupHits": 27251,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 36198,
+        "groups": 38170,
+        "groupHits": 24718,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 39601,
+        "groups": 37607,
+        "groupHits": 26836,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 30770,
+        "groups": 40126,
+        "groupHits": 21803,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 34007,
+        "groups": 38146,
+        "groupHits": 23192,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 37988,
+        "groups": 38773,
+        "groupHits": 26468,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 46251,
+        "groups": 34280,
+        "groupHits": 28849,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 44719,
+        "groups": 35616,
+        "groupHits": 29030,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 38045,
+        "groups": 37868,
+        "groupHits": 25968,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 31942,
+        "groups": 39323,
+        "groupHits": 22432,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 41223,
+        "groups": 35975,
+        "groupHits": 26732,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 41945,
+        "groups": 34732,
+        "groupHits": 26308,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 37972,
+        "groups": 35748,
+        "groupHits": 24331,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 32048,
+        "groups": 40777,
+        "groupHits": 23563,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 42942,
+        "groups": 33996,
+        "groupHits": 26289,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 42759,
+        "groups": 34895,
+        "groupHits": 26828,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 43106,
+        "groups": 35695,
+        "groupHits": 27722,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 38998,
+        "groups": 38116,
+        "groupHits": 27284,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 42396,
+        "groups": 36461,
+        "groupHits": 27899,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 42887,
+        "groups": 34679,
+        "groupHits": 26708,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 41506,
+        "groups": 35313,
+        "groupHits": 26235,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 37724,
+        "groups": 35982,
+        "groupHits": 23786,
+        "loads": 0,
+        "loadBytes": 0
+      },
+      {
+        "rows": 52540,
+        "hits": 37307,
+        "groups": 38809,
+        "groupHits": 25801,
+        "loads": 0,
+        "loadBytes": 0
+      }
+    ],
+    "checkpoints": [],
+    "rowHit": 0.6956989119401091,
+    "groupHit": 0.6488248983168315,
+    "meanResident": 4649.842,
+    "meanSlotCapacityBytes": 9564756326.4,
+    "meanBlobBytes": 9564756326.4,
+    "meanUnusedCapacityBytes": 0,
+    "ready": 48154,
+    "readyBytes": 97342438400
+  },
+  "policies": [
+    {
+      "name": "upstream-default",
+      "mode": "layer",
+      "decay": 0.850000024,
+      "margin": 1.5,
+      "penalty": null,
+      "hits": 1785713,
+      "groupHits": 1182509,
+      "swaps": 48150,
+      "crossSizeSwaps": 0,
+      "crossLayerSwaps": 0,
+      "loadBytes": 97331814400,
+      "evictedBlobBytes": 97331814400,
+      "resizeIn": 60,
+      "resizeOut": 182,
+      "resizeBytes": 123571200,
+      "groupMissBytes": 1235367628800,
+      "peakUnusedBytes": 0,
+      "unusedEvictions": 7502,
+      "loadedEvictions": 43618,
+      "perLayer": [
+        {
+          "rows": 52540,
+          "hits": 16881,
+          "groups": 47791,
+          "groupHits": 14804,
+          "loads": 1185,
+          "loadBytes": 2578560000
+        },
+        {
+          "rows": 52540,
+          "hits": 24950,
+          "groups": 40018,
+          "groupHits": 17489,
+          "loads": 1494,
+          "loadBytes": 2256537600
+        },
+        {
+          "rows": 52540,
+          "hits": 24467,
+          "groups": 40811,
+          "groupHits": 17357,
+          "loads": 1388,
+          "loadBytes": 2736025600
+        },
+        {
+          "rows": 52540,
+          "hits": 37890,
+          "groups": 35958,
+          "groupHits": 23855,
+          "loads": 1003,
+          "loadBytes": 1977113600
+        },
+        {
+          "rows": 52540,
+          "hits": 34144,
+          "groups": 37926,
+          "groupHits": 22649,
+          "loads": 1143,
+          "loadBytes": 2253081600
+        },
+        {
+          "rows": 52540,
+          "hits": 33284,
+          "groups": 36705,
+          "groupHits": 21086,
+          "loads": 1192,
+          "loadBytes": 2349670400
+        },
+        {
+          "rows": 52540,
+          "hits": 28971,
+          "groups": 37567,
+          "groupHits": 18851,
+          "loads": 1440,
+          "loadBytes": 2838528000
+        },
+        {
+          "rows": 52540,
+          "hits": 26043,
+          "groups": 38425,
+          "groupHits": 17362,
+          "loads": 1379,
+          "loadBytes": 3000704000
+        },
+        {
+          "rows": 52540,
+          "hits": 35731,
+          "groups": 34444,
+          "groupHits": 21905,
+          "loads": 1305,
+          "loadBytes": 1971072000
+        },
+        {
+          "rows": 52540,
+          "hits": 38833,
+          "groups": 34526,
+          "groupHits": 23908,
+          "loads": 1106,
+          "loadBytes": 2180147200
+        },
+        {
+          "rows": 52540,
+          "hits": 31792,
+          "groups": 36030,
+          "groupHits": 20322,
+          "loads": 1416,
+          "loadBytes": 2138726400
+        },
+        {
+          "rows": 52540,
+          "hits": 39163,
+          "groups": 35504,
+          "groupHits": 25121,
+          "loads": 1080,
+          "loadBytes": 2128896000
+        },
+        {
+          "rows": 52540,
+          "hits": 30966,
+          "groups": 39501,
+          "groupHits": 21990,
+          "loads": 1432,
+          "loadBytes": 2456166400
+        },
+        {
+          "rows": 52540,
+          "hits": 33410,
+          "groups": 36822,
+          "groupHits": 21879,
+          "loads": 1423,
+          "loadBytes": 2149299200
+        },
+        {
+          "rows": 52540,
+          "hits": 38699,
+          "groups": 38138,
+          "groupHits": 26734,
+          "loads": 1050,
+          "loadBytes": 2284800000
+        },
+        {
+          "rows": 52540,
+          "hits": 47958,
+          "groups": 33669,
+          "groupHits": 29659,
+          "loads": 286,
+          "loadBytes": 563763200
+        },
+        {
+          "rows": 52540,
+          "hits": 46717,
+          "groups": 34568,
+          "groupHits": 29581,
+          "loads": 378,
+          "loadBytes": 822528000
+        },
+        {
+          "rows": 52540,
+          "hits": 39445,
+          "groups": 37815,
+          "groupHits": 26918,
+          "loads": 940,
+          "loadBytes": 2189824000
+        },
+        {
+          "rows": 52540,
+          "hits": 31967,
+          "groups": 39662,
+          "groupHits": 22781,
+          "loads": 1432,
+          "loadBytes": 3116032000
+        },
+        {
+          "rows": 52540,
+          "hits": 42429,
+          "groups": 36450,
+          "groupHits": 27976,
+          "loads": 752,
+          "loadBytes": 1482342400
+        },
+        {
+          "rows": 52540,
+          "hits": 42368,
+          "groups": 37131,
+          "groupHits": 28524,
+          "loads": 713,
+          "loadBytes": 1222937600
+        },
+        {
+          "rows": 52540,
+          "hits": 35202,
+          "groups": 37577,
+          "groupHits": 23422,
+          "loads": 1246,
+          "loadBytes": 2328524800
+        },
+        {
+          "rows": 52540,
+          "hits": 29704,
+          "groups": 40895,
+          "groupHits": 21391,
+          "loads": 1384,
+          "loadBytes": 3011584000
+        },
+        {
+          "rows": 52540,
+          "hits": 40343,
+          "groups": 37573,
+          "groupHits": 27096,
+          "loads": 846,
+          "loadBytes": 1667635200
+        },
+        {
+          "rows": 52540,
+          "hits": 37482,
+          "groups": 37135,
+          "groupHits": 24891,
+          "loads": 1176,
+          "loadBytes": 2318131200
+        },
+        {
+          "rows": 52540,
+          "hits": 41599,
+          "groups": 36883,
+          "groupHits": 27618,
+          "loads": 784,
+          "loadBytes": 1826406400
+        },
+        {
+          "rows": 52540,
+          "hits": 36938,
+          "groups": 38170,
+          "groupHits": 25234,
+          "loads": 1153,
+          "loadBytes": 2272793600
+        },
+        {
+          "rows": 52540,
+          "hits": 40311,
+          "groups": 37607,
+          "groupHits": 27305,
+          "loads": 892,
+          "loadBytes": 2078003200
+        },
+        {
+          "rows": 52540,
+          "hits": 31595,
+          "groups": 40126,
+          "groupHits": 22381,
+          "loads": 1204,
+          "loadBytes": 2804838400
+        },
+        {
+          "rows": 52540,
+          "hits": 34959,
+          "groups": 38146,
+          "groupHits": 23819,
+          "loads": 1299,
+          "loadBytes": 3026150400
+        },
+        {
+          "rows": 52540,
+          "hits": 38632,
+          "groups": 38773,
+          "groupHits": 26899,
+          "loads": 924,
+          "loadBytes": 1584844800
+        },
+        {
+          "rows": 52540,
+          "hits": 46513,
+          "groups": 34280,
+          "groupHits": 29035,
+          "loads": 349,
+          "loadBytes": 759424000
+        },
+        {
+          "rows": 52540,
+          "hits": 45143,
+          "groups": 35616,
+          "groupHits": 29315,
+          "loads": 477,
+          "loadBytes": 940262400
+        },
+        {
+          "rows": 52540,
+          "hits": 38820,
+          "groups": 37868,
+          "groupHits": 26470,
+          "loads": 977,
+          "loadBytes": 2125952000
+        },
+        {
+          "rows": 52540,
+          "hits": 32821,
+          "groups": 39323,
+          "groupHits": 23036,
+          "loads": 1401,
+          "loadBytes": 2761651200
+        },
+        {
+          "rows": 52540,
+          "hits": 41783,
+          "groups": 35975,
+          "groupHits": 27101,
+          "loads": 778,
+          "loadBytes": 1812428800
+        },
+        {
+          "rows": 52540,
+          "hits": 42515,
+          "groups": 34732,
+          "groupHits": 26656,
+          "loads": 688,
+          "loadBytes": 1039155200
+        },
+        {
+          "rows": 52540,
+          "hits": 38708,
+          "groups": 35748,
+          "groupHits": 24781,
+          "loads": 1058,
+          "loadBytes": 2302208000
+        },
+        {
+          "rows": 52540,
+          "hits": 32822,
+          "groups": 40777,
+          "groupHits": 24101,
+          "loads": 1326,
+          "loadBytes": 2885376000
+        },
+        {
+          "rows": 52540,
+          "hits": 43381,
+          "groups": 33996,
+          "groupHits": 26580,
+          "loads": 667,
+          "loadBytes": 1314790400
+        },
+        {
+          "rows": 52540,
+          "hits": 43257,
+          "groups": 34895,
+          "groupHits": 27152,
+          "loads": 605,
+          "loadBytes": 1409408000
+        },
+        {
+          "rows": 52540,
+          "hits": 43482,
+          "groups": 35695,
+          "groupHits": 27948,
+          "loads": 552,
+          "loadBytes": 1201152000
+        },
+        {
+          "rows": 52540,
+          "hits": 39554,
+          "groups": 38116,
+          "groupHits": 27646,
+          "loads": 1001,
+          "loadBytes": 2178176000
+        },
+        {
+          "rows": 52540,
+          "hits": 42724,
+          "groups": 36461,
+          "groupHits": 28107,
+          "loads": 578,
+          "loadBytes": 1257728000
+        },
+        {
+          "rows": 52540,
+          "hits": 43246,
+          "groups": 34679,
+          "groupHits": 26935,
+          "loads": 637,
+          "loadBytes": 1483955200
+        },
+        {
+          "rows": 52540,
+          "hits": 41905,
+          "groups": 35313,
+          "groupHits": 26490,
+          "loads": 739,
+          "loadBytes": 1721574400
+        },
+        {
+          "rows": 52540,
+          "hits": 38367,
+          "groups": 35982,
+          "groupHits": 24196,
+          "loads": 948,
+          "loadBytes": 2062848000
+        },
+        {
+          "rows": 52540,
+          "hits": 37799,
+          "groups": 38809,
+          "groupHits": 26153,
+          "loads": 924,
+          "loadBytes": 2460057600
+        }
+      ],
+      "checkpoints": [
+        {
+          "window": 2,
+          "relativeL1": 0
+        },
+        {
+          "window": 393,
+          "relativeL1": 0.00045139076827811
+        },
+        {
+          "window": 791,
+          "relativeL1": 0.0002722465125874899
+        },
+        {
+          "window": 1183,
+          "relativeL1": 3.127746907300423e-10
+        }
+      ],
+      "rowHit": 0.7080767827686841,
+      "groupHit": 0.6603941336225456,
+      "meanResident": 4686.230666666666,
+      "meanSlotCapacityBytes": 9638387029.333334,
+      "meanBlobBytes": 9638387029.333334,
+      "meanUnusedCapacityBytes": 0
+    },
+    {
+      "name": "layer-margin4",
+      "mode": "layer",
+      "decay": 0.98,
+      "margin": 4,
+      "penalty": null,
+      "hits": 1784663,
+      "groupHits": 1178051,
+      "swaps": 21573,
+      "crossSizeSwaps": 0,
+      "crossLayerSwaps": 0,
+      "loadBytes": 43813862400,
+      "evictedBlobBytes": 43813862400,
+      "resizeIn": 60,
+      "resizeOut": 182,
+      "resizeBytes": 123571200,
+      "groupMissBytes": 1244420531200,
+      "peakUnusedBytes": 0,
+      "unusedEvictions": 1675,
+      "loadedEvictions": 17225,
+      "perLayer": [
+        {
+          "rows": 52540,
+          "hits": 16933,
+          "groups": 47791,
+          "groupHits": 14808,
+          "loads": 446,
+          "loadBytes": 970496000
+        },
+        {
+          "rows": 52540,
+          "hits": 24978,
+          "groups": 40018,
+          "groupHits": 17327,
+          "loads": 567,
+          "loadBytes": 856396800
+        },
+        {
+          "rows": 52540,
+          "hits": 24600,
+          "groups": 40811,
+          "groupHits": 17324,
+          "loads": 486,
+          "loadBytes": 958003200
+        },
+        {
+          "rows": 52540,
+          "hits": 37767,
+          "groups": 35958,
+          "groupHits": 23657,
+          "loads": 431,
+          "loadBytes": 849587200
+        },
+        {
+          "rows": 52540,
+          "hits": 34105,
+          "groups": 37926,
+          "groupHits": 22561,
+          "loads": 448,
+          "loadBytes": 883097600
+        },
+        {
+          "rows": 52540,
+          "hits": 33390,
+          "groups": 36705,
+          "groupHits": 20957,
+          "loads": 452,
+          "loadBytes": 890982400
+        },
+        {
+          "rows": 52540,
+          "hits": 28899,
+          "groups": 37567,
+          "groupHits": 18704,
+          "loads": 562,
+          "loadBytes": 1107814400
+        },
+        {
+          "rows": 52540,
+          "hits": 26017,
+          "groups": 38425,
+          "groupHits": 17262,
+          "loads": 514,
+          "loadBytes": 1118464000
+        },
+        {
+          "rows": 52540,
+          "hits": 35652,
+          "groups": 34444,
+          "groupHits": 21633,
+          "loads": 545,
+          "loadBytes": 823168000
+        },
+        {
+          "rows": 52540,
+          "hits": 38845,
+          "groups": 34526,
+          "groupHits": 23788,
+          "loads": 477,
+          "loadBytes": 940262400
+        },
+        {
+          "rows": 52540,
+          "hits": 31895,
+          "groups": 36030,
+          "groupHits": 20230,
+          "loads": 556,
+          "loadBytes": 839782400
+        },
+        {
+          "rows": 52540,
+          "hits": 38935,
+          "groups": 35504,
+          "groupHits": 24844,
+          "loads": 499,
+          "loadBytes": 983628800
+        },
+        {
+          "rows": 52540,
+          "hits": 31306,
+          "groups": 39501,
+          "groupHits": 22148,
+          "loads": 529,
+          "loadBytes": 907340800
+        },
+        {
+          "rows": 52540,
+          "hits": 33447,
+          "groups": 36822,
+          "groupHits": 21793,
+          "loads": 573,
+          "loadBytes": 865459200
+        },
+        {
+          "rows": 52540,
+          "hits": 38636,
+          "groups": 38138,
+          "groupHits": 26583,
+          "loads": 472,
+          "loadBytes": 1027072000
+        },
+        {
+          "rows": 52540,
+          "hits": 47941,
+          "groups": 33669,
+          "groupHits": 29629,
+          "loads": 243,
+          "loadBytes": 479001600
+        },
+        {
+          "rows": 52540,
+          "hits": 46669,
+          "groups": 34568,
+          "groupHits": 29543,
+          "loads": 294,
+          "loadBytes": 639744000
+        },
+        {
+          "rows": 52540,
+          "hits": 39518,
+          "groups": 37815,
+          "groupHits": 26939,
+          "loads": 411,
+          "loadBytes": 957465600
+        },
+        {
+          "rows": 52540,
+          "hits": 32210,
+          "groups": 39662,
+          "groupHits": 22830,
+          "loads": 533,
+          "loadBytes": 1159808000
+        },
+        {
+          "rows": 52540,
+          "hits": 42276,
+          "groups": 36450,
+          "groupHits": 27823,
+          "loads": 429,
+          "loadBytes": 845644800
+        },
+        {
+          "rows": 52540,
+          "hits": 42253,
+          "groups": 37131,
+          "groupHits": 28412,
+          "loads": 391,
+          "loadBytes": 670643200
+        },
+        {
+          "rows": 52540,
+          "hits": 35107,
+          "groups": 37577,
+          "groupHits": 23280,
+          "loads": 557,
+          "loadBytes": 1040921600
+        },
+        {
+          "rows": 52540,
+          "hits": 29631,
+          "groups": 40895,
+          "groupHits": 21224,
+          "loads": 558,
+          "loadBytes": 1214208000
+        },
+        {
+          "rows": 52540,
+          "hits": 40290,
+          "groups": 37573,
+          "groupHits": 26945,
+          "loads": 404,
+          "loadBytes": 796364800
+        },
+        {
+          "rows": 52540,
+          "hits": 37791,
+          "groups": 37135,
+          "groupHits": 24958,
+          "loads": 498,
+          "loadBytes": 981657600
+        },
+        {
+          "rows": 52540,
+          "hits": 41292,
+          "groups": 36883,
+          "groupHits": 27354,
+          "loads": 417,
+          "loadBytes": 971443200
+        },
+        {
+          "rows": 52540,
+          "hits": 37155,
+          "groups": 38170,
+          "groupHits": 25321,
+          "loads": 468,
+          "loadBytes": 922521600
+        },
+        {
+          "rows": 52540,
+          "hits": 40076,
+          "groups": 37607,
+          "groupHits": 27109,
+          "loads": 419,
+          "loadBytes": 976102400
+        },
+        {
+          "rows": 52540,
+          "hits": 31513,
+          "groups": 40126,
+          "groupHits": 22250,
+          "loads": 483,
+          "loadBytes": 1125196800
+        },
+        {
+          "rows": 52540,
+          "hits": 34940,
+          "groups": 38146,
+          "groupHits": 23795,
+          "loads": 520,
+          "loadBytes": 1211392000
+        },
+        {
+          "rows": 52540,
+          "hits": 38285,
+          "groups": 38773,
+          "groupHits": 26667,
+          "loads": 473,
+          "loadBytes": 811289600
+        },
+        {
+          "rows": 52540,
+          "hits": 46393,
+          "groups": 34280,
+          "groupHits": 28922,
+          "loads": 274,
+          "loadBytes": 596224000
+        },
+        {
+          "rows": 52540,
+          "hits": 44843,
+          "groups": 35616,
+          "groupHits": 29071,
+          "loads": 343,
+          "loadBytes": 676121600
+        },
+        {
+          "rows": 52540,
+          "hits": 38832,
+          "groups": 37868,
+          "groupHits": 26442,
+          "loads": 458,
+          "loadBytes": 996608000
+        },
+        {
+          "rows": 52540,
+          "hits": 33044,
+          "groups": 39323,
+          "groupHits": 23083,
+          "loads": 584,
+          "loadBytes": 1151180800
+        },
+        {
+          "rows": 52540,
+          "hits": 41375,
+          "groups": 35975,
+          "groupHits": 26732,
+          "loads": 460,
+          "loadBytes": 1071616000
+        },
+        {
+          "rows": 52540,
+          "hits": 42566,
+          "groups": 34732,
+          "groupHits": 26619,
+          "loads": 374,
+          "loadBytes": 564889600
+        },
+        {
+          "rows": 52540,
+          "hits": 38648,
+          "groups": 35748,
+          "groupHits": 24656,
+          "loads": 525,
+          "loadBytes": 1142400000
+        },
+        {
+          "rows": 52540,
+          "hits": 32986,
+          "groups": 40777,
+          "groupHits": 24142,
+          "loads": 520,
+          "loadBytes": 1131520000
+        },
+        {
+          "rows": 52540,
+          "hits": 43485,
+          "groups": 33996,
+          "groupHits": 26638,
+          "loads": 330,
+          "loadBytes": 650496000
+        },
+        {
+          "rows": 52540,
+          "hits": 43086,
+          "groups": 34895,
+          "groupHits": 26994,
+          "loads": 356,
+          "loadBytes": 829337600
+        },
+        {
+          "rows": 52540,
+          "hits": 43457,
+          "groups": 35695,
+          "groupHits": 27925,
+          "loads": 322,
+          "loadBytes": 700672000
+        },
+        {
+          "rows": 52540,
+          "hits": 39739,
+          "groups": 38116,
+          "groupHits": 27712,
+          "loads": 437,
+          "loadBytes": 950912000
+        },
+        {
+          "rows": 52540,
+          "hits": 42559,
+          "groups": 36461,
+          "groupHits": 27938,
+          "loads": 362,
+          "loadBytes": 787712000
+        },
+        {
+          "rows": 52540,
+          "hits": 43047,
+          "groups": 34679,
+          "groupHits": 26753,
+          "loads": 353,
+          "loadBytes": 822348800
+        },
+        {
+          "rows": 52540,
+          "hits": 41946,
+          "groups": 35313,
+          "groupHits": 26446,
+          "loads": 364,
+          "loadBytes": 847974400
+        },
+        {
+          "rows": 52540,
+          "hits": 38321,
+          "groups": 35982,
+          "groupHits": 24076,
+          "loads": 432,
+          "loadBytes": 940032000
+        },
+        {
+          "rows": 52540,
+          "hits": 37984,
+          "groups": 38809,
+          "groupHits": 26204,
+          "loads": 424,
+          "loadBytes": 1128857600
+        }
+      ],
+      "checkpoints": [
+        {
+          "window": 2,
+          "relativeL1": 0
+        },
+        {
+          "window": 393,
+          "relativeL1": 1.9159979139077048
+        },
+        {
+          "window": 791,
+          "relativeL1": 2.1280072256890934
+        },
+        {
+          "window": 1183,
+          "relativeL1": 6.17059013060461
+        }
+      ],
+      "rowHit": 0.7076604333206445,
+      "groupHit": 0.6579044806493426,
+      "meanResident": 4686.230666666666,
+      "meanSlotCapacityBytes": 9638387029.333334,
+      "meanBlobBytes": 9638387029.333334,
+      "meanUnusedCapacityBytes": 0
+    },
+    {
+      "name": "equal-size",
+      "mode": "equal-size",
+      "decay": 0.98,
+      "margin": 4,
+      "penalty": null,
+      "hits": 1804797,
+      "groupHits": 1195645,
+      "swaps": 22503,
+      "crossSizeSwaps": 0,
+      "crossLayerSwaps": 19091,
+      "loadBytes": 45710924800,
+      "evictedBlobBytes": 45710924800,
+      "resizeIn": 60,
+      "resizeOut": 182,
+      "resizeBytes": 123571200,
+      "groupMissBytes": 1208737408000,
+      "peakUnusedBytes": 0,
+      "unusedEvictions": 1756,
+      "loadedEvictions": 18089,
+      "perLayer": [
+        {
+          "rows": 52540,
+          "hits": 26155,
+          "groups": 47791,
+          "groupHits": 23285,
+          "loads": 645,
+          "loadBytes": 1403520000
+        },
+        {
+          "rows": 52540,
+          "hits": 30293,
+          "groups": 40018,
+          "groupHits": 21502,
+          "loads": 624,
+          "loadBytes": 942489600
+        },
+        {
+          "rows": 52540,
+          "hits": 31732,
+          "groups": 40811,
+          "groupHits": 23160,
+          "loads": 610,
+          "loadBytes": 1202432000
+        },
+        {
+          "rows": 52540,
+          "hits": 38153,
+          "groups": 35958,
+          "groupHits": 23972,
+          "loads": 423,
+          "loadBytes": 833817600
+        },
+        {
+          "rows": 52540,
+          "hits": 36330,
+          "groups": 37926,
+          "groupHits": 24327,
+          "loads": 479,
+          "loadBytes": 944204800
+        },
+        {
+          "rows": 52540,
+          "hits": 36106,
+          "groups": 36705,
+          "groupHits": 23087,
+          "loads": 505,
+          "loadBytes": 995456000
+        },
+        {
+          "rows": 52540,
+          "hits": 33904,
+          "groups": 37567,
+          "groupHits": 22562,
+          "loads": 592,
+          "loadBytes": 1166950400
+        },
+        {
+          "rows": 52540,
+          "hits": 33885,
+          "groups": 38425,
+          "groupHits": 23410,
+          "loads": 626,
+          "loadBytes": 1362176000
+        },
+        {
+          "rows": 52540,
+          "hits": 34553,
+          "groups": 34444,
+          "groupHits": 20824,
+          "loads": 542,
+          "loadBytes": 818636800
+        },
+        {
+          "rows": 52540,
+          "hits": 38978,
+          "groups": 34526,
+          "groupHits": 23885,
+          "loads": 469,
+          "loadBytes": 924492800
+        },
+        {
+          "rows": 52540,
+          "hits": 33741,
+          "groups": 36030,
+          "groupHits": 21553,
+          "loads": 563,
+          "loadBytes": 850355200
+        },
+        {
+          "rows": 52540,
+          "hits": 38586,
+          "groups": 35504,
+          "groupHits": 24610,
+          "loads": 510,
+          "loadBytes": 1005312000
+        },
+        {
+          "rows": 52540,
+          "hits": 35268,
+          "groups": 39501,
+          "groupHits": 25360,
+          "loads": 583,
+          "loadBytes": 999961600
+        },
+        {
+          "rows": 52540,
+          "hits": 33952,
+          "groups": 36822,
+          "groupHits": 22202,
+          "loads": 582,
+          "loadBytes": 879052800
+        },
+        {
+          "rows": 52540,
+          "hits": 38587,
+          "groups": 38138,
+          "groupHits": 26558,
+          "loads": 467,
+          "loadBytes": 1016192000
+        },
+        {
+          "rows": 52540,
+          "hits": 44407,
+          "groups": 33669,
+          "groupHits": 26737,
+          "loads": 251,
+          "loadBytes": 494771200
+        },
+        {
+          "rows": 52540,
+          "hits": 43304,
+          "groups": 34568,
+          "groupHits": 26823,
+          "loads": 294,
+          "loadBytes": 639744000
+        },
+        {
+          "rows": 52540,
+          "hits": 40595,
+          "groups": 37815,
+          "groupHits": 27821,
+          "loads": 408,
+          "loadBytes": 950476800
+        },
+        {
+          "rows": 52540,
+          "hits": 35600,
+          "groups": 39662,
+          "groupHits": 25569,
+          "loads": 551,
+          "loadBytes": 1198976000
+        },
+        {
+          "rows": 52540,
+          "hits": 39459,
+          "groups": 36450,
+          "groupHits": 25522,
+          "loads": 434,
+          "loadBytes": 855500800
+        },
+        {
+          "rows": 52540,
+          "hits": 39304,
+          "groups": 37131,
+          "groupHits": 26057,
+          "loads": 397,
+          "loadBytes": 680934400
+        },
+        {
+          "rows": 52540,
+          "hits": 35159,
+          "groups": 37577,
+          "groupHits": 23312,
+          "loads": 560,
+          "loadBytes": 1046528000
+        },
+        {
+          "rows": 52540,
+          "hits": 33228,
+          "groups": 40895,
+          "groupHits": 24238,
+          "loads": 617,
+          "loadBytes": 1342592000
+        },
+        {
+          "rows": 52540,
+          "hits": 39037,
+          "groups": 37573,
+          "groupHits": 25905,
+          "loads": 397,
+          "loadBytes": 782566400
+        },
+        {
+          "rows": 52540,
+          "hits": 37753,
+          "groups": 37135,
+          "groupHits": 24955,
+          "loads": 510,
+          "loadBytes": 1005312000
+        },
+        {
+          "rows": 52540,
+          "hits": 40864,
+          "groups": 36883,
+          "groupHits": 26988,
+          "loads": 414,
+          "loadBytes": 964454400
+        },
+        {
+          "rows": 52540,
+          "hits": 37613,
+          "groups": 38170,
+          "groupHits": 25672,
+          "loads": 458,
+          "loadBytes": 902809600
+        },
+        {
+          "rows": 52540,
+          "hits": 40919,
+          "groups": 37607,
+          "groupHits": 27773,
+          "loads": 401,
+          "loadBytes": 934169600
+        },
+        {
+          "rows": 52540,
+          "hits": 36718,
+          "groups": 40126,
+          "groupHits": 26561,
+          "loads": 539,
+          "loadBytes": 1255654400
+        },
+        {
+          "rows": 52540,
+          "hits": 38054,
+          "groups": 38146,
+          "groupHits": 26256,
+          "loads": 526,
+          "loadBytes": 1225369600
+        },
+        {
+          "rows": 52540,
+          "hits": 38424,
+          "groups": 38773,
+          "groupHits": 26770,
+          "loads": 469,
+          "loadBytes": 804428800
+        },
+        {
+          "rows": 52540,
+          "hits": 42877,
+          "groups": 34280,
+          "groupHits": 26040,
+          "loads": 286,
+          "loadBytes": 622336000
+        },
+        {
+          "rows": 52540,
+          "hits": 41882,
+          "groups": 35616,
+          "groupHits": 26711,
+          "loads": 353,
+          "loadBytes": 695833600
+        },
+        {
+          "rows": 52540,
+          "hits": 38640,
+          "groups": 37868,
+          "groupHits": 26281,
+          "loads": 453,
+          "loadBytes": 985728000
+        },
+        {
+          "rows": 52540,
+          "hits": 34520,
+          "groups": 39323,
+          "groupHits": 24272,
+          "loads": 578,
+          "loadBytes": 1139353600
+        },
+        {
+          "rows": 52540,
+          "hits": 39631,
+          "groups": 35975,
+          "groupHits": 25351,
+          "loads": 464,
+          "loadBytes": 1080934400
+        },
+        {
+          "rows": 52540,
+          "hits": 38549,
+          "groups": 34732,
+          "groupHits": 23569,
+          "loads": 386,
+          "loadBytes": 583014400
+        },
+        {
+          "rows": 52540,
+          "hits": 37490,
+          "groups": 35748,
+          "groupHits": 23766,
+          "loads": 504,
+          "loadBytes": 1096704000
+        },
+        {
+          "rows": 52540,
+          "hits": 34209,
+          "groups": 40777,
+          "groupHits": 25152,
+          "loads": 575,
+          "loadBytes": 1251200000
+        },
+        {
+          "rows": 52540,
+          "hits": 41385,
+          "groups": 33996,
+          "groupHits": 25032,
+          "loads": 353,
+          "loadBytes": 695833600
+        },
+        {
+          "rows": 52540,
+          "hits": 40797,
+          "groups": 34895,
+          "groupHits": 25234,
+          "loads": 357,
+          "loadBytes": 831667200
+        },
+        {
+          "rows": 52540,
+          "hits": 39673,
+          "groups": 35695,
+          "groupHits": 24925,
+          "loads": 356,
+          "loadBytes": 774656000
+        },
+        {
+          "rows": 52540,
+          "hits": 38723,
+          "groups": 38116,
+          "groupHits": 26893,
+          "loads": 450,
+          "loadBytes": 979200000
+        },
+        {
+          "rows": 52540,
+          "hits": 39220,
+          "groups": 36461,
+          "groupHits": 25301,
+          "loads": 342,
+          "loadBytes": 744192000
+        },
+        {
+          "rows": 52540,
+          "hits": 40868,
+          "groups": 34679,
+          "groupHits": 25089,
+          "loads": 370,
+          "loadBytes": 861952000
+        },
+        {
+          "rows": 52540,
+          "hits": 40312,
+          "groups": 35313,
+          "groupHits": 25173,
+          "loads": 379,
+          "loadBytes": 882918400
+        },
+        {
+          "rows": 52540,
+          "hits": 37460,
+          "groups": 35982,
+          "groupHits": 23454,
+          "loads": 431,
+          "loadBytes": 937856000
+        },
+        {
+          "rows": 52540,
+          "hits": 37900,
+          "groups": 38809,
+          "groupHits": 26146,
+          "loads": 420,
+          "loadBytes": 1118208000
+        }
+      ],
+      "checkpoints": [
+        {
+          "window": 2,
+          "relativeL1": 0
+        },
+        {
+          "window": 393,
+          "relativeL1": 1.9138861178072786
+        },
+        {
+          "window": 791,
+          "relativeL1": 2.1306809663381148
+        },
+        {
+          "window": 1183,
+          "relativeL1": 6.1709594296431325
+        }
+      ],
+      "rowHit": 0.7156440331176247,
+      "groupHit": 0.6677301770177889,
+      "meanResident": 4686.230666666666,
+      "meanSlotCapacityBytes": 9638387029.333334,
+      "meanBlobBytes": 9638387029.333334,
+      "meanUnusedCapacityBytes": 0
+    },
+    {
+      "name": "best-fit",
+      "mode": "best-fit",
+      "decay": 0.98,
+      "margin": 4,
+      "penalty": 0,
+      "hits": 1805944,
+      "groupHits": 1195815,
+      "swaps": 22530,
+      "crossSizeSwaps": 4067,
+      "crossLayerSwaps": 20128,
+      "loadBytes": 45692134400,
+      "evictedBlobBytes": 45800320000,
+      "resizeIn": 60,
+      "resizeOut": 182,
+      "resizeBytes": 123571200,
+      "groupMissBytes": 1221733657600,
+      "peakUnusedBytes": 134988800,
+      "unusedEvictions": 1743,
+      "loadedEvictions": 18111,
+      "perLayer": [
+        {
+          "rows": 52540,
+          "hits": 25678,
+          "groups": 47791,
+          "groupHits": 22857,
+          "loads": 644,
+          "loadBytes": 1401344000
+        },
+        {
+          "rows": 52540,
+          "hits": 34896,
+          "groups": 40018,
+          "groupHits": 25230,
+          "loads": 636,
+          "loadBytes": 960614400
+        },
+        {
+          "rows": 52540,
+          "hits": 31916,
+          "groups": 40811,
+          "groupHits": 23292,
+          "loads": 606,
+          "loadBytes": 1194547200
+        },
+        {
+          "rows": 52540,
+          "hits": 38229,
+          "groups": 35958,
+          "groupHits": 24026,
+          "loads": 433,
+          "loadBytes": 853529600
+        },
+        {
+          "rows": 52540,
+          "hits": 36363,
+          "groups": 37926,
+          "groupHits": 24348,
+          "loads": 479,
+          "loadBytes": 944204800
+        },
+        {
+          "rows": 52540,
+          "hits": 36208,
+          "groups": 36705,
+          "groupHits": 23172,
+          "loads": 513,
+          "loadBytes": 1011225600
+        },
+        {
+          "rows": 52540,
+          "hits": 34138,
+          "groups": 37567,
+          "groupHits": 22757,
+          "loads": 600,
+          "loadBytes": 1182720000
+        },
+        {
+          "rows": 52540,
+          "hits": 33427,
+          "groups": 38425,
+          "groupHits": 23059,
+          "loads": 614,
+          "loadBytes": 1336064000
+        },
+        {
+          "rows": 52540,
+          "hits": 38132,
+          "groups": 34444,
+          "groupHits": 23388,
+          "loads": 565,
+          "loadBytes": 853376000
+        },
+        {
+          "rows": 52540,
+          "hits": 39085,
+          "groups": 34526,
+          "groupHits": 23948,
+          "loads": 462,
+          "loadBytes": 910694400
+        },
+        {
+          "rows": 52540,
+          "hits": 37559,
+          "groups": 36030,
+          "groupHits": 24364,
+          "loads": 585,
+          "loadBytes": 883584000
+        },
+        {
+          "rows": 52540,
+          "hits": 38717,
+          "groups": 35504,
+          "groupHits": 24691,
+          "loads": 507,
+          "loadBytes": 999398400
+        },
+        {
+          "rows": 52540,
+          "hits": 36441,
+          "groups": 39501,
+          "groupHits": 26312,
+          "loads": 585,
+          "loadBytes": 1003392000
+        },
+        {
+          "rows": 52540,
+          "hits": 37354,
+          "groups": 36822,
+          "groupHits": 24733,
+          "loads": 594,
+          "loadBytes": 897177600
+        },
+        {
+          "rows": 52540,
+          "hits": 38317,
+          "groups": 38138,
+          "groupHits": 26347,
+          "loads": 464,
+          "loadBytes": 1009664000
+        },
+        {
+          "rows": 52540,
+          "hits": 44401,
+          "groups": 33669,
+          "groupHits": 26730,
+          "loads": 250,
+          "loadBytes": 492800000
+        },
+        {
+          "rows": 52540,
+          "hits": 43148,
+          "groups": 34568,
+          "groupHits": 26711,
+          "loads": 294,
+          "loadBytes": 639744000
+        },
+        {
+          "rows": 52540,
+          "hits": 39076,
+          "groups": 37815,
+          "groupHits": 26589,
+          "loads": 397,
+          "loadBytes": 924851200
+        },
+        {
+          "rows": 52540,
+          "hits": 35216,
+          "groups": 39662,
+          "groupHits": 25264,
+          "loads": 553,
+          "loadBytes": 1203328000
+        },
+        {
+          "rows": 52540,
+          "hits": 39515,
+          "groups": 36450,
+          "groupHits": 25564,
+          "loads": 440,
+          "loadBytes": 867328000
+        },
+        {
+          "rows": 52540,
+          "hits": 39856,
+          "groups": 37131,
+          "groupHits": 26500,
+          "loads": 396,
+          "loadBytes": 679219200
+        },
+        {
+          "rows": 52540,
+          "hits": 36099,
+          "groups": 37577,
+          "groupHits": 24037,
+          "loads": 561,
+          "loadBytes": 1048396800
+        },
+        {
+          "rows": 52540,
+          "hits": 32858,
+          "groups": 40895,
+          "groupHits": 23932,
+          "loads": 612,
+          "loadBytes": 1331712000
+        },
+        {
+          "rows": 52540,
+          "hits": 39181,
+          "groups": 37573,
+          "groupHits": 26017,
+          "loads": 393,
+          "loadBytes": 774681600
+        },
+        {
+          "rows": 52540,
+          "hits": 37783,
+          "groups": 37135,
+          "groupHits": 24978,
+          "loads": 507,
+          "loadBytes": 999398400
+        },
+        {
+          "rows": 52540,
+          "hits": 39516,
+          "groups": 36883,
+          "groupHits": 25917,
+          "loads": 395,
+          "loadBytes": 920192000
+        },
+        {
+          "rows": 52540,
+          "hits": 37695,
+          "groups": 38170,
+          "groupHits": 25740,
+          "loads": 455,
+          "loadBytes": 896896000
+        },
+        {
+          "rows": 52540,
+          "hits": 39525,
+          "groups": 37607,
+          "groupHits": 26669,
+          "loads": 396,
+          "loadBytes": 922521600
+        },
+        {
+          "rows": 52540,
+          "hits": 34802,
+          "groups": 40126,
+          "groupHits": 24970,
+          "loads": 517,
+          "loadBytes": 1204403200
+        },
+        {
+          "rows": 52540,
+          "hits": 36230,
+          "groups": 38146,
+          "groupHits": 24833,
+          "loads": 506,
+          "loadBytes": 1178777600
+        },
+        {
+          "rows": 52540,
+          "hits": 39108,
+          "groups": 38773,
+          "groupHits": 27325,
+          "loads": 470,
+          "loadBytes": 806144000
+        },
+        {
+          "rows": 52540,
+          "hits": 42719,
+          "groups": 34280,
+          "groupHits": 25927,
+          "loads": 290,
+          "loadBytes": 631040000
+        },
+        {
+          "rows": 52540,
+          "hits": 41985,
+          "groups": 35616,
+          "groupHits": 26792,
+          "loads": 353,
+          "loadBytes": 695833600
+        },
+        {
+          "rows": 52540,
+          "hits": 38365,
+          "groups": 37868,
+          "groupHits": 26079,
+          "loads": 461,
+          "loadBytes": 1003136000
+        },
+        {
+          "rows": 52540,
+          "hits": 34662,
+          "groups": 39323,
+          "groupHits": 24384,
+          "loads": 570,
+          "loadBytes": 1123584000
+        },
+        {
+          "rows": 52540,
+          "hits": 38040,
+          "groups": 35975,
+          "groupHits": 24124,
+          "loads": 475,
+          "loadBytes": 1106560000
+        },
+        {
+          "rows": 52540,
+          "hits": 40916,
+          "groups": 34732,
+          "groupHits": 25335,
+          "loads": 414,
+          "loadBytes": 625305600
+        },
+        {
+          "rows": 52540,
+          "hits": 37240,
+          "groups": 35748,
+          "groupHits": 23566,
+          "loads": 505,
+          "loadBytes": 1098880000
+        },
+        {
+          "rows": 52540,
+          "hits": 33767,
+          "groups": 40777,
+          "groupHits": 24798,
+          "loads": 572,
+          "loadBytes": 1244672000
+        },
+        {
+          "rows": 52540,
+          "hits": 41510,
+          "groups": 33996,
+          "groupHits": 25140,
+          "loads": 355,
+          "loadBytes": 699776000
+        },
+        {
+          "rows": 52540,
+          "hits": 39514,
+          "groups": 34895,
+          "groupHits": 24238,
+          "loads": 361,
+          "loadBytes": 840985600
+        },
+        {
+          "rows": 52540,
+          "hits": 39423,
+          "groups": 35695,
+          "groupHits": 24735,
+          "loads": 357,
+          "loadBytes": 776832000
+        },
+        {
+          "rows": 52540,
+          "hits": 38382,
+          "groups": 38116,
+          "groupHits": 26633,
+          "loads": 453,
+          "loadBytes": 985728000
+        },
+        {
+          "rows": 52540,
+          "hits": 39028,
+          "groups": 36461,
+          "groupHits": 25156,
+          "loads": 350,
+          "loadBytes": 761600000
+        },
+        {
+          "rows": 52540,
+          "hits": 39446,
+          "groups": 34679,
+          "groupHits": 24000,
+          "loads": 369,
+          "loadBytes": 859622400
+        },
+        {
+          "rows": 52540,
+          "hits": 38921,
+          "groups": 35313,
+          "groupHits": 24098,
+          "loads": 370,
+          "loadBytes": 861952000
+        },
+        {
+          "rows": 52540,
+          "hits": 37255,
+          "groups": 35982,
+          "groupHits": 23296,
+          "loads": 427,
+          "loadBytes": 929152000
+        },
+        {
+          "rows": 52540,
+          "hits": 34302,
+          "groups": 38809,
+          "groupHits": 23214,
+          "loads": 419,
+          "loadBytes": 1115545600
+        }
+      ],
+      "checkpoints": [
+        {
+          "window": 2,
+          "relativeL1": 0
+        },
+        {
+          "window": 393,
+          "relativeL1": 1.911928337094457
+        },
+        {
+          "window": 791,
+          "relativeL1": 2.133708226380766
+        },
+        {
+          "window": 1183,
+          "relativeL1": 6.171526811461995
+        }
+      ],
+      "rowHit": 0.7160988453241974,
+      "groupHit": 0.6678251166780501,
+      "meanResident": 4686.230666666666,
+      "meanSlotCapacityBytes": 9638387029.333334,
+      "meanBlobBytes": 9524475562.666666,
+      "meanUnusedCapacityBytes": 113911466.66666667
+    },
+    {
+      "name": "best-fit-waste1",
+      "mode": "best-fit",
+      "decay": 0.98,
+      "margin": 4,
+      "penalty": 1,
+      "hits": 1806729,
+      "groupHits": 1196651,
+      "swaps": 22796,
+      "crossSizeSwaps": 3149,
+      "crossLayerSwaps": 20058,
+      "loadBytes": 46180940800,
+      "evictedBlobBytes": 46268236800,
+      "resizeIn": 60,
+      "resizeOut": 182,
+      "resizeBytes": 123571200,
+      "groupMissBytes": 1215588403200,
+      "peakUnusedBytes": 104576000,
+      "unusedEvictions": 1768,
+      "loadedEvictions": 18375,
+      "perLayer": [
+        {
+          "rows": 52540,
+          "hits": 26124,
+          "groups": 47791,
+          "groupHits": 23252,
+          "loads": 658,
+          "loadBytes": 1431808000
+        },
+        {
+          "rows": 52540,
+          "hits": 33677,
+          "groups": 40018,
+          "groupHits": 24235,
+          "loads": 663,
+          "loadBytes": 1001395200
+        },
+        {
+          "rows": 52540,
+          "hits": 31813,
+          "groups": 40811,
+          "groupHits": 23220,
+          "loads": 612,
+          "loadBytes": 1206374400
+        },
+        {
+          "rows": 52540,
+          "hits": 38111,
+          "groups": 35958,
+          "groupHits": 23941,
+          "loads": 437,
+          "loadBytes": 861414400
+        },
+        {
+          "rows": 52540,
+          "hits": 36290,
+          "groups": 37926,
+          "groupHits": 24290,
+          "loads": 481,
+          "loadBytes": 948147200
+        },
+        {
+          "rows": 52540,
+          "hits": 36153,
+          "groups": 36705,
+          "groupHits": 23128,
+          "loads": 513,
+          "loadBytes": 1011225600
+        },
+        {
+          "rows": 52540,
+          "hits": 33996,
+          "groups": 37567,
+          "groupHits": 22631,
+          "loads": 605,
+          "loadBytes": 1192576000
+        },
+        {
+          "rows": 52540,
+          "hits": 33843,
+          "groups": 38425,
+          "groupHits": 23378,
+          "loads": 632,
+          "loadBytes": 1375232000
+        },
+        {
+          "rows": 52540,
+          "hits": 37055,
+          "groups": 34444,
+          "groupHits": 22620,
+          "loads": 576,
+          "loadBytes": 869990400
+        },
+        {
+          "rows": 52540,
+          "hits": 39039,
+          "groups": 34526,
+          "groupHits": 23912,
+          "loads": 471,
+          "loadBytes": 928435200
+        },
+        {
+          "rows": 52540,
+          "hits": 36430,
+          "groups": 36030,
+          "groupHits": 23554,
+          "loads": 601,
+          "loadBytes": 907750400
+        },
+        {
+          "rows": 52540,
+          "hits": 38632,
+          "groups": 35504,
+          "groupHits": 24635,
+          "loads": 514,
+          "loadBytes": 1013196800
+        },
+        {
+          "rows": 52540,
+          "hits": 35568,
+          "groups": 39501,
+          "groupHits": 25636,
+          "loads": 593,
+          "loadBytes": 1017113600
+        },
+        {
+          "rows": 52540,
+          "hits": 36434,
+          "groups": 36822,
+          "groupHits": 24070,
+          "loads": 614,
+          "loadBytes": 927385600
+        },
+        {
+          "rows": 52540,
+          "hits": 38562,
+          "groups": 38138,
+          "groupHits": 26540,
+          "loads": 471,
+          "loadBytes": 1024896000
+        },
+        {
+          "rows": 52540,
+          "hits": 44384,
+          "groups": 33669,
+          "groupHits": 26719,
+          "loads": 251,
+          "loadBytes": 494771200
+        },
+        {
+          "rows": 52540,
+          "hits": 43284,
+          "groups": 34568,
+          "groupHits": 26816,
+          "loads": 298,
+          "loadBytes": 648448000
+        },
+        {
+          "rows": 52540,
+          "hits": 39586,
+          "groups": 37815,
+          "groupHits": 27003,
+          "loads": 398,
+          "loadBytes": 927180800
+        },
+        {
+          "rows": 52540,
+          "hits": 35582,
+          "groups": 39662,
+          "groupHits": 25575,
+          "loads": 551,
+          "loadBytes": 1198976000
+        },
+        {
+          "rows": 52540,
+          "hits": 39451,
+          "groups": 36450,
+          "groupHits": 25518,
+          "loads": 442,
+          "loadBytes": 871270400
+        },
+        {
+          "rows": 52540,
+          "hits": 39479,
+          "groups": 37131,
+          "groupHits": 26197,
+          "loads": 406,
+          "loadBytes": 696371200
+        },
+        {
+          "rows": 52540,
+          "hits": 35798,
+          "groups": 37577,
+          "groupHits": 23799,
+          "loads": 574,
+          "loadBytes": 1072691200
+        },
+        {
+          "rows": 52540,
+          "hits": 33141,
+          "groups": 40895,
+          "groupHits": 24162,
+          "loads": 618,
+          "loadBytes": 1344768000
+        },
+        {
+          "rows": 52540,
+          "hits": 39049,
+          "groups": 37573,
+          "groupHits": 25914,
+          "loads": 399,
+          "loadBytes": 786508800
+        },
+        {
+          "rows": 52540,
+          "hits": 37726,
+          "groups": 37135,
+          "groupHits": 24938,
+          "loads": 518,
+          "loadBytes": 1021081600
+        },
+        {
+          "rows": 52540,
+          "hits": 39904,
+          "groups": 36883,
+          "groupHits": 26232,
+          "loads": 396,
+          "loadBytes": 922521600
+        },
+        {
+          "rows": 52540,
+          "hits": 37638,
+          "groups": 38170,
+          "groupHits": 25693,
+          "loads": 462,
+          "loadBytes": 910694400
+        },
+        {
+          "rows": 52540,
+          "hits": 39949,
+          "groups": 37607,
+          "groupHits": 26987,
+          "loads": 394,
+          "loadBytes": 917862400
+        },
+        {
+          "rows": 52540,
+          "hits": 35417,
+          "groups": 40126,
+          "groupHits": 25468,
+          "loads": 523,
+          "loadBytes": 1218380800
+        },
+        {
+          "rows": 52540,
+          "hits": 36794,
+          "groups": 38146,
+          "groupHits": 25268,
+          "loads": 522,
+          "loadBytes": 1216051200
+        },
+        {
+          "rows": 52540,
+          "hits": 38537,
+          "groups": 38773,
+          "groupHits": 26869,
+          "loads": 485,
+          "loadBytes": 831872000
+        },
+        {
+          "rows": 52540,
+          "hits": 42891,
+          "groups": 34280,
+          "groupHits": 26058,
+          "loads": 286,
+          "loadBytes": 622336000
+        },
+        {
+          "rows": 52540,
+          "hits": 41896,
+          "groups": 35616,
+          "groupHits": 26723,
+          "loads": 359,
+          "loadBytes": 707660800
+        },
+        {
+          "rows": 52540,
+          "hits": 38623,
+          "groups": 37868,
+          "groupHits": 26261,
+          "loads": 454,
+          "loadBytes": 987904000
+        },
+        {
+          "rows": 52540,
+          "hits": 34518,
+          "groups": 39323,
+          "groupHits": 24268,
+          "loads": 581,
+          "loadBytes": 1145267200
+        },
+        {
+          "rows": 52540,
+          "hits": 38573,
+          "groups": 35975,
+          "groupHits": 24536,
+          "loads": 468,
+          "loadBytes": 1090252800
+        },
+        {
+          "rows": 52540,
+          "hits": 40239,
+          "groups": 34732,
+          "groupHits": 24842,
+          "loads": 425,
+          "loadBytes": 641920000
+        },
+        {
+          "rows": 52540,
+          "hits": 37492,
+          "groups": 35748,
+          "groupHits": 23757,
+          "loads": 506,
+          "loadBytes": 1101056000
+        },
+        {
+          "rows": 52540,
+          "hits": 34142,
+          "groups": 40777,
+          "groupHits": 25083,
+          "loads": 575,
+          "loadBytes": 1251200000
+        },
+        {
+          "rows": 52540,
+          "hits": 41449,
+          "groups": 33996,
+          "groupHits": 25085,
+          "loads": 363,
+          "loadBytes": 715545600
+        },
+        {
+          "rows": 52540,
+          "hits": 39960,
+          "groups": 34895,
+          "groupHits": 24575,
+          "loads": 355,
+          "loadBytes": 827008000
+        },
+        {
+          "rows": 52540,
+          "hits": 39617,
+          "groups": 35695,
+          "groupHits": 24883,
+          "loads": 359,
+          "loadBytes": 781184000
+        },
+        {
+          "rows": 52540,
+          "hits": 38699,
+          "groups": 38116,
+          "groupHits": 26872,
+          "loads": 448,
+          "loadBytes": 974848000
+        },
+        {
+          "rows": 52540,
+          "hits": 39188,
+          "groups": 36461,
+          "groupHits": 25272,
+          "loads": 345,
+          "loadBytes": 750720000
+        },
+        {
+          "rows": 52540,
+          "hits": 39922,
+          "groups": 34679,
+          "groupHits": 24347,
+          "loads": 360,
+          "loadBytes": 838656000
+        },
+        {
+          "rows": 52540,
+          "hits": 39315,
+          "groups": 35313,
+          "groupHits": 24406,
+          "loads": 378,
+          "loadBytes": 880588800
+        },
+        {
+          "rows": 52540,
+          "hits": 37469,
+          "groups": 35982,
+          "groupHits": 23462,
+          "loads": 433,
+          "loadBytes": 942208000
+        },
+        {
+          "rows": 52540,
+          "hits": 35290,
+          "groups": 38809,
+          "groupHits": 24021,
+          "loads": 423,
+          "loadBytes": 1126195200
+        }
+      ],
+      "checkpoints": [
+        {
+          "window": 2,
+          "relativeL1": 0
+        },
+        {
+          "window": 393,
+          "relativeL1": 1.914027085912028
+        },
+        {
+          "window": 791,
+          "relativeL1": 2.1321894573497966
+        },
+        {
+          "window": 1183,
+          "relativeL1": 6.171530925143875
+        }
+      ],
+      "rowHit": 0.7164101161020175,
+      "groupHit": 0.6682919964190994,
+      "meanResident": 4686.230666666666,
+      "meanSlotCapacityBytes": 9638387029.333334,
+      "meanBlobBytes": 9564411187.2,
+      "meanUnusedCapacityBytes": 73975842.13333334
+    },
+    {
+      "name": "best-fit-waste2",
+      "mode": "best-fit",
+      "decay": 0.98,
+      "margin": 4,
+      "penalty": 2,
+      "hits": 1806659,
+      "groupHits": 1196685,
+      "swaps": 22945,
+      "crossSizeSwaps": 2898,
+      "crossLayerSwaps": 20115,
+      "loadBytes": 46498252800,
+      "evictedBlobBytes": 46583116800,
+      "resizeIn": 60,
+      "resizeOut": 182,
+      "resizeBytes": 123571200,
+      "groupMissBytes": 1215157248000,
+      "peakUnusedBytes": 102451200,
+      "unusedEvictions": 1805,
+      "loadedEvictions": 18521,
+      "perLayer": [
+        {
+          "rows": 52540,
+          "hits": 26228,
+          "groups": 47791,
+          "groupHits": 23349,
+          "loads": 659,
+          "loadBytes": 1433984000
+        },
+        {
+          "rows": 52540,
+          "hits": 33534,
+          "groups": 40018,
+          "groupHits": 24128,
+          "loads": 668,
+          "loadBytes": 1008947200
+        },
+        {
+          "rows": 52540,
+          "hits": 31771,
+          "groups": 40811,
+          "groupHits": 23189,
+          "loads": 616,
+          "loadBytes": 1214259200
+        },
+        {
+          "rows": 52540,
+          "hits": 38110,
+          "groups": 35958,
+          "groupHits": 23939,
+          "loads": 434,
+          "loadBytes": 855500800
+        },
+        {
+          "rows": 52540,
+          "hits": 36267,
+          "groups": 37926,
+          "groupHits": 24264,
+          "loads": 490,
+          "loadBytes": 965888000
+        },
+        {
+          "rows": 52540,
+          "hits": 36093,
+          "groups": 36705,
+          "groupHits": 23070,
+          "loads": 516,
+          "loadBytes": 1017139200
+        },
+        {
+          "rows": 52540,
+          "hits": 34017,
+          "groups": 37567,
+          "groupHits": 22652,
+          "loads": 608,
+          "loadBytes": 1198489600
+        },
+        {
+          "rows": 52540,
+          "hits": 33870,
+          "groups": 38425,
+          "groupHits": 23395,
+          "loads": 632,
+          "loadBytes": 1375232000
+        },
+        {
+          "rows": 52540,
+          "hits": 36915,
+          "groups": 34444,
+          "groupHits": 22520,
+          "loads": 575,
+          "loadBytes": 868480000
+        },
+        {
+          "rows": 52540,
+          "hits": 39028,
+          "groups": 34526,
+          "groupHits": 23910,
+          "loads": 471,
+          "loadBytes": 928435200
+        },
+        {
+          "rows": 52540,
+          "hits": 36322,
+          "groups": 36030,
+          "groupHits": 23479,
+          "loads": 609,
+          "loadBytes": 919833600
+        },
+        {
+          "rows": 52540,
+          "hits": 38618,
+          "groups": 35504,
+          "groupHits": 24632,
+          "loads": 515,
+          "loadBytes": 1015168000
+        },
+        {
+          "rows": 52540,
+          "hits": 35578,
+          "groups": 39501,
+          "groupHits": 25643,
+          "loads": 599,
+          "loadBytes": 1027404800
+        },
+        {
+          "rows": 52540,
+          "hits": 36358,
+          "groups": 36822,
+          "groupHits": 24018,
+          "loads": 611,
+          "loadBytes": 922854400
+        },
+        {
+          "rows": 52540,
+          "hits": 38538,
+          "groups": 38138,
+          "groupHits": 26520,
+          "loads": 479,
+          "loadBytes": 1042304000
+        },
+        {
+          "rows": 52540,
+          "hits": 44393,
+          "groups": 33669,
+          "groupHits": 26725,
+          "loads": 252,
+          "loadBytes": 496742400
+        },
+        {
+          "rows": 52540,
+          "hits": 43296,
+          "groups": 34568,
+          "groupHits": 26824,
+          "loads": 299,
+          "loadBytes": 650624000
+        },
+        {
+          "rows": 52540,
+          "hits": 39588,
+          "groups": 37815,
+          "groupHits": 27008,
+          "loads": 412,
+          "loadBytes": 959795200
+        },
+        {
+          "rows": 52540,
+          "hits": 35577,
+          "groups": 39662,
+          "groupHits": 25572,
+          "loads": 557,
+          "loadBytes": 1212032000
+        },
+        {
+          "rows": 52540,
+          "hits": 39501,
+          "groups": 36450,
+          "groupHits": 25555,
+          "loads": 443,
+          "loadBytes": 873241600
+        },
+        {
+          "rows": 52540,
+          "hits": 39468,
+          "groups": 37131,
+          "groupHits": 26188,
+          "loads": 412,
+          "loadBytes": 706662400
+        },
+        {
+          "rows": 52540,
+          "hits": 35708,
+          "groups": 37577,
+          "groupHits": 23721,
+          "loads": 581,
+          "loadBytes": 1085772800
+        },
+        {
+          "rows": 52540,
+          "hits": 33174,
+          "groups": 40895,
+          "groupHits": 24195,
+          "loads": 618,
+          "loadBytes": 1344768000
+        },
+        {
+          "rows": 52540,
+          "hits": 39090,
+          "groups": 37573,
+          "groupHits": 25947,
+          "loads": 398,
+          "loadBytes": 784537600
+        },
+        {
+          "rows": 52540,
+          "hits": 37729,
+          "groups": 37135,
+          "groupHits": 24939,
+          "loads": 516,
+          "loadBytes": 1017139200
+        },
+        {
+          "rows": 52540,
+          "hits": 39961,
+          "groups": 36883,
+          "groupHits": 26283,
+          "loads": 397,
+          "loadBytes": 924851200
+        },
+        {
+          "rows": 52540,
+          "hits": 37611,
+          "groups": 38170,
+          "groupHits": 25670,
+          "loads": 464,
+          "loadBytes": 914636800
+        },
+        {
+          "rows": 52540,
+          "hits": 39997,
+          "groups": 37607,
+          "groupHits": 27036,
+          "loads": 400,
+          "loadBytes": 931840000
+        },
+        {
+          "rows": 52540,
+          "hits": 35485,
+          "groups": 40126,
+          "groupHits": 25533,
+          "loads": 529,
+          "loadBytes": 1232358400
+        },
+        {
+          "rows": 52540,
+          "hits": 36805,
+          "groups": 38146,
+          "groupHits": 25279,
+          "loads": 525,
+          "loadBytes": 1223040000
+        },
+        {
+          "rows": 52540,
+          "hits": 38542,
+          "groups": 38773,
+          "groupHits": 26875,
+          "loads": 486,
+          "loadBytes": 833587200
+        },
+        {
+          "rows": 52540,
+          "hits": 42890,
+          "groups": 34280,
+          "groupHits": 26054,
+          "loads": 288,
+          "loadBytes": 626688000
+        },
+        {
+          "rows": 52540,
+          "hits": 41884,
+          "groups": 35616,
+          "groupHits": 26718,
+          "loads": 358,
+          "loadBytes": 705689600
+        },
+        {
+          "rows": 52540,
+          "hits": 38617,
+          "groups": 37868,
+          "groupHits": 26259,
+          "loads": 465,
+          "loadBytes": 1011840000
+        },
+        {
+          "rows": 52540,
+          "hits": 34511,
+          "groups": 39323,
+          "groupHits": 24261,
+          "loads": 587,
+          "loadBytes": 1157094400
+        },
+        {
+          "rows": 52540,
+          "hits": 38617,
+          "groups": 35975,
+          "groupHits": 24566,
+          "loads": 470,
+          "loadBytes": 1094912000
+        },
+        {
+          "rows": 52540,
+          "hits": 40169,
+          "groups": 34732,
+          "groupHits": 24785,
+          "loads": 424,
+          "loadBytes": 640409600
+        },
+        {
+          "rows": 52540,
+          "hits": 37509,
+          "groups": 35748,
+          "groupHits": 23769,
+          "loads": 510,
+          "loadBytes": 1109760000
+        },
+        {
+          "rows": 52540,
+          "hits": 34143,
+          "groups": 40777,
+          "groupHits": 25098,
+          "loads": 585,
+          "loadBytes": 1272960000
+        },
+        {
+          "rows": 52540,
+          "hits": 41447,
+          "groups": 33996,
+          "groupHits": 25083,
+          "loads": 360,
+          "loadBytes": 709632000
+        },
+        {
+          "rows": 52540,
+          "hits": 39984,
+          "groups": 34895,
+          "groupHits": 24592,
+          "loads": 353,
+          "loadBytes": 822348800
+        },
+        {
+          "rows": 52540,
+          "hits": 39640,
+          "groups": 35695,
+          "groupHits": 24896,
+          "loads": 360,
+          "loadBytes": 783360000
+        },
+        {
+          "rows": 52540,
+          "hits": 38719,
+          "groups": 38116,
+          "groupHits": 26896,
+          "loads": 457,
+          "loadBytes": 994432000
+        },
+        {
+          "rows": 52540,
+          "hits": 39203,
+          "groups": 36461,
+          "groupHits": 25285,
+          "loads": 350,
+          "loadBytes": 761600000
+        },
+        {
+          "rows": 52540,
+          "hits": 39948,
+          "groups": 34679,
+          "groupHits": 24365,
+          "loads": 360,
+          "loadBytes": 838656000
+        },
+        {
+          "rows": 52540,
+          "hits": 39361,
+          "groups": 35313,
+          "groupHits": 24439,
+          "loads": 373,
+          "loadBytes": 868940800
+        },
+        {
+          "rows": 52540,
+          "hits": 37513,
+          "groups": 35982,
+          "groupHits": 23500,
+          "loads": 437,
+          "loadBytes": 950912000
+        },
+        {
+          "rows": 52540,
+          "hits": 35332,
+          "groups": 38809,
+          "groupHits": 24061,
+          "loads": 437,
+          "loadBytes": 1163468800
+        }
+      ],
+      "checkpoints": [
+        {
+          "window": 2,
+          "relativeL1": 0
+        },
+        {
+          "window": 393,
+          "relativeL1": 1.9142690045684967
+        },
+        {
+          "window": 791,
+          "relativeL1": 2.1327088811665167
+        },
+        {
+          "window": 1183,
+          "relativeL1": 6.17154874958401
+        }
+      ],
+      "rowHit": 0.7163823594721482,
+      "groupHit": 0.6683109843511517,
+      "meanResident": 4686.230666666666,
+      "meanSlotCapacityBytes": 9638387029.333334,
+      "meanBlobBytes": 9567537681.066668,
+      "meanUnusedCapacityBytes": 70849348.26666667
+    },
+    {
+      "name": "best-fit-waste4",
+      "mode": "best-fit",
+      "decay": 0.98,
+      "margin": 4,
+      "penalty": 4,
+      "hits": 1806778,
+      "groupHits": 1196744,
+      "swaps": 22952,
+      "crossSizeSwaps": 2860,
+      "crossLayerSwaps": 20123,
+      "loadBytes": 46510080000,
+      "evictedBlobBytes": 46596838400,
+      "resizeIn": 60,
+      "resizeOut": 182,
+      "resizeBytes": 123571200,
+      "groupMissBytes": 1214973593600,
+      "peakUnusedBytes": 103040000,
+      "unusedEvictions": 1801,
+      "loadedEvictions": 18529,
+      "perLayer": [
+        {
+          "rows": 52540,
+          "hits": 26227,
+          "groups": 47791,
+          "groupHits": 23347,
+          "loads": 658,
+          "loadBytes": 1431808000
+        },
+        {
+          "rows": 52540,
+          "hits": 33537,
+          "groups": 40018,
+          "groupHits": 24137,
+          "loads": 672,
+          "loadBytes": 1014988800
+        },
+        {
+          "rows": 52540,
+          "hits": 31786,
+          "groups": 40811,
+          "groupHits": 23198,
+          "loads": 615,
+          "loadBytes": 1212288000
+        },
+        {
+          "rows": 52540,
+          "hits": 38119,
+          "groups": 35958,
+          "groupHits": 23945,
+          "loads": 433,
+          "loadBytes": 853529600
+        },
+        {
+          "rows": 52540,
+          "hits": 36255,
+          "groups": 37926,
+          "groupHits": 24255,
+          "loads": 489,
+          "loadBytes": 963916800
+        },
+        {
+          "rows": 52540,
+          "hits": 36124,
+          "groups": 36705,
+          "groupHits": 23098,
+          "loads": 511,
+          "loadBytes": 1007283200
+        },
+        {
+          "rows": 52540,
+          "hits": 34038,
+          "groups": 37567,
+          "groupHits": 22662,
+          "loads": 608,
+          "loadBytes": 1198489600
+        },
+        {
+          "rows": 52540,
+          "hits": 33874,
+          "groups": 38425,
+          "groupHits": 23399,
+          "loads": 632,
+          "loadBytes": 1375232000
+        },
+        {
+          "rows": 52540,
+          "hits": 36900,
+          "groups": 34444,
+          "groupHits": 22510,
+          "loads": 575,
+          "loadBytes": 868480000
+        },
+        {
+          "rows": 52540,
+          "hits": 39007,
+          "groups": 34526,
+          "groupHits": 23897,
+          "loads": 471,
+          "loadBytes": 928435200
+        },
+        {
+          "rows": 52540,
+          "hits": 36296,
+          "groups": 36030,
+          "groupHits": 23459,
+          "loads": 610,
+          "loadBytes": 921344000
+        },
+        {
+          "rows": 52540,
+          "hits": 38636,
+          "groups": 35504,
+          "groupHits": 24641,
+          "loads": 515,
+          "loadBytes": 1015168000
+        },
+        {
+          "rows": 52540,
+          "hits": 35635,
+          "groups": 39501,
+          "groupHits": 25692,
+          "loads": 595,
+          "loadBytes": 1020544000
+        },
+        {
+          "rows": 52540,
+          "hits": 36313,
+          "groups": 36822,
+          "groupHits": 23982,
+          "loads": 612,
+          "loadBytes": 924364800
+        },
+        {
+          "rows": 52540,
+          "hits": 38531,
+          "groups": 38138,
+          "groupHits": 26516,
+          "loads": 480,
+          "loadBytes": 1044480000
+        },
+        {
+          "rows": 52540,
+          "hits": 44396,
+          "groups": 33669,
+          "groupHits": 26725,
+          "loads": 251,
+          "loadBytes": 494771200
+        },
+        {
+          "rows": 52540,
+          "hits": 43291,
+          "groups": 34568,
+          "groupHits": 26821,
+          "loads": 300,
+          "loadBytes": 652800000
+        },
+        {
+          "rows": 52540,
+          "hits": 39618,
+          "groups": 37815,
+          "groupHits": 27026,
+          "loads": 408,
+          "loadBytes": 950476800
+        },
+        {
+          "rows": 52540,
+          "hits": 35592,
+          "groups": 39662,
+          "groupHits": 25580,
+          "loads": 556,
+          "loadBytes": 1209856000
+        },
+        {
+          "rows": 52540,
+          "hits": 39511,
+          "groups": 36450,
+          "groupHits": 25561,
+          "loads": 442,
+          "loadBytes": 871270400
+        },
+        {
+          "rows": 52540,
+          "hits": 39455,
+          "groups": 37131,
+          "groupHits": 26177,
+          "loads": 412,
+          "loadBytes": 706662400
+        },
+        {
+          "rows": 52540,
+          "hits": 35612,
+          "groups": 37577,
+          "groupHits": 23653,
+          "loads": 591,
+          "loadBytes": 1104460800
+        },
+        {
+          "rows": 52540,
+          "hits": 33132,
+          "groups": 40895,
+          "groupHits": 24157,
+          "loads": 624,
+          "loadBytes": 1357824000
+        },
+        {
+          "rows": 52540,
+          "hits": 39075,
+          "groups": 37573,
+          "groupHits": 25933,
+          "loads": 397,
+          "loadBytes": 782566400
+        },
+        {
+          "rows": 52540,
+          "hits": 37717,
+          "groups": 37135,
+          "groupHits": 24929,
+          "loads": 516,
+          "loadBytes": 1017139200
+        },
+        {
+          "rows": 52540,
+          "hits": 39962,
+          "groups": 36883,
+          "groupHits": 26282,
+          "loads": 400,
+          "loadBytes": 931840000
+        },
+        {
+          "rows": 52540,
+          "hits": 37620,
+          "groups": 38170,
+          "groupHits": 25680,
+          "loads": 466,
+          "loadBytes": 918579200
+        },
+        {
+          "rows": 52540,
+          "hits": 40007,
+          "groups": 37607,
+          "groupHits": 27040,
+          "loads": 401,
+          "loadBytes": 934169600
+        },
+        {
+          "rows": 52540,
+          "hits": 35499,
+          "groups": 40126,
+          "groupHits": 25541,
+          "loads": 531,
+          "loadBytes": 1237017600
+        },
+        {
+          "rows": 52540,
+          "hits": 36851,
+          "groups": 38146,
+          "groupHits": 25313,
+          "loads": 523,
+          "loadBytes": 1218380800
+        },
+        {
+          "rows": 52540,
+          "hits": 38543,
+          "groups": 38773,
+          "groupHits": 26869,
+          "loads": 488,
+          "loadBytes": 837017600
+        },
+        {
+          "rows": 52540,
+          "hits": 42890,
+          "groups": 34280,
+          "groupHits": 26055,
+          "loads": 288,
+          "loadBytes": 626688000
+        },
+        {
+          "rows": 52540,
+          "hits": 41878,
+          "groups": 35616,
+          "groupHits": 26711,
+          "loads": 359,
+          "loadBytes": 707660800
+        },
+        {
+          "rows": 52540,
+          "hits": 38621,
+          "groups": 37868,
+          "groupHits": 26263,
+          "loads": 465,
+          "loadBytes": 1011840000
+        },
+        {
+          "rows": 52540,
+          "hits": 34496,
+          "groups": 39323,
+          "groupHits": 24249,
+          "loads": 586,
+          "loadBytes": 1155123200
+        },
+        {
+          "rows": 52540,
+          "hits": 38634,
+          "groups": 35975,
+          "groupHits": 24577,
+          "loads": 473,
+          "loadBytes": 1101900800
+        },
+        {
+          "rows": 52540,
+          "hits": 40207,
+          "groups": 34732,
+          "groupHits": 24814,
+          "loads": 423,
+          "loadBytes": 638899200
+        },
+        {
+          "rows": 52540,
+          "hits": 37512,
+          "groups": 35748,
+          "groupHits": 23768,
+          "loads": 509,
+          "loadBytes": 1107584000
+        },
+        {
+          "rows": 52540,
+          "hits": 34140,
+          "groups": 40777,
+          "groupHits": 25089,
+          "loads": 581,
+          "loadBytes": 1264256000
+        },
+        {
+          "rows": 52540,
+          "hits": 41454,
+          "groups": 33996,
+          "groupHits": 25088,
+          "loads": 360,
+          "loadBytes": 709632000
+        },
+        {
+          "rows": 52540,
+          "hits": 39970,
+          "groups": 34895,
+          "groupHits": 24582,
+          "loads": 357,
+          "loadBytes": 831667200
+        },
+        {
+          "rows": 52540,
+          "hits": 39638,
+          "groups": 35695,
+          "groupHits": 24894,
+          "loads": 358,
+          "loadBytes": 779008000
+        },
+        {
+          "rows": 52540,
+          "hits": 38745,
+          "groups": 38116,
+          "groupHits": 26914,
+          "loads": 455,
+          "loadBytes": 990080000
+        },
+        {
+          "rows": 52540,
+          "hits": 39220,
+          "groups": 36461,
+          "groupHits": 25297,
+          "loads": 347,
+          "loadBytes": 755072000
+        },
+        {
+          "rows": 52540,
+          "hits": 39927,
+          "groups": 34679,
+          "groupHits": 24352,
+          "loads": 363,
+          "loadBytes": 845644800
+        },
+        {
+          "rows": 52540,
+          "hits": 39375,
+          "groups": 35313,
+          "groupHits": 24449,
+          "loads": 374,
+          "loadBytes": 871270400
+        },
+        {
+          "rows": 52540,
+          "hits": 37522,
+          "groups": 35982,
+          "groupHits": 23505,
+          "loads": 438,
+          "loadBytes": 953088000
+        },
+        {
+          "rows": 52540,
+          "hits": 35390,
+          "groups": 38809,
+          "groupHits": 24112,
+          "loads": 434,
+          "loadBytes": 1155481600
+        }
+      ],
+      "checkpoints": [
+        {
+          "window": 2,
+          "relativeL1": 0
+        },
+        {
+          "window": 393,
+          "relativeL1": 1.9142914873531003
+        },
+        {
+          "window": 791,
+          "relativeL1": 2.132599866849553
+        },
+        {
+          "window": 1183,
+          "relativeL1": 6.171488356589969
+        }
+      ],
+      "rowHit": 0.716429545742926,
+      "groupHit": 0.6683439339979482,
+      "meanResident": 4686.230666666666,
+      "meanSlotCapacityBytes": 9638387029.333334,
+      "meanBlobBytes": 9567798289.066668,
+      "meanUnusedCapacityBytes": 70588740.26666667
+    }
+  ],
+  "limitations": [
+    "Bounded one-for-one ranking, not bit-exact runtime replay. Layer-policy ties are deterministic.",
+    "Uses recorded rounds, caps, protection and live slot prefix, not counterfactual scheduling.",
+    "Immediate swaps; no RAM spare limits, DMA delay, copy failure or transient swap holes.",
+    "Restore empty slots when observed occupied, using recorded layer or size, not expert ID.",
+    "Heat reconstruction uses decode routes and approximate prompt seeding; missing drafter/prefill details remain.",
+    "Scalar decay and margin only; default reference assumes a local scalar source trace.",
+    "Group-miss bytes are a cost proxy, not measured PCIe traffic. Evicted blob bytes are not D2H traffic.",
+    "Unused capacity means internal fragmentation in occupied slots, excluding empty live slots.",
+    "Fixed routes; no throughput or quality prediction."
+  ],
+  "source": {
+    "commit": "033774e069d6683994e14216eac76659d53ecb31",
+    "path": "results/v073-cache-policies-2026-12-15/upstream-default/trace.jsonl.gz",
+    "gitBlobSha": "a62c0beb52ef1b208030ce58252f7d998b95bef3",
+    "checksum": "gzip CRC32 and ISIZE verified",
+    "simulatorCommit": "a584816c0c1389b21d690d2a058afb85ebb58674"
+  }
+}
