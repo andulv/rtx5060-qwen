@@ -2,7 +2,7 @@
 
 A research lab for practical local inference on one RTX 5060 Ti 16 GB, Xeon E-2378 and 96 GB RAM. We want significant improvements in speed, quality, latency, resource use and capability, not an ongoing regression-test campaign.
 
-Production is **Basalt v0.10.0** serving six models: Qwen3.8-Flash-Next IQ3_S, Qwen4-35B-A3B (stock, abliterated, Swift), Inkling-2-Mini and Mistral-5-Nano.
+Production is **upstream Basalt main `58c86883e`** (Dec 20, 2026) serving seven models: Qwen3.8-Flash-Next IQ3_S, Qwen4-35B-A3B (stock, abliterated, Swift), Inkling-2-Mini, Mistral-5-Nano and Gemma-4-26B-A4B.
 
 - [SYSTEM.md](SYSTEM.md) — what is installed and running, per-model settings, measured rates.
 - [KNOWLEDGE.md](KNOWLEDGE.md) — what worked, what we learned, what not to repeat.

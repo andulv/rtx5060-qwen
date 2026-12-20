@@ -44,6 +44,8 @@ Live observational runs above used normal local-agent traffic on experimental bu
 
 | Date | Result | Takeaway |
 | --- | --- | --- |
+| 2026-12-20 | [v0.10.0 drafter, KV and pack bench](2026-12-20-bench-v0100-drafter-kv-packs.md) ([runs](2026-12-20-bench-v0100/)) | Qwen4: DFlash 2 default +9% structured over MTP 8; nvfp4 KV +4%; Inkling MX8 pack slower; Mistral fp8 KV no gain; host RAM 26 GB/s |
+| 2026-12-20 | [Upgrade log: main `58c86883e`, Qwen4 drafter, Gemma 4](2026-12-20-upgrade-log.md) ([bench](2026-12-20-bench-main/), [probe](2026-12-20-realpath-probe/)) | Not worse on any model, Mistral prefill +10%; Mistral needs `vram-reserve-mib 1536` on the serving path; parked-state layout follows the drafter |
 | 2026-12-19 | [Community-preset bench, Flash-Next on v0.9.0](2026-12-19-community-bench-flash-next-v090.json) | Basalt `community-1` preset: 87.2 tok/s conv, 97 structured, prefill 2298 tok/s @16K (66K context, int8 KV) |
 | 2026-12-20 | [v0.8.0 → v0.10.0, Inkling-2-Mini, Mistral-5-Nano, Qwen4 variants](2026-12-20-v080-to-v0100-new-models.md) | Unpatched upstream in production; six models; real-traffic rates per model; host cleanup record |
 

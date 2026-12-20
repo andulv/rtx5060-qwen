@@ -56,7 +56,4 @@ Three DIMMs, two in one channel and one in the other. Measured while idle: 26–
 
 ## Decisions and next steps
 
-1. **Proposed for approval:** remove `drafter: mtp` and `spec: 8` from the three Qwen4 entries so they use the DFlash 2 default (+9% structured output; takes effect at the next restart).
-2. Inkling and Mistral: no configuration change. The official Inkling MX8 pack is available beside the current one if fidelity matters more than speed.
-3. nvfp4 KV for Qwen4: candidate only, after a long-context quality check.
-4. Next window: upstream `main` (`58c86883e`, with the post-0.10.0 Mistral prompt-path work) on Mistral, Qwen4 and Flash-Next, and a first run of Gemma-4-26B-A4B (190 tok/s on a single 5060 Ti elsewhere, mostly VRAM-resident).
+Applied the same evening — see the [upgrade log](2026-12-20-upgrade-log.md): the three Qwen4 entries now use the DFlash 2 default; Inkling and Mistral configurations unchanged; nvfp4 KV for Qwen4 remains a candidate behind a long-context quality check; the upstream-main comparison and Gemma 4's first run are in the upgrade log.

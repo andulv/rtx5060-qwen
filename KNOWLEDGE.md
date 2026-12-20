@@ -4,66 +4,68 @@ Local measurements unless stated. Figures describe the tested configuration, not
 
 ## What worked — adopted, with evidence
 
-- **Basalt as the engine** (Dec 5): chosen over Strata, llama.cpp, exllama/tabbyAPI and capy-flash for prompt latency, conversation-cache restoration and serving features; same-weight decode was broadly similar to Strata. [Comparison](results/2026-12-05-engine-comparison.md).
-- **Revised Qwen4 NVFP4 pack `09bc931b`** (Dec 8): +15.3% on strict JSON (218 vs 189 tok/s, 3/3 valid), +3.1% prose, higher draft acceptance. [Result](results/2026-12-08-qwen4-revised-pack-promotion.md).
-- **Qwen4 serving settings**: int8 KV, MTP spec 8, four slots, 524288 context, direct PLE (saves ~10 GiB RAM for no latency cost). MTP8 beat DFlash2/off on the general workload; 2/3/4 active 65K conversations reach ~190/197/204 tok/s aggregate. [ABBA](results/2026-12-07-basalt-v070-focused-abba.md), [concurrency](results/2026-12-07-basalt-v070-long-history-concurrency.md).
-- **Conversation cache**: 16 GiB RAM / six slots / 32 GiB disk per model. Flash-Next 120K cold TTFT ~53 s vs ~1.7 s warm; Basalt restored image histories where Strata lost them. Prefix reuse, not kernels, decides most resumed turns.
-- **Dynamic vision with GPU encode**: small-text screenshot probe 2/4 → 4/4 at 2048 image tokens; encode ~0.1–0.3 s on GPU vs 2–6 s on CPU, without a standing VRAM allocation.
-- **Host tuning**: driver 610→620 + `iommu=pt` + kernel update gave ~5.5% decode and ~44% faster prompt read (effects not isolated). A mixed kernel/userspace driver cost ~35 vs ~60 tok/s — reboot after driver upgrades. No gain from power tuning, VRAM-reserve changes or compiler flags.
-- **Page-locked parked conversations** (Basalt ≥ 0.7.3): needs `LimitMEMLOCK=infinity` on the engine process. With the default 8 MiB limit, restores fell back to pageable RAM and TTFT reached 35–99 s on long resumed turns ([Dec 15 snapshots](results/v073-cache-policies-2026-12-15/README.md)). The systemd unit sets it; a hand-started engine does not have it.
-- **New models on unpatched upstream v0.9.0 → v0.10.0** (Dec 17–20): Inkling-2-Mini (all-NVFP4, nvfp4 KV, 262K) loads in ~22 s and decodes 116–140 tok/s; Mistral-5-Nano runs vision at 262K with int8 KV in ~60 s load and 62–70 tok/s; Qwen4 abliterated and Swift-Qwen4 added as extra Qwen4 variants. [Result](results/2026-12-20-v080-to-v0100-new-models.md).
-- **Upstream only**: every local research patch was retired by Dec 18. Build the release tag with `qwen4exp;inkling2;mistral5`; validate with `basalt config check`, `basalt doctor`, one smoke request per model.
+- **Basalt as the engine** (Dec 5): chosen over Strata, llama.cpp, exllama/tabbyAPI and capy-flash for prompt latency, conversation-cache restoration and serving features. [Comparison](results/2026-12-05-engine-comparison.md).
+- **Revised Qwen4 NVFP4 pack `09bc931b`** (Dec 8): +15.3% strict JSON, +3.1% prose. Still the current official file. [Result](results/2026-12-08-qwen4-revised-pack-promotion.md).
+- **Qwen4 on the DFlash 2 default drafter** (Dec 20): +9% structured output over the MTP 8 we had forced since v0.7.0, equal conversation, −2% prose. [Bench](results/2026-12-20-bench-v0100-drafter-kv-packs.md).
+- **Qwen4 serving shape**: int8 KV, 524288 context, KV pool, four slots, direct PLE (saves ~10 GiB RAM). The long-context shape costs nothing against a small one. MTP 8 had beaten DFlash2 on v0.7.0; that no longer holds.
+- **Conversation cache**: 16 GiB RAM / six slots / 32 GiB disk per model. A 45K-token Qwen4 conversation resumes in 0.22 s in RAM and 0.6–0.8 s from disk after a model swap, against a 5–6 s re-read. Page-locked parked conversations need `LimitMEMLOCK=infinity` (systemd unit); without it restores fell back to pageable RAM and TTFT reached 35–99 s.
+- **Upstream main `58c86883e` over v0.10.0** (Dec 20): Mistral prefill +10% and prose +9% in the bench, Flash-Next conversation +7%, Qwen4 and Inkling unchanged; all functional checks pass. [Upgrade log](results/2026-12-20-upgrade-log.md).
+- **Mistral `vram-reserve-mib 1536`**: required on `main` — see below.
+- **Gemma-4-26B-A4B** as a seventh model: 146 / 209 / 130 tok/s (conv / struct / prose) at the full 262144 context, prefill 4.8K tok/s, 97.7% expert hit, correct tool call, JSON and image reads. Quality on real tasks not yet evaluated.
+- **Dynamic vision with GPU encode**: small-text screenshot probe 2/4 → 4/4 at 2048 image tokens. On this host an image costs about 0.3 s (Gemma, Qwen4) to 1.8 s (Mistral) to encode.
+- **Host tuning**: driver 610→620 + `iommu=pt` + kernel update gave ~5.5% decode and ~44% faster prompt read. A mixed kernel/userspace driver cost ~35 vs ~60 tok/s.
 
 ## What we learned
 
+### Host memory is the ceiling for RAM-expert models
+
+Three DIMMs in a 2+1 population: 26–27 GB/s read bandwidth, flat from 1 to 16 threads — one DDR4-3200 channel. Balanced DDR4 hosts measure 43–50 GB/s in the same probe, and Flash-Next there reaches 103–137 tok/s in the community preset against our 87. A fourth DIMM is on order; re-baseline everything when it arrives.
+
 ### Flash-Next is host-bound
 
-- Only ~4.3–4.8K of 24,576 expert slots (~9 GiB of 46.8 GiB routed weights) fit in VRAM. Warm hit rates are 60–70% in normal traffic (72–81% best case); real-traffic decode has been **40–56 tok/s on every build since v0.7.0**, across spec 4/8, three upstream releases and every cache policy tried.
-- Spec depth 4 vs 8 made no useful difference. Upstream fixes after 0.7.0 raised acceptance (62→67%) and narrowed windows but tok/s stayed flat; the v0.6.2 10K-essay figure of 60.9 tok/s was never recovered on any later build. [Regression](results/2026-12-07-basalt-v070-regression-and-build.md), [main validation](results/2026-12-08-basalt-main-quick-validation.md).
-- `k8v5` KV was switched in on Dec 10 to leave more VRAM for experts. No controlled A/B was recorded; treat it as unvalidated.
+- ~4.3–4.8K of 24,576 expert slots fit in VRAM; 48 GiB of experts sit in RAM. Warm hit rates 60–74%; real-traffic decode has been 40–56 tok/s on every build since v0.7.0; bench conversation 60–65.
+- Spec depth, upstream releases and every cache policy tried left decode flat; `k8v5` KV was never A/B tested.
 
 ### Expert-cache policy: traffic is not the bottleneck
 
-The [offline simulator](results/expert-cache-simulation-20261213/README.md) replays our ordered route traces and reproduces observed hit rates (±0.06 pt) and traffic (+7.5%). It predicted, and live traces confirmed:
+The [offline simulator](results/expert-cache-simulation-20261213/README.md) reproduces our traces; decay 0.98 cuts adaptive bytes 24%, margins 3/4 cut 42–51%, best-fit equals equal-size, static/learned profiles are worse than the adaptive tier (57% vs 65% held-out), a future-aware oracle reaches 85% hits with 3.7× the moves. Live decode stayed 52–56 tok/s throughout. [Index](results/README.md).
 
-| Change | Adaptive H2D bytes | Hit rate | Live decode |
-| --- | ---: | ---: | ---: |
-| Upstream default (decay 0.85, margin 1.5) | baseline | 63.7% (trace) | 52–56 tok/s |
-| `adapt-decay 0.98` | −24% | 67.2% | 52–56 tok/s |
-| + promotion margin 3 / 4 | −42% / −51% | ≈ neutral | 52–56 tok/s |
-| Equal-size global allocation / best-fit | −53% vs default | +0.8 / +0.05 pt vs equal-size | 52–56 tok/s |
+### The serving path differs from the bench
 
-So adaptive swap traffic is already overlapped; cutting it does not speed up decode. [Traces](results/expert-cache-decay098-2026-12-13/README.md), [live runs](results/README.md#expert-cache-policy-runs), [v0.7.3 slot-swap replay](results/expert-cache-validation-20261215/README.md).
+`basalt-bench` starts a bare engine: no conversation cache, default expert cache. Two problems on Dec 20 appeared only on the real server:
 
-- Static and learned frequency profiles are **worse** than the adaptive tier: held-out 57.3% vs 64.9% row hits. This explains the earlier Strata learned-profile loss; do not replace the adaptive tier with a static profile.
-- A future-aware oracle reaches 85% hits but plans 3.7× more moves: real headroom needs *prediction* of near-term reuse, not a better eviction rule.
-- Best-fit across slot sizes adds fragmentation for no gain; equal-size is the simpler reference. One `tier_rank_test` fixture fails for best-fit in the archived branch.
-- The exposed cost sits elsewhere: CPU expert compute, worker balance, gather and synchronization. Profile one warm turn's critical path before any new cache work. GPU power (~92 W of 180 W) does not measure idle time.
+- **Mistral prompt path needs VRAM room.** On `main`, with expert *copies* only and the default 512 MiB reserve, every fresh prompt read logged `no room for prompt buffers and staging, reading in decode windows` and ran at 130–150 tok/s (3.3K tokens in 22 s). With `vram-reserve-mib 1536` the tier holds 78 instead of 89 experts per layer, reads take the prompt path (fresh 1.3K in 3.2 s, 18K in 4.8 s, 38K in 8.8 s) and bench conversation decode is 4–6% lower than the default.
+- **Parked-conversation layout follows the drafter.** MTP stores an extra draft-layer cell; DFlash 2 none. After the switch, states parked under MTP failed with `cells of another layout`, and the stale disk entry was chosen over newer valid states, so the same turn re-read every time. Fresh conversations and disk persistence work normally under DFlash 2. We moved the 1,293 old entries aside.
+- Mistral also does not reuse a conversation parked in RAM when the next turn arrives within the same second (on either engine); after a pause it restores in ~0.3 s.
+
+### KV formats and packs (Dec 20 bench)
+
+| Candidate | Result |
+| --- | --- |
+| Qwen4 nvfp4 KV (vs int8) | +4% conversation, +6% prefill; 4-bit KV — adopt only after a long-context quality check |
+| Mistral fp8 KV (vs int8) | no difference |
+| Inkling fp8 KV (vs nvfp4, our pack) | −2% (noise); keep nvfp4 |
+| Inkling official `NVFP4-MX8` pack (vs third-party all-NVFP4) | 4–17% slower, more experts in RAM; higher documented fidelity; staged |
+| Qwen4 MXFP8 / STQ packs (community, single 5060 Ti) | 204 / 311 tok/s against NVFP4's 395 — not for speed |
 
 ### Context, concurrency and quality
 
-- Qwen4 retrieved at ~488K tokens; 770K needed ~405 s TTFT and ~986K was refused. Flash-Next YaRN reaches 488K at ~477 s TTFT — not worth enabling. [Qwen4](results/2026-12-07-basalt-v070-qwen4-context.md), [YaRN](results/2026-12-07-basalt-v070-flash-yarn.md).
-- Flash-Next with 2–4 concurrent 65K histories gives ~45–47 tok/s aggregate with width-one verify. Four clients: `qfn_round_mul=2` restored drafting (69.6% acceptance) but lowered aggregate throughput 59.4→54.6 tok/s.
-- Pack defaults (1.0 / 0.95 / 20) are safe. The old Flash-Next "Focused" preset (0.3 / 0.9 / 20) applied to Qwen4 produced a 138K-token loop; do not generalize presets across models. Tool-call correctness matters more than token rate; upstream parser fix #1391 (calls opened inside thinking) is in all current builds.
-- Operator observation (uncontrolled): Flash-Next scores higher on the autonomous visual/browser task (131) than Qwen4 (100–125). Qwen4 has no refusal-direction control vector (different geometry); the abliterated pack is the available alternative. Quality of the abliterated and Swift packs versus stock is **not yet measured**.
-- Flash-Next IQ4_XS cost ~25–30% decode and ~10 GiB RSS for no shown quality gain; UD-IQ3_XXS repeated no advantage. Both packs were deleted Dec 20. [Quantization](results/2026-12-07-basalt-v070-flash-quantization.md).
-
-### New models
-
-- **Mistral-5-Nano**: fresh prompt reads run at only 440–2900 tok/s, so TTFT is seconds even for 5–30K prompts; cached prefixes restore fast (0.1–0.9 s). Upstream changed Mistral prompt staging after v0.10.0 (`fix/mistral5-prompt-workspace`, #3273). Residency at 262K is 2.58K/14.8K experts. Image + tool-result handling had upstream fixes in 0.9.x; the `the prompt and its images do not match` error seen from a client was client-side (direct OpenAI/Responses/Anthropic image requests passed).
-- **Inkling-2-Mini**: context trades directly against residency (131K: 66% of experts in VRAM; 262K: 51%; 524K: 23%). It is the fastest model to load (~22 s) and a strong candidate for short/tool turns.
-- **Swift-Qwen4** showed the highest draft acceptance (83%) and decode (224 tok/s) in traffic; abliterated the lowest (66–69%, 170–183 tok/s).
+- Qwen4 retrieved at ~488K tokens; 770K needed ~405 s TTFT. Flash-Next YaRN reaches 488K at ~477 s — not worth enabling.
+- Qwen4 with 2–4 active 65K conversations: ~190–204 tok/s aggregate. Flash-Next 2–4 concurrent: ~45–47 aggregate.
+- Pack defaults (1.0 / 0.95 / 20) are safe; the old "Focused" preset on Qwen4 produced a 138K-token loop. Qwen4 has no refusal-direction vector; the abliterated pack is the alternative. Quality of abliterated and Swift versus stock is unmeasured.
+- Operator observation (uncontrolled): Flash-Next scores higher than Qwen4 on the autonomous visual/browser task. Mistral, Qwen4 and Gemma all read our shipping-label test image correctly; Inkling did not honour "exactly three lines" in a JSON invoice on either engine.
+- Flash-Next IQ4_XS cost ~25–30% decode; removed with IQ3_XXS.
 
 ### Method
 
-- A higher hit rate, acceptance or tok/s on one fixture is not a result: the Dec 12–15 runs showed +3 pt hits with zero decode change. Use time to a correct result on a real resumed turn.
-- Do not derive tok/s ceilings from bandwidth ÷ active parameters or from GPU power; the Dec 8 outside review's cost model was a hypothesis, and its predicted limits were not borne out.
-- Basalt's own probes report ~13.9 GB/s host-to-device and ~26 GB/s RAM on this host; our older 7.7 GB/s figure used a different method. Measure before modeling.
-- Upstream moves fast (≈1400 commits between v0.7.2 and v0.10.0 in nine days). Re-test a release with one smoke per model and a real workload rather than porting old patches.
+- A higher hit rate, acceptance or tok/s on one fixture is not a result; use time to a correct result on a real resumed turn, and confirm memory-sensitive changes on the serving path.
+- Single-engine benches cannot show conversation-cache effects; cross-engine upgrades can invalidate parked state — check `restoring … failed` in the engine log after any drafter or KV change.
+- Do not derive tok/s ceilings from bandwidth ÷ active parameters or GPU power. Basalt's probes report 25.4 GB/s RAM and 13.9 GB/s host-to-device here.
+- Upstream moves fast (≈1400 commits between v0.7.2 and v0.10.0 in nine days). Build the release, `config check` + `doctor` with the install's own Python environment, then run the probe on the server path.
 
 ## Do not repeat
 
-`qfn_round_mul`, `mtp_rule=1`, `cum_scale` sweeps; `iq3s_exact_single` / `cpu_tail_weight` (~3%, inside noise); expert-cache decay/margin/global-allocation/best-fit as a speed lever; static or learned expert profiles; YaRN; Flash-Next IQ4_XS/IQ3_XXS; RAM-resident PLE for Qwen4; KV/context/spec-depth sweeps without a new mechanism; compiler-flag and power-limit variants; restoring draft width under concurrency without a new explanation.
+MTP for Qwen4 on 0.10+; `qfn_round_mul`, `mtp_rule=1`, `cum_scale`; `iq3s_exact_single` / `cpu_tail_weight` (~3%, noise); expert-cache decay/margin/global-allocation/best-fit as a speed lever; static or learned expert profiles; YaRN; Flash-Next IQ4_XS/IQ3_XXS; RAM-resident PLE for Qwen4; fp8 KV for Mistral or Inkling; Qwen4 MXFP8/STQ packs; KV/context/spec-depth sweeps without a new mechanism; compiler-flag and power-limit variants; Flash-Next tuning before the RAM is balanced.
 
 ## Further evidence
 
