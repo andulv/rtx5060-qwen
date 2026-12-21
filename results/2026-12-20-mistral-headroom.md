@@ -77,6 +77,6 @@ Its log: 111–185 experts per layer copied in, 137–161 computed by the CPU; t
 
 ## 6. Suggested order
 
-1. Promote upstream tip `313e28943` with Mistral at the default reserve (same procedure as the evening upgrade; the worktree is rebuilt to it).
+1. Done 2026-12-21 03:40 UTC: upstream tip `313e28943` promoted with Mistral at the default reserve ([upgrade log §8](2026-12-20-upgrade-log.md)).
 2. Watch #3453, #3483/#3570 and #3596; re-test short reads when #3453 merges. Our numbers are a ready data point for the maintainers (16 GB, 15–19% resident, 29 GB/s RAM).
 3. Re-baseline after the RAM stick: decode and short reads first, staging passes unchanged.

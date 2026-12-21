@@ -96,7 +96,22 @@ The new build and configuration are **production** as of 2026-12-20 22:30 UTC. T
 
 Point `current` back to `/srv/basalt/basalt-v0.10.0-linux-x64` and the launcher's `--config`/`--python` to `basalt_config.v0100.json` and `/srv/.venv-basalt/bin/python`, bounce, and rename the three `conversations.mtp-layout-20261220` directories back to `conversations` (they are only readable with the MTP drafter).
 
-## 8. Follow-ups
+## 8. Second promotion, 2026-12-21 03:40 UTC: upstream tip `313e28943`
+
+Why: the tip merges #3308 (expert slots released under prompt/KV pressure — the decode-window fallback is gone) and #3678 (spare KV space holds expert copies): Mistral conversation 68.4 tok/s against 63.0 on `58c86883e` and 62.0 on v0.10.0, prose 73.9, no fallback at the default reserve. Analysis and measurements: [Mistral headroom](2026-12-20-mistral-headroom.md).
+
+| # | Change | Where |
+| --- | --- | --- |
+| 1 | Engine: upstream main **`313e28943`** (2026-12-20 17:07 UTC), built with `qwen4exp;inkling2;mistral5;gemma4` | `/srv/basalt/basalt-main-313e28943-linux-x64` (`BUILD.json`); `current` → this install |
+| 2 | Mistral: `"vram-reserve-mib": 1536` removed (back to the 512 default) | `/srv/basalt/basalt_config.main-313e28943.json` |
+| 3 | Launcher → the new config; same Python environment (the lock is unchanged) | `/srv/basalt/start-basalt-qwen38.sh` |
+| 4 | Service bounced (idle, no model loaded; `kill -9` of the router, systemd restart) | `basalt-qwen38.service`, `NRestarts=3` |
+| 5 | Rollback pair is now `basalt-main-58c86883e-linux-x64` + `basalt_config.main-20261220.json`; the v0.10.0 install, `basalt_config.v0100.json`, `/srv/.venv-basalt` (emptied; the empty directory needs sudo) and the 1,293 MTP-layout cache entries (63 GiB) were removed | |
+
+Checks: `config check` and `doctor` clean; a tip-only string confirmed in the binary; test-port smoke (Mistral fresh reads 3.6–3.9 s, 0 fallbacks, decode 65.5 tok/s at the default reserve; Qwen4 tool call); then the full real-server probe on 9931 (`after.jsonl`, label `tip`): all functional checks pass on the five models. Against the evening pass: Mistral image turn 11.5 → 6.3 s, resumed-turn decode 81 → 90 tok/s, tool 1.93 → 1.75 s; Qwen4 json 247 → 273 tok/s, resume 0.21 s; Gemma long cold turn restores in 4.8 s; Flash-Next and Inkling unchanged. One observation: Mistral's first load after its pack fell out of the page cache took 142 s (57 s warm).
+
+## 9. Follow-ups
+
 
 - Report (a) stale parked state shadowing a newer valid one and (b) the failed restore not falling back, upstream.
 - nvfp4 KV for Qwen4: run the 45K canary probe at 130K+ before deciding.

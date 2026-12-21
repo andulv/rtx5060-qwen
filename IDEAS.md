@@ -8,7 +8,7 @@ The 2+1 DIMM population gives 26 GB/s; balanced dual-channel DDR4 should about d
 
 ## 2. Mistral: take the tip, then ride upstream's prompt-path work
 
-Promote upstream tip `313e28943` (Mistral +10% decode, no decode-window fallback, reserve can return to the default). Then re-test short fresh reads when PR #3453 merges (−36…−51% here, measured on its own base) and watch #3483/#3570 (pass planning) and #3596 (image requests re-reading conversations). Also report the two cache-restore problems from the upgrade log (stale parked state shadowing a valid one; failed restore without fallback). Our numbers are a ready 16 GB / DDR4 data point for the maintainers.
+Tip `313e28943` is promoted (Mistral +10% decode, no fallback, default reserve). Re-test short fresh reads when PR #3453 merges (−36…−51% here, measured on its own base) and watch #3483/#3570 (pass planning) and #3596 (image requests re-reading conversations). Also report the two cache-restore problems from the upgrade log (stale parked state shadowing a valid one; failed restore without fallback). Our numbers are a ready 16 GB / DDR4 data point for the maintainers.
 
 ## 3. nvfp4 KV for Qwen4, with a quality gate
 

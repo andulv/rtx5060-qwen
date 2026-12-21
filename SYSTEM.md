@@ -1,6 +1,6 @@
 # Current system
 
-Recorded 2026-12-20 22:40 UTC from the live host, after the evening upgrade. Verify before a test; this is not a live inventory.
+Recorded 2026-12-21 03:50 UTC from the live host, after the second upgrade. Verify before a test; this is not a live inventory.
 
 | Resource | Configuration |
 | --- | --- |
@@ -13,12 +13,12 @@ Recorded 2026-12-20 22:40 UTC from the live host, after the evening upgrade. Ver
 
 | Item | Value |
 | --- | --- |
-| Production | **Upstream main `58c86883e`** (2026-12-20, after the v0.10.0 tag; reports version `v0.10.0`), `/srv/basalt/basalt-main-58c86883e-linux-x64`, binary SHA-256 `d60d0e57…` (provenance in its `BUILD.json`) |
-| Rollback pair | `/srv/basalt/basalt-v0.10.0-linux-x64` + `basalt_config.v0100.json` + `/srv/.venv-basalt` |
+| Production | **Upstream main `313e28943`** (2026-12-20 17:07 UTC, after the v0.10.0 tag; reports version `v0.10.0`), `/srv/basalt/basalt-main-313e28943-linux-x64`, binary SHA-256 `eb2e8960…` (provenance in its `BUILD.json`) |
+| Rollback pair | `/srv/basalt/basalt-main-58c86883e-linux-x64` + `basalt_config.main-20261220.json` (same Python environment) |
 | Source | unpatched `jesdga95/basalt`; worktree `/home/herder/basalt-main-20261220` (build dir kept for incremental rebuilds); fork clone in `/home/herder/basalt` (remotes `origin`, `upstream`) |
 | Build | `cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBASALT_MODELS="qwen4exp;inkling2;mistral5;gemma4" -DCMAKE_CUDA_ARCHITECTURES=120 -DBUILD_TESTING=ON` |
-| Config | `/srv/basalt/basalt_config.main-20261220.json`; `current` → install; launcher `/srv/basalt/start-basalt-qwen38.sh` |
-| Python | `/srv/basalt/.venv-basalt-main` — `basalt serve` checks the interpreter's packages against the install's `uv.lock` (exact versions), so each install has its own environment (`uv sync --frozen` with `UV_PROJECT_ENVIRONMENT`) |
+| Config | `/srv/basalt/basalt_config.main-313e28943.json`; `current` → install; launcher `/srv/basalt/start-basalt-qwen38.sh` |
+| Python | `/srv/basalt/.venv-basalt-main` — `basalt serve` checks the interpreter's packages against the install's `uv.lock` (exact versions); a new install needs its own environment only when the lock changes (`uv sync --frozen` with `UV_PROJECT_ENVIRONMENT`) |
 | Service | `basalt-qwen38.service` (enabled, `LimitMEMLOCK=infinity`), router = Python `serve.server` from the install |
 | Endpoint | `127.0.0.1:9931`, API key `/etc/basalt/key`, Caddy TLS at `llama.catherder.eu` |
 | Logs | `~/.cache/basalt/<hash>/engine.log` (one hash per model), server logs `/srv/basalt/logs/`, `journalctl -u basalt-qwen38` |
@@ -34,7 +34,7 @@ One model is loaded at a time; a request for another alias swaps. All use `kv-po
 | `qwen4-35b-a3b-abliterated` | `models-qwen4/Qwen4-35B-A3B-abliterated.basalt` (32.0 GiB, `6891b515`) | int8 | 524288 | 4 | as qwen4 | as qwen4 |
 | `swift-qwen4` | `models-qwen4/Swift-Qwen4-35B-A3B-NVFP4.basalt` (32.0 GiB, `e8b3afdd`) | int8 | 524288 | 4 | as qwen4 | as qwen4 |
 | `inkling-2-mini` | `models-inkling/Inkling-2-Mini-NVFP4.basalt` (16.5 GiB, `45ca652a`; official `NVFP4-MX8` staged beside it) | nvfp4 | 262144 | 1 | 8 / pack DSpark | |
-| `mistral-5-nano` | `models-mistral5/Mistral-5-Nano-Preview-MXFP4.basalt` (55.2 GiB, `a4112e81`) | int8 | 262144 | 1 | 4 / MTP | **vram-reserve-mib 1536** (keeps the prompt path fast; 78 of 512 experts per layer cached) |
+| `mistral-5-nano` | `models-mistral5/Mistral-5-Nano-Preview-MXFP4.basalt` (55.2 GiB, `a4112e81`) | int8 | 262144 | 1 | 4 / MTP | default VRAM reserve; 89 of 512 experts per layer cached, more copies in spare KV space |
 | `gemma-4-26b-a4b` | `models-gemma4/Gemma-4-26B-A4B-it-NVFP4-F8.basalt` (17.2 GiB, `47b5c5a4`) | fp8 | 262144 | 4 | 7 / Google assistant drafter | pack sampling top_k 64 |
 
 Pack defaults are used for sampling (Qwen 1.0 / 0.95 / 20; Inkling top_p 1.0; Mistral top_p 1.0, min_p 0.005). Conversation disk caches: `/srv/basalt/rtx5060-v080-test-data/<name>/conversations` (misnamed: live for six models) and `/srv/basalt/v090-mistral-conversations` (Mistral). The Qwen4-family caches written under the MTP drafter sit beside them as `conversations.mtp-layout-20261220` (readable only if the MTP drafter is restored). The Flash-Next control vector still lives at `/srv/strata/Strata-data/control-vectors/`.
@@ -47,7 +47,7 @@ Pack defaults are used for sampling (Qwen 1.0 / 0.95 / 20; Inkling top_p 1.0; Mi
 | --- | --- | ---: | --- | ---: |
 | Qwen4-35B-A3B NVFP4 | 215 / 454 / 173 | 6.8K tok/s | tool call 0.36 s; 45K cold read 5.2 s (9.1K tok/s); next turn 0.22 s; image 1.1 s | ~43 s |
 | Inkling-2-Mini | 127 / 257 / 100 | 4.5K | tool 0.7 s; image 1.6 s; 47K next turn 1.9 s | ~21 s |
-| Mistral-5-Nano | 59 / — / 67 | 4.0K | cold 18K read 4.8 s (3.7K tok/s); fresh 1.3K 3.2 s; next turn 0.3 s; image read 3.5 s | ~57 s |
+| Mistral-5-Nano | 68 / — / 74 | 4.2K | fresh 1–3K read 3.6–3.9 s (one staging pass); cold 18K read 4.8 s; next turn 0.3–1.0 s; image read 3.5 s | ~57 s warm, ~140 s cold |
 | Flash-Next IQ3_S | 65 / 84 / 65 | 2.0K | 46K cold read 23.6 s; next turn 1.9–2.6 s; image ~2 s | ~84 s |
 | Gemma-4-26B-A4B | 146 / 209 / 130 | 4.8K | tool 1.0 s; 45K cold read 14.3 s; next turn 3.8 s; image 0.8 s | ~38 s |
 
