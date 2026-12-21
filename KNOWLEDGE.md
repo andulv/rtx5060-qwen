@@ -68,6 +68,10 @@ The [offline simulator](results/expert-cache-simulation-20261213/README.md) repr
 
 MTP for Qwen4 on 0.10+; `qfn_round_mul`, `mtp_rule=1`, `cum_scale`; `iq3s_exact_single` / `cpu_tail_weight` (~3%, noise); expert-cache decay/margin/global-allocation/best-fit as a speed lever; static or learned expert profiles; YaRN; Flash-Next IQ4_XS/IQ3_XXS; RAM-resident PLE for Qwen4; fp8 KV for Mistral or Inkling; Qwen4 MXFP8/STQ packs; KV/context/spec-depth sweeps without a new mechanism; compiler-flag and power-limit variants; Flash-Next tuning before the RAM is balanced.
 
+## Our own patches
+
+None are applied; production is unpatched upstream. The archived experiment branches and what became of them: [patch inventory](results/2026-12-21-patch-inventory.md). Still worth a re-test: `iq3s_exact_single` for Flash-Next after the RAM upgrade. Idea, not patch: lazy warm-up for model switches — measure the load-time split first.
+
 ## Further evidence
 
 [results/](results/README.md) indexes the dated reports. Older Strata-era detail: [component knowledge base](https://github.com/andulv/rtx5060-qwen/blob/f96d96184a1bf7cf767498cb7afb50903ebc4045/docs/15-subcomponent-knowledge-base.md), [host tuning](https://github.com/andulv/rtx5060-qwen/blob/f96d96184a1bf7cf767498cb7afb50903ebc4045/docs/13-system-and-driver-tuning.md), [sampling history](https://github.com/andulv/rtx5060-qwen/blob/f96d96184a1bf7cf767498cb7afb50903ebc4045/docs/25-sampling-policy.md).

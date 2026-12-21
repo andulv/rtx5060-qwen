@@ -26,6 +26,10 @@ Cache traffic is not the bottleneck. Capture one long-history continuation with 
 
 Routed weights 46.8 → 23.4 GiB: more residency, less RAM traffic, unknown quality. Stage, run a coding task with an executable check, compare latency, RSS and hit rate with IQ3_S.
 
+## 6b. Re-test the IQ3_S single-token kernel after the RAM upgrade
+
+The archived `iq3s_exact_single` patch (11 lines) routes a single Flash-Next token through the AVX-512 exact kernel instead of ggml's one-token dot; upstream keeps ggml's path by design. First screen was +3% inside noise under single-channel RAM. After the stick: port onto `main`, one matched ABBA on a real resumed turn. See the [patch inventory](results/2026-12-21-patch-inventory.md).
+
 ## 7. Model load and switching
 
 Flash-Next loads in 84–92 s at ~1.1 GB/s. Hypotheses: read throughput is the limit, or RAM parking (`model-cache-mib`) of a small model such as Inkling or Gemma (16–17 GiB) removes swaps. One profiled load, then a parking trial with real free-RAM measurements.
